@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:lms_mobile/view/auth/forget_screen.dart';
+import 'package:lms_mobile/view/auth/signup_screen.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
@@ -13,14 +15,14 @@ class LoginScreen extends StatelessWidget {
           child: Column(
             children: [
               Container(
-                height: 200,
+                height: 270,
                 width: double.maxFinite,
                 child: Image(
                   image: AssetImage("assets/neplearn.png"),
                   fit: BoxFit.fill,
                 ),
               ),
-              SizedBox(height: 40),
+              SizedBox(height: 30),
               Container(
                 height: 500,
                 width: double.maxFinite,
@@ -98,14 +100,18 @@ class LoginScreen extends StatelessWidget {
                     SizedBox(height: 10),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
-                      children: [Text("Forget password?")],
+                      children: [InkWell( 
+                        onTap: (){ 
+                          Navigator.push(context, MaterialPageRoute(builder: (_)=>ForgetScreen()));
+                        },
+                        child: Text("Forget password?"))],
                     ),
                     SizedBox(height: 20),
                     Container(
                       height: 50,
                       width: double.maxFinite,
                       decoration: BoxDecoration(
-                        color: Colors.indigo,
+                        color: Colors.indigo.withOpacity(0.9),
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Center(
@@ -127,29 +133,61 @@ class LoginScreen extends StatelessWidget {
                           "Don't have an Account?",
                           style: TextStyle(fontSize: 17),
                         ),
-                        Text(
-                          "Register here",
-                          style: TextStyle(color: Colors.blue, fontSize: 17),
+                        InkWell(
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(builder: (_) => SignupScreen()),
+                            );
+                          },
+                          child: Text(
+                            "Register here",
+                            style: TextStyle(color: Colors.blue, fontSize: 17),
+                          ),
                         ),
                       ],
-                    ), 
-                    SizedBox(height: 10,),
-                    Row(  
-                      mainAxisAlignment: MainAxisAlignment.center,
-                    children: [ 
-                      Text("Or login with",style: TextStyle(fontSize: 20),)
-                    ],
-                    ), 
-                    Container( 
+                    ),
+                    SizedBox(height: 10),
+
+                    Row(
+                      children: [
+                        Expanded(child: Divider(thickness: 2)),
+                        Text(
+                          "Or Login With",
+                          style: TextStyle(
+                            fontWeight: FontWeight.w500,
+                            fontSize: 20,
+                            color: Colors.grey[700],
+                          ),
+                        ),
+                        Expanded(child: Divider(thickness: 2)),
+                      ],
+                    ),
+                    SizedBox(height: 10),
+                    Container(
                       height: 50,
                       width: double.maxFinite,
-                    
-                      child:Row( 
-                        children: [ 
-                         
+                      decoration: BoxDecoration(
+                        color: Colors.indigo.withOpacity(0.9),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Image.asset(
+                            'assets/google.png',
+                            height: 40,
+
+                            fit: BoxFit.cover,
+                          ),
+                          SizedBox(width: 10),
+                          Text(
+                            "Continue with Google",
+                            style: TextStyle(fontSize: 17, color: Colors.white),
+                          ),
                         ],
-                      )
-                    )
+                      ),
+                    ),
                   ],
                 ),
               ),
