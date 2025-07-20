@@ -30,7 +30,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       'image' :"assets/liveclasses.png",
       'title' :"Join Our Live",
       'subtitle':"Classes and Webminars",
-      'description':"We offer live classes and webminars hosted by expereinced instructors"
+      'description':"We offer live classes and webminars hosted by experienced instructors"
     },
     
   ];
@@ -74,7 +74,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           SizedBox(height: 80,),
           Padding(
             padding: const EdgeInsets.only(right: 8,left: 8),
-            child: Text(Data[index]['description'],style: TextStyle(color: Colors.black,fontWeight: FontWeight.w300,fontSize: 15),),
+            child: Text(Data[index]['description'],style: TextStyle(color: Colors.black,fontWeight: FontWeight.w400,fontSize: 16), textAlign: TextAlign.center,),
           ),
 
             SizedBox(height: 40,),
