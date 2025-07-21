@@ -10,50 +10,51 @@ class OnboardingScreen extends StatefulWidget {
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
   final PageController _controller = PageController();
-  int index =0;
+  int index = 0;
 
-
-    List<Map> Data =[
+  List<Map> Data = [
     {
-      'image' :"assets/books.png",
-      'title' :"Your Adventure in",
-      'subtitle':"Learning Loksewa",
-      'description':"We are thrilled to join you in our community of LokSewa enthusiasts "
+      'image': "assets/books.png",
+      'title': "Your Adventure in",
+      'subtitle': "Learning Loksewa",
+      'description':
+          "We are thrilled to join you in our community of LokSewa enthusiasts ",
     },
 
     {
-      'image' :"assets/career.png",
-      'title' :"Customize Your",
-      'subtitle':"Career Path",
-      'description':"Just Determine what you want to achieve and set milestone"
+      'image': "assets/career.png",
+      'title': "Customize Your",
+      'subtitle': "Career Path",
+      'description':
+          "Just Determine what you want to achieve and set milestone",
     },
 
     {
-      'image' :"assets/liveclasses.png",
-      'title' :"Join Our Live",
-      'subtitle':"Classes and Webminars",
-      'description':"We offer live classes and webminars hosted by experienced instructors"
+      'image': "assets/liveclasses.png",
+      'title': "Join Our Live",
+      'subtitle': "Classes and Webminars",
+      'description':
+          "We offer live classes and webminars hosted by experienced instructors",
     },
-    
   ];
-   void nextPage() {
+  void nextPage() {
     if (_controller.page!.round() < Data.length - 1) {
       // setState(() {
       //   index++;
       // });
-       _controller.nextPage(
+      _controller.nextPage(
         duration: Duration(milliseconds: 300),
-        curve: Curves.easeInOut,);
+        curve: Curves.easeInOut,
+      );
     } else {
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (_) => 
-        LoginScreen()),
+        MaterialPageRoute(builder: (_) => LoginScreen()),
       );
     }
   }
 
-   void skipToLastPage() {
+  void skipToLastPage() {
     _controller.animateToPage(
       Data.length - 1,
       duration: Duration(milliseconds: 300),
@@ -67,40 +68,69 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   //       index--;
   //     });
   //   }  // Do nothing if already on the first screen
-    
+
   // }
-
-
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Column(
         children: [
-          Expanded(child: PageView.builder(
-            controller: _controller,
-            itemCount: Data.length,
-            itemBuilder: (context,index){
-              return  Column(
-                children: [
-                  SizedBox(height: 150,),
-          Padding(
-            padding: const EdgeInsets.only(right: 20,left: 20),
-            child: Image.asset(Data[index]['image'],height: 300,width: 200,),
+          Expanded(
+            child: PageView.builder(
+              controller: _controller,
+              itemCount: Data.length,
+              itemBuilder: (context, index) {
+                return Column(
+                  children: [
+                    SizedBox(height: 150),
+                    Padding(
+                      padding: const EdgeInsets.only(right: 20, left: 20),
+                      child: Image.asset(
+                        Data[index]['image'],
+                        height: 300,
+                        width: 200,
+                      ),
+                    ),
+                    SizedBox(height: 0),
+                    Text(
+                      Data[index]['title'],
+                      style: TextStyle(
+                        color: Colors.black,
+                        fontWeight: FontWeight.w400,
+                        fontSize: 25,
+                        height: 1,
+                      ),
+                    ),
+                    Text(
+                      Data[index]['subtitle'],
+                      style: TextStyle(
+                        color: Colors.blue,
+                        fontWeight: FontWeight.w400,
+                        fontSize: 25,
+                        height: 1,
+                      ),
+                    ),
+                    SizedBox(height: 60),
+                    Padding(
+                      padding: const EdgeInsets.only(right: 8, left: 8),
+                      child: Text(
+                        Data[index]['description'],
+                        style: TextStyle(
+                          color: Colors.black,
+                          fontWeight: FontWeight.w400,
+                          fontSize: 16,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                  ],
+                );
+              },
+            ),
           ),
-           SizedBox(height: 0,),
-          Text(Data[index]['title'],style: TextStyle(color: Colors.black,fontWeight: FontWeight.w400,fontSize: 25,height: 1),),
-          Text(Data[index]['subtitle'],style: TextStyle(color: Colors.blue,fontWeight: FontWeight.w400,fontSize: 25,height: 1),),
-          SizedBox(height:60,),
           Padding(
-            padding: const EdgeInsets.only(right: 8,left: 8),
-            child: Text(Data[index]['description'],style: TextStyle(color: Colors.black,fontWeight: FontWeight.w400,fontSize: 16), textAlign: TextAlign.center,),
-          ),
-
-            SizedBox(height: 190,),
-
-          Padding(
-            padding: const EdgeInsets.only(left: 15,right: 15),
+            padding: const EdgeInsets.only(left: 15, right: 15,bottom: 20),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -110,38 +140,41 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 // ),
                 InkWell(
                   onTap: () {
-                    setState(() {
-                      index = Data.length -1; //directly jump to last page of onBoarding
-                    });
+                skipToLastPage();
                   },
-                  child: Text("Skip",style: TextStyle(color: Colors.black,fontSize: 18,fontWeight: FontWeight.w400),)),
-            
-            
+                  child: Text(
+                    "Skip",
+                    style: TextStyle(
+                      color: Colors.black,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+                ),
+
                 //  CircleAvatar(
                 //   radius: 20,
                 //   child:IconButton(onPressed:nextPage , icon: Icon(Icons.arrow_forward)),
                 // )
-            
-                 InkWell(
+                InkWell(
                   onTap: nextPage,
-                   child: Row(
-                     children: [
-                       Text("Next",style: TextStyle(color: Colors.black,fontSize: 18,fontWeight: FontWeight.w400),),
-                       Icon(Icons.arrow_forward,color: Colors.blue,)
-                     ],
-                   ),
-                 ),
-              ]
+                  child: Row(
+                    children: [
+                      Text(
+                        "Next",
+                        style: TextStyle(
+                          color: Colors.black,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                      Icon(Icons.arrow_forward, color: Colors.blue),
+                    ],
+                  ),
+                ),
+              ],
             ),
           ),
-
-                ],
-              );
-
-
-          }))
-            
-
         ],
       ),
     );
