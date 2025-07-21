@@ -16,10 +16,10 @@ class LoginScreen extends StatelessWidget {
           child: Column(
             children: [
               Container(
-                height: 270,
+                height: 290,
                 width: double.maxFinite,
                 child: Image(
-                  image: AssetImage("assets/neplearn.png"),
+                  image: AssetImage("assets/newphoto.png"),
                   fit: BoxFit.fill,
                 ),
               ),
@@ -35,7 +35,7 @@ class LoginScreen extends StatelessWidget {
                       style: TextStyle(
                         color: Colors.black,
                         fontSize: 30,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w500,
                       ),
                     ),
                     SizedBox(height: 20),
@@ -43,7 +43,7 @@ class LoginScreen extends StatelessWidget {
                       "Enter your Email",
                       style: TextStyle(
                         color: Colors.black,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w400,
                         fontSize: 20,
                       ),
                     ),
@@ -73,7 +73,7 @@ class LoginScreen extends StatelessWidget {
                       "Enter your Password",
                       style: TextStyle(
                         color: Colors.black,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w400,
                         fontSize: 20,
                       ),
                     ),
@@ -101,16 +101,28 @@ class LoginScreen extends StatelessWidget {
                     SizedBox(height: 10),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
-                      children: [InkWell( 
-                        onTap: (){ 
-                          Navigator.push(context, MaterialPageRoute(builder: (_)=>ForgetScreen()));
-                        },
-                        child: Text("Forget password?"))],
+                      children: [
+                        InkWell(
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(builder: (_) => ForgetScreen()),
+                            );
+                          },
+                          child: Text(
+                            "Forget password?",
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 15,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                     SizedBox(height: 20),
                     InkWell(
                       onTap: () {
-                        Navigator.push(context, MaterialPageRoute(builder: (_)=>HomeScreen()));
+                       Navigator.pushNamed(context, "/dashboard");
                       },
                       child: Container(
                         height: 50,
