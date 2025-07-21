@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lms_mobile/screens/home_screen.dart';
 import 'package:lms_mobile/view/auth/forget_screen.dart';
 import 'package:lms_mobile/view/auth/signup_screen.dart';
 
@@ -107,20 +108,25 @@ class LoginScreen extends StatelessWidget {
                         child: Text("Forget password?"))],
                     ),
                     SizedBox(height: 20),
-                    Container(
-                      height: 50,
-                      width: double.maxFinite,
-                      decoration: BoxDecoration(
-                        color: Colors.indigo.withOpacity(0.9),
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: Center(
-                        child: Text(
-                          "Login",
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 20,
+                    InkWell(
+                      onTap: () {
+                        Navigator.push(context, MaterialPageRoute(builder: (_)=>HomeScreen()));
+                      },
+                      child: Container(
+                        height: 50,
+                        width: double.maxFinite,
+                        decoration: BoxDecoration(
+                          color: Colors.indigo.withOpacity(0.9),
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Center(
+                          child: Text(
+                            "Login",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 20,
+                            ),
                           ),
                         ),
                       ),
