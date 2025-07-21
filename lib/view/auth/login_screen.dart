@@ -122,7 +122,7 @@ class LoginScreen extends StatelessWidget {
                     SizedBox(height: 20),
                     InkWell(
                       onTap: () {
-                        Navigator.push(context, MaterialPageRoute(builder: (_)=>HomeScreen()));
+                       Navigator.pushNamed(context, "/dashboard");
                       },
                       child: Container(
                         height: 50,
