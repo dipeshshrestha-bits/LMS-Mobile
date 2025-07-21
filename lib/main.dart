@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/screens/dashboard_screen.dart';
 import 'package:lms_mobile/view/auth/login_screen.dart';
-import 'package:lms_mobile/view/onboarding/splash_screen.dart';
+
 
 void main() {
   runApp(const MyApp());
