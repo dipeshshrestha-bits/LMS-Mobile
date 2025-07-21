@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lms_mobile/view/auth/reset_password_screen.dart';
 
 class ForgetScreen extends StatelessWidget {
   const ForgetScreen({super.key});
@@ -54,26 +55,31 @@ class ForgetScreen extends StatelessWidget {
                 fillColor: Colors.white30,
                 border: InputBorder.none,
                 prefixIcon: Icon(Icons.lock, color: Colors.black),
-                hintText: "Enter your Password",
+                hintText: "Enter your Email address",
                 hintStyle: TextStyle(color: Colors.grey),
               ),
               style: TextStyle(color: Colors.grey),
             ),
             SizedBox(height: 20,),
-            Container(
-              height: 50,
-              width: double.maxFinite,
-              decoration: BoxDecoration( 
-                color: Colors.indigo,
-                borderRadius: BorderRadius.circular(10)
-              ),
-              child: Center(
-                child: Text(
-                  "Reset Password",
-                  style: TextStyle(fontWeight: FontWeight.bold,fontSize: 20,color: Colors.white),
+            InkWell(
+              onTap: (){ 
+                Navigator.push(context, MaterialPageRoute(builder: (_)=>ResetPasswordScreen()));
+              },
+              child: Container(
+                height: 50,
+                width: double.maxFinite,
+                decoration: BoxDecoration( 
+                  color: Colors.indigo,
+                  borderRadius: BorderRadius.circular(10)
                 ),
+                child: Center(
+                  child: Text(
+                    "Reset Password",
+                    style: TextStyle(fontWeight: FontWeight.bold,fontSize: 20,color: Colors.white),
+                  ),
+                ),
+                
               ),
-              
             ),
           ],
         ),
