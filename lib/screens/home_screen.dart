@@ -14,33 +14,29 @@ class HomeScreen extends StatelessWidget {
       {'title': "DJango", 'subtitle': "16 courses"},
     ];
 
-    List<Map> demand =[
+    List<Map> demand = [
       {
-        'image':"assets/books.png",
-        'title':"App development demo classes-Zoom course 2083",
-        'subtitle':"Bibek Acharya",
-        'payment':"Free"
+        'image': "assets/books.png",
+        'title': "App development demo classes-Zoom course 2083",
+        'subtitle': "Bibek Acharya",
+        'payment': "Free",
       },
 
       {
-        'image':"assets/career.png",
-        'title':"Graphic Designing  classes-(Basic to Advanced)",
-        'subtitle':"Dipesh Shrestha",
-        'payment':"\$300"
+        'image': "assets/career.png",
+        'title': "Graphic Designing  classes-(Basic to Advanced)",
+        'subtitle': "Dipesh Shrestha",
+        'payment': "\$300",
       },
-
 
       {
-        'image':"assets/career.png",
-        'title':"Django classes-Zoom course 2083",
-        'subtitle':"Bibek Acharya",
-        'payment':"Free"
+        'image': "assets/career.png",
+        'title': "Django classes-Zoom course 2083",
+        'subtitle': "Bibek Acharya",
+        'payment': "Free",
       },
-
-      
     ];
     return Scaffold(
-      
       appBar: AppBar(toolbarHeight: 1),
 
       body: SingleChildScrollView(
@@ -52,7 +48,7 @@ class HomeScreen extends StatelessWidget {
                 SizedBox(width: 10),
                 CircleAvatar(radius: 25, backgroundColor: Colors.black),
                 SizedBox(width: 10),
-        
+
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -76,7 +72,7 @@ class HomeScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-        
+
                 SizedBox(width: 75),
                 CircleAvatar(
                   radius: 15,
@@ -84,7 +80,7 @@ class HomeScreen extends StatelessWidget {
                   child: Icon(Icons.share, color: Colors.indigo),
                 ),
                 SizedBox(width: 15),
-        
+
                 CircleAvatar(
                   radius: 15,
                   // backgroundColor: Colors.blue,
@@ -93,7 +89,7 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
             SizedBox(height: 25),
-        
+
             CarouselSlider(
               items: [
                 Image.asset('assets/books.png'),
@@ -106,18 +102,17 @@ class HomeScreen extends StatelessWidget {
                 height: 200,
                 autoPlay: true,
                 enlargeCenterPage: true,
-                
               ),
             ),
             SizedBox(height: 15),
-        
+
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Row(
                   children: [
                     SizedBox(width: 15),
-                    Icon(Icons.category, color: Colors.black),
+                    Icon(Icons.category, color: Colors.green),
                     SizedBox(width: 10),
                     Text(
                       "All Categories",
@@ -129,7 +124,7 @@ class HomeScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-        
+
                 Padding(
                   padding: const EdgeInsets.only(right: 15),
                   child: Icon(Icons.arrow_forward_ios, color: Colors.blue),
@@ -137,7 +132,7 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
             SizedBox(height: 15),
-        
+
             SizedBox(
               height: 120,
               child: ListView.builder(
@@ -151,10 +146,8 @@ class HomeScreen extends StatelessWidget {
                       width: 150,
                       decoration: BoxDecoration(
                         color: Colors.black,
-                        
+
                         borderRadius: BorderRadius.circular(15),
-                        
-                       
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.center,
@@ -168,7 +161,7 @@ class HomeScreen extends StatelessWidget {
                               fontWeight: FontWeight.w400,
                             ),
                           ),
-        
+
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
@@ -190,73 +183,195 @@ class HomeScreen extends StatelessWidget {
                 },
               ),
             ),
-        
-            SizedBox(height: 20,),
-        
+
+            SizedBox(height: 20),
+
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Row(
                   children: [
                     SizedBox(width: 15),
-                    Icon(Icons.library_books, color: Colors.black),
+                    Icon(Icons.library_books, color: Colors.green),
                     SizedBox(width: 10),
                     Text(
                       "In Demand Courses",
                       style: TextStyle(
                         color: Colors.black,
-                        fontSize: 17,
+                        fontSize: 18,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
                   ],
                 ),
-        
+
                 Padding(
                   padding: const EdgeInsets.only(right: 15),
                   child: Icon(Icons.arrow_forward_ios, color: Colors.blue),
                 ),
               ],
             ),
-            SizedBox(height: 20,),
-        
+            SizedBox(height: 20),
+
             SizedBox(
-              height: 260,
+              height: 280,
               child: ListView.builder(
                 itemCount: demand.length,
                 scrollDirection: Axis.horizontal,
-                itemBuilder: (context,index){
-                return Padding(
-                  padding: const EdgeInsets.all(15),
-                  child: Container(
-                    height: 100,
-                    width: 200,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          height: 100,
-                          width: 200,
-                          decoration: BoxDecoration(
-                            image: DecorationImage(image: AssetImage(demand[index]['image'])),
-                            color: Colors.grey[200],
-                            borderRadius: BorderRadius.circular(15)
+                itemBuilder: (context, index) {
+                  return Padding(
+                    padding: const EdgeInsets.all(15),
+                    child: Container(
+                      height: 100,
+                      width: 200,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Container(
+                            height: 120,
+                            width: 200,
+                            decoration: BoxDecoration(
+                              image: DecorationImage(
+                                image: AssetImage(demand[index]['image']),
+                              ),
+                              color: Colors.grey[200],
+                              borderRadius: BorderRadius.circular(15),
+                            ),
                           ),
-                        ),
-                              
-                        Text(demand[index]['title'],style: TextStyle(color: Colors.black,fontSize: 18,fontWeight: FontWeight.w400),),
-                        Text("by ${demand[index]['subtitle']}",style: TextStyle(color: Colors.black87,fontSize: 13,fontWeight: FontWeight.normal),),
-                        Text(demand[index]['payment'],style: TextStyle(color: Colors.indigoAccent,fontSize: 20,fontWeight: FontWeight.w500),)
-                      ],
+
+                          Text(
+                            demand[index]['title'],
+                            style: TextStyle(
+                              color: Colors.black,
+                              fontSize: 18,
+                              fontWeight: FontWeight.w400,
+                            ),
+                          ),
+                          Text(
+                            "by ${demand[index]['subtitle']}",
+                            style: TextStyle(
+                              color: Colors.black87,
+                              fontSize: 13,
+                              fontWeight: FontWeight.normal,
+                            ),
+                          ),
+                          Text(
+                            demand[index]['payment'],
+                            style: TextStyle(
+                              color: Colors.indigoAccent,
+                              fontSize: 20,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                              
-                  ),
-                );
-              }),
-            )
+                  );
+                },
+              ),
+            ),
+
+            SizedBox(height: 20),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: [
+                    SizedBox(width: 15),
+                    Icon(Icons.recent_actors, color: Colors.green),
+                    SizedBox(width: 10),
+                    Text(
+                      "Recently Added",
+                      style: TextStyle(
+                        color: Colors.black,
+                        fontSize: 18,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+
+                Padding(
+                  padding: const EdgeInsets.only(right: 15),
+                  child: Icon(Icons.arrow_forward_ios, color: Colors.blue),
+                ),
+              ],
+            ),
+            SizedBox(height: 20),
+
+            SizedBox(
+              height: 250,
+              child: ListView.builder(
+                scrollDirection: Axis.horizontal,
+                itemCount: Recently.length,
+                itemBuilder: (context, index) {
+                  return Padding(
+                    padding: const EdgeInsets.only(left: 20),
+                    child: Container(
+                      height: 300,
+                      width: 200,
+
+                      child: Column(
+                        children: [
+                          Container(
+                            height: 120,
+                            width: 300,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(15),
+                              color: Colors.grey[200],
+                            ),
+                            child: Image.asset(Recently[index]['image']),
+                          ),
+
+                          Text(
+                            Recently[index]['title'],
+                            style: TextStyle(
+                              color: Colors.black,
+                              fontSize: 20,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          Text(
+                            Recently[index]['subtitle'],
+                            style: TextStyle(
+                              color: Colors.black,
+                              fontSize: 15,
+                              fontWeight: FontWeight.w300,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
           ],
         ),
       ),
     );
   }
 }
+
+List<Map> Recently = [
+  {
+    'image': "assets/books.png",
+    'title': "Fronted Development with Python",
+    'subtitle': "Learning with best developer from pokhara ",
+  },
+  {
+    'image': "assets/career.png",
+    'title': "Backend Development with Python",
+    'subtitle': "Learning with best developer from pokhara ",
+  },
+  {
+    'image': "assets/login.png",
+    'title': "Cyber Security Courses",
+    'subtitle': "Learning with best developer from pokhara ",
+  },
+  {
+    'image': "assets/google.png",
+    'title': "Mern Stack Development",
+    'subtitle': "Learning with best developer from pokhara ",
+  },
+];
