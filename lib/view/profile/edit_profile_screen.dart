@@ -5,42 +5,30 @@ class EditProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(toolbarHeight: 1),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
-        child: Column(
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                SizedBox(width: 8),
-                Text(
-                  "Edit Profile",
-                  style: TextStyle(
-                    color: Colors.black,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 20,
-                  ),
-                ),
-              ],
-            ),
-            Container( 
-              height: 100,
-              width: double.maxFinite,
-              decoration: BoxDecoration( 
-                color: Colors.amber
+    return Scaffold( 
+      appBar: AppBar( 
+        backgroundColor: Colors.indigo,
+      ),
+      body: Column( 
+        children: [ 
+         Container( 
+          height: 200,
+          width: double.maxFinite, 
+          decoration: BoxDecoration( 
+            color: Colors.indigo
+          ),  
+          child: Column(
+            children: [
+              CircleAvatar( 
+                radius: 80,
+                backgroundColor: Colors.amber,
+                backgroundImage: AssetImage("assets/neplearn.png"),
               ),
-              child: CircleAvatar( 
-                radius: 50,
-               backgroundImage: AssetImage("assets/neplearn.png"),
-              ),  
-              
-            )
-           
-             
-          ],
-        ),
+            ],
+          ),
+         ),
+         SizedBox(height: 20)
+        ],
       ),
     );
   }
