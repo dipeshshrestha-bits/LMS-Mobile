@@ -10,12 +10,18 @@ class SettingScreen extends StatelessWidget {
         iconTheme: IconThemeData(color: Colors.white),
         backgroundColor: Colors.indigo,
 
-        title: Text("Settings", style: TextStyle(color: Colors.white)),
+        title: Text("Edit Profile", style: TextStyle(color: Colors.white)),
       ),
       body: Column( 
         children: [ 
-          ListView( 
-             
+          Container( 
+            height: 100,
+            width: 100,
+            decoration: BoxDecoration( 
+              color:Colors.grey, 
+              
+            ),
+            child: Image(image: AssetImage("assets/nep learn.png")),
           )
         ],
       ),
