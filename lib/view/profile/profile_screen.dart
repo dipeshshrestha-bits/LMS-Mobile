@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/view/profile/edit_profile_screen.dart';
 import 'package:lms_mobile/view/profile/setting_screen.dart';
+
 import 'package:lms_mobile/view/profile/widget/profile_listlitle_widget.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -8,6 +9,24 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // var isDark = MediaQuery.of(context).platformBrightness == Brightness.dark;
+
+    // final List<Map<String, dynamic>> profileOptions = [
+    //   {
+    //     'title': 'Settings',
+    //     'icon': Icons.settings,
+    //     'onTap': () {
+    //       Navigator.push(
+    //         context,
+    //         MaterialPageRoute(builder: (_) => SettingScreen()),
+    //       );
+    //     },
+    //   },
+    //   {'title': 'Logout', 'icon': Icons.logout, 'onTap': () {}},
+    //   {'title': 'Privacy Policy', 'icon': Icons.lock, 'onTap': () {}},
+    //   {'title': 'Help & Support', 'icon': Icons.help_outline, 'onTap': () {}},
+    //   {'title': 'Rate us', 'icon': Icons.star, 'onTap': () {}},
+    // ];
 
     return Scaffold(
       appBar: AppBar(
@@ -73,7 +92,7 @@ class ProfileScreen extends StatelessWidget {
               // ),
               ProfileListTileWidget(
                 onPress: () { 
-                 
+                  Navigator.push(context, MaterialPageRoute(builder: (_)=>SettingScreen()));
                 },
                 title: "Setting",
                 icon: Icon(Icons.settings),

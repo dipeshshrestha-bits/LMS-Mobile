@@ -28,27 +28,28 @@ class ProfileListTileWidget extends StatelessWidget {
           borderRadius: BorderRadius.circular(100),
           color: color.withOpacity(0.2),
         ),
-        child: icon, 
+        child: icon,
       ),
       title: Text(
-        title, 
+        title,
         style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: color),
       ),
-      trailing: isEndIcon
-          ? Container(
-              height: 40,
-              width: 40,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(100),
-                color: Colors.grey.withOpacity(0.2),
-              ),
-              child: const Icon(
-                Icons.arrow_forward_ios_outlined,
-                size: 18,
-                color: Colors.grey,
-              ),
-            )
-          : null,
+      trailing:
+          isEndIcon
+              ? Container(
+                height: 40,
+                width: 40,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(100),
+                  color: Colors.grey.withOpacity(0.2),
+                ),
+                child: const Icon(
+                  Icons.arrow_forward_ios_outlined,
+                  size: 18,
+                  color: Colors.grey,
+                ),
+              )
+              : null,
     );
   }
 }
