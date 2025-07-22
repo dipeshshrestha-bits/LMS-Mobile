@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lms_mobile/view/profile/blocked_screen.dart';
 import 'package:lms_mobile/view/profile/change_password_screen.dart';
 import 'package:lms_mobile/view/profile/profile_screen.dart';
+
 import 'package:lms_mobile/view/profile/widget/setting_listtile_widget.dart';
 
 class SettingScreen extends StatelessWidget {
@@ -11,10 +12,15 @@ class SettingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        leading: InkWell(
+          onTap: () {
+            Navigator.push(context, MaterialPageRoute(builder: (_)=>ProfileScreen()));
+          },
+          child: Icon(Icons.arrow_back,color: Colors.white,)),
         // iconTheme: IconThemeData(color: Colors.white),
-        leading: IconButton(onPressed: (){
-          Navigator.push(context, MaterialPageRoute(builder: (_)=>ProfileScreen()));
-        }, icon: Icon(Icons.arrow_back,color: Colors.white,)),
+      //   leading: IconButton(onPressed: (){
+      //     Navigator.push(context, MaterialPageRoute(builder: (_)=>ProfileScreen(),fullscreenDialog: true));
+      //   }, icon: Icon(Icons.arrow_back,color: Colors.white,)),
        backgroundColor: Colors.indigo,
 
         title: Text(
