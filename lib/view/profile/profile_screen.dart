@@ -91,8 +91,8 @@ class ProfileScreen extends StatelessWidget {
               //   ),
               // ),
               ProfileListTileWidget(
-                onPress: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (_)=> SettingScreen()));
+                onPress: () { 
+                  Navigator.push(context, MaterialPageRoute(builder: (_)=>SettingScreen()));
                 },
                 title: "Setting",
                 icon: Icon(Icons.settings),
@@ -101,8 +101,24 @@ class ProfileScreen extends StatelessWidget {
                 ProfileListTileWidget(
                 onPress: () {
                 },
-                title: "hello",
-                icon: Icon(Icons.holiday_village),
+                title: "privacy policy",
+                icon: Icon(Icons.lock),
+                color: Colors.indigo,
+                isEndIcon: true,
+              ), 
+               ProfileListTileWidget(
+                onPress: () {
+                },
+                title: "Help and Support",
+                icon: Icon(Icons.help_outline),
+                color: Colors.indigo,
+                isEndIcon: true,
+              ),
+               ProfileListTileWidget(
+                onPress: () {
+                },
+                title: "Rate us",
+                icon: Icon(Icons.help_outline),
                 color: Colors.indigo,
                 isEndIcon: true,
               ),
