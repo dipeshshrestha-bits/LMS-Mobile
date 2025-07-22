@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/view/profile/edit_profile_screen.dart';
 import 'package:lms_mobile/view/profile/setting_screen.dart';
+
 import 'package:lms_mobile/view/profile/widget/profile_listlitle_widget.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -8,7 +9,7 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var isDark = MediaQuery.of(context).platformBrightness == Brightness.dark;
+    // var isDark = MediaQuery.of(context).platformBrightness == Brightness.dark;
 
     // final List<Map<String, dynamic>> profileOptions = [
     //   {
@@ -90,7 +91,9 @@ class ProfileScreen extends StatelessWidget {
               //   ),
               // ),
               ProfileListTileWidget(
-                onPress: () {},
+                onPress: () {
+                  Navigator.push(context, MaterialPageRoute(builder: (_)=> SettingScreen()));
+                },
                 title: "Setting",
                 icon: Icon(Icons.settings),
                 color: Colors.indigo,
