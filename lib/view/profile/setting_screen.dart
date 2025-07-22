@@ -1,98 +1,108 @@
-// import 'package:flutter/material.dart';
-
-// class SettingScreen extends StatelessWidget {
-//   const SettingScreen({super.key});
-
-//   @override
-//   Widget build(BuildContext context) {
-//     List<Map> setting =[
-//       {
-//         'icon':Icons.edit,
-//         'title':"Change Password"
-//       },
-//       {
-//         'icon':Icons.block,
-//         'title':"Blocked accounts"
-//       },
-//       {
-//         'icon':Icons.info_outline,
-//         'title':"Terms of Use"
-//       },
-//       {
-//         'icon':Icons.info_outline,
-//         'title':"Privacy Policy"
-//       },
-//       {
-//         'icon':Icons.delete,
-//         'title':"Delete Account"
-//       },
-//     ];
-//     return Scaffold(
-//       appBar: AppBar(
-//         iconTheme: IconThemeData(color: Colors.white),
-//         backgroundColor: Colors.indigo,
-        
-
-//         title: Text("Settings", style: TextStyle(color: Colors.white)),
-//         centerTitle: true,
-//       ),
-//       body: Column( 
-//         children: [ 
-//           Expanded(
-//             child: ListView.builder(
-//               itemCount: setting.length,
-//               itemBuilder: (context,index){
-//               return InkWell(
-//                 onTap: () {
-//                   if(index == 0){
-//                     Navigator.push(context, MaterialPageRoute(builder: (_)=>))
-//                   }
-                  
-//                 },
-//                 child: Container(
-                  
-//                   height: 70,
-//                   width: double.maxFinite,
-//                   decoration: BoxDecoration(border: Border.all(
-//                     width: 0.095,
-//                     color: Colors.black,
-                    
-//                   ),
-//                   // color: Colors.red
-//                   ),
-//                   child: Row(
-//                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-//                     children: [
-//                       Row(
-//                         children: [
-//                           SizedBox(width: 10,),
-//                           Icon(setting[index]['icon'],),
-//                           SizedBox(width: 10,),
-//                           Text(setting[index]['title'],style: TextStyle(color: Colors.black,fontSize: 15,fontWeight: FontWeight.w400),)
-//                         ],
-//                       ),
-//                       Padding(
-//                         padding: const EdgeInsets.only(right: 10),
-//                         child: Icon(Icons.navigate_next,color: Colors.black,),
-//                       )
-//                     ],
-//                   ),
-//                 ),
-//               );
-//             }),
-//           )
-//         ],
-//       ),
-//     );
-//   }
-// }
 import 'package:flutter/material.dart';
+import 'package:lms_mobile/view/profile/blocked_screen.dart';
+import 'package:lms_mobile/view/profile/change_password_screen.dart';
+import 'package:lms_mobile/view/profile/profile_screen.dart';
+import 'package:lms_mobile/view/profile/widget/setting_listtile_widget.dart';
 
 class SettingScreen extends StatelessWidget {
   const SettingScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Container();
+    return Scaffold(
+      appBar: AppBar(
+        // iconTheme: IconThemeData(color: Colors.white),
+        leading: IconButton(onPressed: (){
+          Navigator.push(context, MaterialPageRoute(builder: (_)=>ProfileScreen()));
+        }, icon: Icon(Icons.arrow_back,color: Colors.white,)),
+       backgroundColor: Colors.indigo,
+
+        title: Text(
+          "Setting",
+          style: TextStyle(fontSize: 25, fontWeight: FontWeight.w500,color: Colors.white),
+        ),
+        centerTitle: true,
+      ),
+
+      body: Column(
+        children: [
+          SizedBox(height: 10,),
+          SettingListtileWidget(
+            onPress: () {
+              Navigator.push(context, MaterialPageRoute(builder: (_)=>ChangePasswordScreen()));
+            },
+            title: "Change Password",
+            icon: Icon(Icons.edit),
+            color: Colors.black,
+            isEndIcon: true,
+          ),
+          SizedBox(height: 10,),
+          SettingListtileWidget(
+            onPress: () {
+              Navigator.push(context, MaterialPageRoute(builder: (_)=>BlockedScreen()));
+            },
+            title: "Blocked Accounts",
+            icon: Icon(Icons.info_outline),
+            color: Colors.black,
+            isEndIcon: true,
+          ),
+          SizedBox(height: 10,),
+          SettingListtileWidget(
+            onPress: () {},
+            title: "Terms of use",
+            icon: Icon(Icons.info_outline),
+            color: Colors.black,
+            isEndIcon: true,
+          ),
+          SizedBox(height: 10,),
+          SettingListtileWidget(
+            onPress: () {},
+            title: "Privacy Policy",
+            icon: Icon(Icons.edit),
+            color: Colors.black,
+            isEndIcon: true,
+          ),
+          SizedBox(height: 10,),
+          SettingListtileWidget(
+            onPress: () {
+              showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text("Delete Account"),
+          content: Text("Are you sure you want to delete your account? This action cannot be undone."),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop(); 
+              },
+              child: Text("Cancel"),
+            ),
+            TextButton(
+              onPressed: () {
+                
+                Navigator.of(context).pop(); 
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text('Account Deleted'),backgroundColor: Colors.red,),
+                );
+              },
+              child: Text(
+                "Delete",
+                style: TextStyle(color: Colors.red),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+            },
+            title: "Delete Account",
+            icon: Icon(Icons.delete),
+            color: Colors.black,
+            isEndIcon: true,
+          ),
+        ],
+      ),
+    );
   }
 }

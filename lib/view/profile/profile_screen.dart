@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:lms_mobile/view/profile/edit_profile_screen.dart';
 import 'package:lms_mobile/view/profile/setting_screen.dart';
+
 import 'package:lms_mobile/view/profile/widget/profile_listlitle_widget.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -9,29 +11,32 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     // var isDark = MediaQuery.of(context).platformBrightness == Brightness.dark;
 
-    final List<Map<String, dynamic>> profileOptions = [
-      {
-        'title': 'Settings',
-        'icon': Icons.settings,
-        'onTap': () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (_) => SettingScreen()),
-          );
-        },
-      },
-      {'title': 'Logout', 'icon': Icons.logout, 'onTap': () {}},
-      {'title': 'Privacy Policy', 'icon': Icons.lock, 'onTap': () {}},
-      {'title': 'Help & Support', 'icon': Icons.help_outline, 'onTap': () {}},
-      {'title': 'Rate us', 'icon': Icons.star, 'onTap': () {}},
-    ];
+    // final List<Map<String, dynamic>> profileOptions = [
+    //   {
+    //     'title': 'Settings',
+    //     'icon': Icons.settings,
+    //     'onTap': () {
+    //       Navigator.push(
+    //         context,
+    //         MaterialPageRoute(builder: (_) => SettingScreen()),
+    //       );
+    //     },
+    //   },
+    //   {'title': 'Logout', 'icon': Icons.logout, 'onTap': () {}},
+    //   {'title': 'Privacy Policy', 'icon': Icons.lock, 'onTap': () {}},
+    //   {'title': 'Help & Support', 'icon': Icons.help_outline, 'onTap': () {}},
+    //   {'title': 'Rate us', 'icon': Icons.star, 'onTap': () {}},
+    // ];
 
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
         centerTitle: true,
 
-        title: Text("Profile",style: TextStyle(fontSize:25,fontWeight: FontWeight.w500),),
+        title: Text(
+          "Profile",
+          style: TextStyle(fontSize: 25, fontWeight: FontWeight.w500),
+        ),
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(vertical: 20),
@@ -50,31 +55,56 @@ class ProfileScreen extends StatelessWidget {
               ),
               Text("bahadurthapaSamir@gmail.com"),
               SizedBox(height: 20),
-              Container(
-                height: 50,
-                width: 150,
-                decoration: BoxDecoration(
-                  color: Colors.indigo.withOpacity(0.9),
-                  borderRadius: BorderRadius.circular(30),
-                ),
-                child: Center(
-                  child: Text(
-                    "Edit Profile",
-                    style: TextStyle(color: Colors.white, fontSize: 17),
+              InkWell(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => EditProfileScreen()),
+                  );
+                },
+                child: Container(
+                  height: 50,
+                  width: 150,
+                  decoration: BoxDecoration(
+                    color: Colors.indigo.withOpacity(0.9),
+                    borderRadius: BorderRadius.circular(30),
+                  ),
+                  child: Center(
+                    child: Text(
+                      "Edit Profile",
+                      style: TextStyle(color: Colors.white, fontSize: 17),
+                    ),
                   ),
                 ),
               ),
               SizedBox(height: 30),
               Divider(),
               SizedBox(height: 10),
-              ...profileOptions.map(
-                (item) => ProfileListTileWidget(
-                  title: item['title'],
-                  icon: Icon(item['icon']),
-                  color: Colors.indigo,
-                  onPress: item['onTap'],
-                  isEndIcon: true,
-                ),
+
+              // ...profileOptions.map(
+              //   (item) => ProfileListTileWidget(
+              //     title: item['title'],
+              //     icon: Icon(item['icon']),
+              //     color: Colors.indigo,
+              //     onPress: item['onTap'],
+              //     isEndIcon: true,
+              //   ),
+              // ),
+              ProfileListTileWidget(
+                onPress: () {
+                  Navigator.push(context, MaterialPageRoute(builder: (_)=> SettingScreen()));
+                },
+                title: "Setting",
+                icon: Icon(Icons.settings),
+                color: Colors.indigo,
+              ),
+                ProfileListTileWidget(
+                onPress: () {
+                },
+                title: "hello",
+                icon: Icon(Icons.holiday_village),
+                color: Colors.indigo,
+                isEndIcon: true,
               ),
             ],
           ),
