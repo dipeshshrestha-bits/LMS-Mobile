@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/screens/home_screen.dart';
 import 'package:lms_mobile/screens/library_screen.dart';
-import 'package:lms_mobile/screens/profile_screen.dart';
+import 'package:lms_mobile/view/profile/profile_screen.dart';
 
 // You should create a proper community screen or use a placeholder
 class CommunityScreen extends StatelessWidget {
