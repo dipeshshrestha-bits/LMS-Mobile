@@ -9,25 +9,6 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // var isDark = MediaQuery.of(context).platformBrightness == Brightness.dark;
-
-    // final List<Map<String, dynamic>> profileOptions = [
-    //   {
-    //     'title': 'Settings',
-    //     'icon': Icons.settings,
-    //     'onTap': () {
-    //       Navigator.push(
-    //         context,
-    //         MaterialPageRoute(builder: (_) => SettingScreen()),
-    //       );
-    //     },
-    //   },
-    //   {'title': 'Logout', 'icon': Icons.logout, 'onTap': () {}},
-    //   {'title': 'Privacy Policy', 'icon': Icons.lock, 'onTap': () {}},
-    //   {'title': 'Help & Support', 'icon': Icons.help_outline, 'onTap': () {}},
-    //   {'title': 'Rate us', 'icon': Icons.star, 'onTap': () {}},
-    // ];
-
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
@@ -91,32 +72,32 @@ class ProfileScreen extends StatelessWidget {
               //   ),
               // ),
               ProfileListTileWidget(
-                onPress: () { 
-                  Navigator.push(context, MaterialPageRoute(builder: (_)=>SettingScreen()));
+                onPress: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => SettingScreen()),
+                  );
                 },
                 title: "Setting",
                 icon: Icon(Icons.settings),
                 color: Colors.indigo,
               ),
-                ProfileListTileWidget(
-                onPress: () {
-                },
+              ProfileListTileWidget(
+                onPress: () {},
                 title: "privacy policy",
                 icon: Icon(Icons.lock),
                 color: Colors.indigo,
                 isEndIcon: true,
-              ), 
-               ProfileListTileWidget(
-                onPress: () {
-                },
+              ),
+              ProfileListTileWidget(
+                onPress: () {},
                 title: "Help and Support",
                 icon: Icon(Icons.help_outline),
                 color: Colors.indigo,
                 isEndIcon: true,
               ),
-               ProfileListTileWidget(
-                onPress: () {
-                },
+              ProfileListTileWidget(
+                onPress: () {},
                 title: "Rate us",
                 icon: Icon(Icons.help_outline),
                 color: Colors.indigo,

@@ -16,7 +16,7 @@ class SettingScreen extends StatelessWidget {
           Navigator.push(context, MaterialPageRoute(builder: (_)=>ProfileScreen()));
         }, icon: Icon(Icons.arrow_back,color: Colors.white,)),
        backgroundColor: Colors.indigo,
-
+      
         title: Text(
           "Setting",
           style: TextStyle(fontSize: 25, fontWeight: FontWeight.w500,color: Colors.white),
