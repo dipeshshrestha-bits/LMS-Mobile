@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lms_mobile/screens/all_courses_screens/pdf_viewer_screen.dart';
 
 class LibraryScreen extends StatelessWidget {
   const LibraryScreen({super.key});
@@ -64,69 +65,83 @@ class LibraryScreen extends StatelessWidget {
                             left: 10,
                             right: 10,
                           ),
-                          child: Container(
-                            height: 100,
-                            width: double.maxFinite,
-                            decoration: BoxDecoration(
-                              border: Border.all(width: 0.5),
-                              borderRadius: BorderRadius.circular(15),
-                            ),
-                            child: Row(
-                              children: [
-                                Container(
-                                  height: 100,
-                                  width: 130,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(15),
-                                    color: Colors.grey[200],
-                                  ),
+                          child: InkWell(
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder:
+                                      (_) => PdfViewerScreen(
+                                        pdf: courses[index]['pdf'],
+                                      ),
+                                ),
+                              );
+                            },
+                            child: Container(
+                              height: 100,
+                              width: double.maxFinite,
+                              decoration: BoxDecoration(
+                                border: Border.all(width: 0.5),
+                                borderRadius: BorderRadius.circular(15),
+                              ),
+                              child: Row(
+                                children: [
+                                  Container(
+                                    height: 100,
+                                    width: 130,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(15),
+                                      color: Colors.grey[200],
+                                    ),
 
-                                  child: Image.asset(courses[index]['image']),
-                                ),
-                                SizedBox(width: 15),
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      courses[index]['title'],
-                                      overflow: TextOverflow.ellipsis,
-                                      maxLines: 2,
-                                      style: TextStyle(
-                                        color: Colors.black,
-                                        fontSize: 18,
-                                        fontWeight: FontWeight.w400,
-                                      ),
-                                    ),
-                                    SizedBox(height: 10),
-                                    Row(
-                                      children: [
-                                        Image.asset(
-                                          "assets/clock.png",
-                                          height: 15,
+                                    child: Image.asset(courses[index]['image']),
+                                  ),
+                                  SizedBox(width: 15),
+                                  Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        courses[index]['title'],
+                                        overflow: TextOverflow.ellipsis,
+                                        maxLines: 2,
+                                        style: TextStyle(
+                                          color: Colors.black,
+                                          fontSize: 18,
+                                          fontWeight: FontWeight.w400,
                                         ),
-                                        SizedBox(width: 5),
-                                        Text(
-                                          courses[index]['duration'],
-                                          style: TextStyle(
-                                            color: Colors.black,
-                                            fontSize: 13,
-                                            fontWeight: FontWeight.w400,
+                                      ),
+                                      SizedBox(height: 10),
+                                      Row(
+                                        children: [
+                                          Image.asset(
+                                            "assets/clock.png",
+                                            height: 15,
                                           ),
-                                        ),
-                                      ],
-                                    ),
-                                    SizedBox(height: 2),
-                                    Text(
-                                      "Rs ${courses[index]['fee']}",
-                                      style: TextStyle(
-                                        color: Colors.green,
-                                        fontSize: 18,
-                                        fontWeight: FontWeight.w500,
+                                          SizedBox(width: 5),
+                                          Text(
+                                            courses[index]['duration'],
+                                            style: TextStyle(
+                                              color: Colors.black,
+                                              fontSize: 13,
+                                              fontWeight: FontWeight.w400,
+                                            ),
+                                          ),
+                                        ],
                                       ),
-                                    ),
-                                  ],
-                                ),
-                              ],
+                                      SizedBox(height: 2),
+                                      Text(
+                                        "Rs ${courses[index]['fee']}",
+                                        style: TextStyle(
+                                          color: Colors.green,
+                                          fontSize: 18,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         );
@@ -150,29 +165,34 @@ List<Map> courses = [
     'title': "App Development Courses",
     'duration': "10 hr 30 min",
     'fee': "10000",
+    'pdf': "https://www.tutorialspoint.com/android/android_tutorial.pdf",
   },
   {
     'image': "assets/career.png",
     'title': "Digital Marketing Courses",
     'duration': "10 hr 30 min",
     'fee': "9000",
+    'pdf': "https://www.tutorialspoint.com/android/android_tutorial.pdf",
   },
   {
     'image': "assets/login.png",
     'title': "Graphic Designing Courses",
     'duration': "10 hr 30 min",
     'fee': "7000",
+    'pdf': "https://www.tutorialspoint.com/android/android_tutorial.pdf",
   },
   {
     'image': "assets/liveclasses.png",
     'title': "Django Courses",
     'duration': "10 hr 30 min",
     'fee': "13000",
+    'pdf': "https://www.tutorialspoint.com/android/android_tutorial.pdf",
   },
   {
     'image': "assets/liveclasses.png",
-    'title': "Django Courses ",
+    'title': "Cyber Security Courses ",
     'duration': "10 hr 30 min",
     'fee': "13000",
+    'pdf': "https://www.tutorialspoint.com/android/android_tutorial.pdf",
   },
 ];
