@@ -14,30 +14,34 @@ class EditProfileWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column( 
-      children: [ 
-        Text(label,style: TextStyle(color: Colors.amber),), 
-        SizedBox(height: 10), 
-        TextFormField(
-            keyboardType: keyboardType,
-            decoration: InputDecoration(
-              hintText: hintText,
-              hintStyle: const TextStyle(color: Colors.grey, fontSize: 15),
-              contentPadding: const EdgeInsets.symmetric(horizontal: 10),
-              filled: true,
-              fillColor: Colors.white30,
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(5),
-                borderSide: const BorderSide(width: 1, color: Colors.black),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Column(  
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [ 
+          Text(label,style: TextStyle(color: Colors.black,fontWeight: FontWeight.bold,fontSize: 20),), 
+          SizedBox(height: 10), 
+          TextFormField(
+              keyboardType: keyboardType,
+              decoration: InputDecoration(
+                hintText: hintText,
+                hintStyle: const TextStyle(color: Colors.grey, fontSize: 15),
+                contentPadding: const EdgeInsets.symmetric(horizontal: 10),
+                filled: true,
+                fillColor: Colors.white30,
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(5),
+                  borderSide: const BorderSide(width: 1, color: Colors.black),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(5),
+                  borderSide: const BorderSide(width: 1, color: Colors.black),
+                ),
               ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(5),
-                borderSide: const BorderSide(width: 1, color: Colors.black),
-              ),
+              style: const TextStyle(color: Colors.grey),
             ),
-            style: const TextStyle(color: Colors.grey),
-          ),
-      ],
+        ],
+      ),
     );
   }
 }

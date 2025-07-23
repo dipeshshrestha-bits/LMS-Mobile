@@ -1,6 +1,7 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/screens/courses_widget/all_courses_screen.dart';
+import 'package:lms_mobile/view/demand/demand_courses_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -197,7 +198,7 @@ class HomeScreen extends StatelessWidget {
                 Row(
                   children: [
                     SizedBox(width: 15),
-                    Icon(Icons.library_books, color: Colors.green),
+                    InkWell( child: Icon(Icons.library_books, color: Colors.green)),
                     SizedBox(width: 10),
                     Text(
                       "In Demand Courses",
@@ -212,7 +213,11 @@ class HomeScreen extends StatelessWidget {
 
                 Padding(
                   padding: const EdgeInsets.only(right: 15),
-                  child: Icon(Icons.arrow_forward_ios, color: Colors.blue),
+                  child: InkWell( 
+                    onTap: (){ 
+                      Navigator.push(context, MaterialPageRoute(builder: (_)=>DemandCoursesScreen()));
+                    },
+                    child: Icon(Icons.arrow_forward_ios, color: Colors.blue)),
                 ),
               ],
             ),
