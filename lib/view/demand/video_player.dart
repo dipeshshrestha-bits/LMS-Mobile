@@ -17,7 +17,7 @@ class _MyVideoPlayerScreenState extends State<MyVideoPlayerScreen> {
     super.initState();
     _controller = VideoPlayerController.networkUrl(
         Uri.parse(
-          "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+          "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"
         ),
       )
       ..initialize().then((_) {
