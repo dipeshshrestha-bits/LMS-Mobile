@@ -1,6 +1,6 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
-import 'package:lms_mobile/screens/courses_widget/all_courses_screen.dart';
+import 'package:lms_mobile/screens/all_courses_screens/all_courses_screen.dart';
 import 'package:lms_mobile/view/demand/demand_courses_screen.dart';
 
 class HomeScreen extends StatelessWidget {
