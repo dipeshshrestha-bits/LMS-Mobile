@@ -1,5 +1,6 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
+import 'package:lms_mobile/screens/courses_widget/all_courses_screen.dart';
 import 'package:lms_mobile/view/demand/demand_courses_screen.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -128,7 +129,11 @@ class HomeScreen extends StatelessWidget {
 
                 Padding(
                   padding: const EdgeInsets.only(right: 15),
-                  child: Icon(Icons.arrow_forward_ios, color: Colors.blue),
+                  child: InkWell(
+                    onTap: () {
+                      Navigator.push(context, MaterialPageRoute(builder: (_)=>AllCoursesScreen()));
+                    },
+                    child: Icon(Icons.arrow_forward_ios, color: Colors.blue)),
                 ),
               ],
             ),
