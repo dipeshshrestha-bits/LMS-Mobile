@@ -20,7 +20,8 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_)=> CourseProvider())
+        ChangeNotifierProvider(create: (_)=> CourseProvider()),
+        ChangeNotifierProvider(create: (_)=>QuizProvider())
       ],
       child: MaterialApp(
         title: 'Flutter Demo',
