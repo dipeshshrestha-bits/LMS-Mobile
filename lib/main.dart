@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lms_mobile/cart/provider/course_provider.dart';
 import 'package:lms_mobile/screens/curveddashboard/curved_dashboard_screen.dart';
 import 'package:lms_mobile/screens/mockTest_Screens/provider/mock_test_provider.dart';
 import 'package:lms_mobile/view/auth/login_screen.dart';
@@ -19,7 +20,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_)=> QuizProvider())
+        ChangeNotifierProvider(create: (_)=> CourseProvider())
       ],
       child: MaterialApp(
         title: 'Flutter Demo',

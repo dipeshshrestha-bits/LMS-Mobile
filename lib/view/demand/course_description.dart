@@ -1,160 +1,95 @@
 import 'package:flutter/material.dart';
-import 'package:lms_mobile/view/demand/video_player.dart';
+import 'package:lms_mobile/cart/screens/cart_screen.dart';
+import 'package:provider/provider.dart';
+import 'package:lms_mobile/cart/model/cartt_model.dart';
+import 'package:lms_mobile/cart/provider/course_provider.dart';
+import 'package:lms_mobile/screens/community_screen.dart'; // Fixed: This was misnamed as dashboard_screen in your import
 
-class CourseDescription extends StatelessWidget {
-  const CourseDescription({super.key});
+class CourseScreen extends StatelessWidget {
+  CourseScreen({super.key});
+
+  final List<CourseModel> courses = [
+    CourseModel(
+      image: 'https://via.placeholder.com/150',
+      title: 'Flutter Basics',
+      subtitle: 'Learn Flutter from scratch',
+      price: 29.99,
+    ),
+    CourseModel(
+      image: 'https://via.placeholder.com/150',
+      title: 'Dart Programming',
+      subtitle: 'Master Dart for Flutter',
+      price: 19.99,
+    ),
+    CourseModel(
+      image: 'https://via.placeholder.com/150',
+      title: 'Advanced Flutter',
+      subtitle: 'Build complex apps',
+      price: 49.99,
+    ),
+  ];
 
   @override
   Widget build(BuildContext context) {
-    return DefaultTabController(
-      length: 3,
-      child: Scaffold(
-        body: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 40),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Top bar
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Row(
-                    children: [
-                      Icon(Icons.arrow_back, size: 30),
-                      SizedBox(width: 20),
-                      Text(
-                        "Course Description",
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 25,
-                        ),
-                      ),
-                    ],
-                  ),
-                  Icon(Icons.favorite_border, color: Colors.indigo, size: 30),
-                ],
-              ),
-
-              SizedBox(height: 20),
-
-              Container(
-                height: 270,
-                width: double.infinity,
-                decoration: BoxDecoration(
-                  image: DecorationImage(
-                    image: AssetImage("assets/demo1.jpg"),
-                    fit: BoxFit.cover,
-                  ),
-                ),
-              ),
-
-              SizedBox(height: 20),
-
-            
-              Text(
-                "Nayab Subba",
-                style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
-              ),
-
-              SizedBox(height: 20),
-
-              InkWell(
-                onTap: () {
-                  Navigator.push(context, MaterialPageRoute(builder:(_)=>MyVideoPlayerScreen()));
-                },
-                child: Container(
-                  height: 50,
-                  width: 150,
-                  decoration: BoxDecoration(
-                    color: Colors.indigo,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(Icons.slow_motion_video_rounded, color: Colors.white),
-                      SizedBox(width: 10),
-                      Text(
-                        "Play Video",
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 17,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-
-              SizedBox(height: 20),
-
-              TabBar(
-                labelColor: Colors.indigo,
-                unselectedLabelColor: Colors.grey,
-                indicatorColor: Colors.indigo,
-                tabs: [
-                  Tab(text: "Course Content"),
-                  Tab(text: "Overview"),
-                  Tab(text: "Details"),
-                ],
-              ),
-
-              Expanded(
-                child: TabBarView(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Text(
-                        "This is the course overview. You can put description here.",
-                        style: TextStyle(fontSize: 16),
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Text(
-                        "This is the course overview. You can put description here.",
-                        style: TextStyle(fontSize: 16),
-                      ),
-                    ),
-
-                    // Tab 2 content
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Text(
-                        "Detailed course content goes here.",
-                        style: TextStyle(fontSize: 16),
-                      ),
-                    ),
-                  ],
-                ),
-              ), 
-              Row(  
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [ 
-                  Container( 
-                    height: 50,
-                    width: 100,
-                    decoration: BoxDecoration(  
-                      borderRadius: BorderRadius.circular(20),
-                      color: Colors.indigo
-                    ),
-                    child: Center(child: Text("Enroll Now",style: TextStyle(color: Colors.white,fontWeight: FontWeight.bold,fontSize: 17),)),
-                  ), 
-                     Container( 
-                    height: 50,
-                    width: 100,
-                    decoration: BoxDecoration(  
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: Colors.indigo)
-                    ),
-                    child: Center(child: Text("Add to Cart Now",style: TextStyle(color: Colors.indigo,fontWeight: FontWeight.bold,fontSize: 17),)),
-                  ),
-                ],
-              )
-            ],
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Course Store'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.shopping_cart),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) =>CartScreen()),
+              );
+            },
           ),
-        ),
+        ],
+      ),
+      body: ListView.builder(
+        itemCount: courses.length,
+        itemBuilder: (context, index) {
+          final course = courses[index];
+          return ListTile(
+            contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            leading: ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: Image.network(
+                course.image,
+                height: 50,
+                width: 50,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) => const Icon(Icons.error),
+              ),
+            ),
+            title: Text(course.title),
+            subtitle: Text(
+              '${course.subtitle}\n\$${course.price.toStringAsFixed(2)}',
+              style: const TextStyle(height: 1.5),
+            ),
+            isThreeLine: true,
+            trailing: Consumer<CourseProvider>(
+              builder: (context, provider, child) {
+                final isInCart = provider.cart.contains(course);
+                return ElevatedButton(
+                  onPressed: isInCart
+                      ? null
+                      : () {
+                          final added = provider.addTocart(course);
+                          if (!added) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text('Course already in cart'),
+                              ),
+                            );
+                          }
+                        },
+                  child: Text(isInCart ? 'Added' : 'Add to Cart'),
+                );
+              },
+            ),
+          );
+        },
       ),
     );
   }

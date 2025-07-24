@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:lms_mobile/cart/provider/course_provider.dart';
 import 'package:lms_mobile/view/demand/course_description.dart';
-import 'package:lms_mobile/view/demand/video_player.dart';
+import 'package:provider/provider.dart';
 
 class DemandCoursesScreen extends StatelessWidget {
   const DemandCoursesScreen({super.key});
@@ -10,7 +11,7 @@ class DemandCoursesScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(toolbarHeight: 1),
       body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20),
+        padding: EdgeInsets.symmetric(horizontal: 20),
         child: Column(
           children: [
             Row(
@@ -22,7 +23,7 @@ class DemandCoursesScreen extends StatelessWidget {
                   child: Icon(Icons.arrow_back, size: 30),
                 ),
                 Padding(
-                  padding: const EdgeInsets.only(left: 20),
+                  padding: EdgeInsets.only(left: 20),
                   child: Text(
                     "Demand Courses",
                     style: TextStyle(fontWeight: FontWeight.bold, fontSize: 30),
@@ -36,7 +37,7 @@ class DemandCoursesScreen extends StatelessWidget {
                 itemCount: courses.length,
                 itemBuilder: (context, index) {
                   return Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 30),
+                    padding: EdgeInsets.symmetric(vertical: 30),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -45,7 +46,7 @@ class DemandCoursesScreen extends StatelessWidget {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (_) => CourseDescription(),
+                                builder: (_) => CourseScreen(),
                               ),
                             );
                           },
@@ -75,6 +76,44 @@ class DemandCoursesScreen extends StatelessWidget {
                           courses[index]['price'],
                           style: TextStyle(fontWeight: FontWeight.bold),
                         ),
+                        SizedBox(height: 10),
+                        // ElevatedButton.icon(
+                        //   onPressed: () {
+                        //     ScaffoldMessenger.of(context).showSnackBar(
+                        //       SnackBar(
+                        //         content: Text("Course added to cart"),
+                        //         duration: Duration(seconds: 2),
+                        //       ),
+                        //     );
+                        //   },
+                        //   icon: Icon(Icons.add_shopping_cart),
+                        //   label: Text("Add to Cart"),
+                        // ), 
+                        Consumer<CourseProvider>(
+                          builder: (context, provider, child) {
+                            return ElevatedButton.icon(
+                              onPressed: provider.cart.contains(courses)
+                                  ? null
+                                  : () {
+                                      bool added = true;
+                                      ScaffoldMessenger.of(context).showSnackBar(
+                                        SnackBar(
+                                          content: Text(
+                                            added
+                                                ? 'Course added to cart'
+                                                : 'Course already in cart',
+                                          ),
+                                          duration: Duration(seconds: 2),
+                                        ),
+                                      );
+                                    },
+                              icon: Icon(Icons.add_shopping_cart),
+                              label: Text(provider.cart.contains(courses)
+                                  ? 'Added'
+                                  : 'Add to Cart'),
+                            );   
+                          }
+                        )
                       ],
                     ),
                   );
@@ -92,7 +131,7 @@ List courses = [
   {
     'image': "assets/demo1.jpg",
     "text": "Ottish Gyan Kunj",
-    "Subtitle": "by Samir thapa",
+    "Subtitle": "by Samir Thapa",
     "price": "\$200",
   },
   {
@@ -110,7 +149,7 @@ List courses = [
   {
     'image': "assets/demo4.jpg",
     "text": "Ottish Gyan Kunj",
-    "Subtitle": "by Hari koirala",
+    "Subtitle": "by Hari Koirala",
     "price": "Free",
   },
 ];
