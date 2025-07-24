@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lms_mobile/view/demand/course_description.dart';
 import 'package:lms_mobile/view/demand/video_player.dart';
 
 class DemandCoursesScreen extends StatelessWidget {
@@ -44,7 +45,7 @@ class DemandCoursesScreen extends StatelessWidget {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (_) => MyVideoPlayerScreen(),
+                                builder: (_) => CourseDescription(),
                               ),
                             );
                           },

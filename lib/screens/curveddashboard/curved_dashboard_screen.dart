@@ -29,11 +29,13 @@ class _CurvedDashboardScreenState extends State<CurvedDashboardScreen> {
     return Scaffold(
       body: _screens[_selectedIndex],
       bottomNavigationBar: CurvedNavigationBar(
+        
         index: _selectedIndex,
         backgroundColor: Colors.indigo,
         color: Colors.white,
         buttonBackgroundColor: Colors.white,
         items:[
+
           Icon(Icons.home, size: 30, color: Colors.black,),
           Icon(Icons.library_books, size: 30, color: Colors.black),
           Icon(Icons.calendar_month, size: 30, color: Colors.black), 
