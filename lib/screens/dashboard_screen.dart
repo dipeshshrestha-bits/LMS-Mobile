@@ -24,7 +24,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
   final List<Widget> _screens = [
     HomeScreen(),
     LibraryScreen(),
-    CommunityScreen(), // added a placeholder
+    CommunityScreen(),
+     // added a placeholder
     ProfileScreen(),
   ];
 
