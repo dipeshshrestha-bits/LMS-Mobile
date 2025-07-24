@@ -17,12 +17,12 @@ class CurvedDashboardScreen extends StatefulWidget {
 class _CurvedDashboardScreenState extends State<CurvedDashboardScreen> {
   int _selectedIndex = 0;
   final List<Widget> _screens = [
-    const HomeScreen(),
+   HomeScreen(),
 
-    const LibraryScreen(),
+     LibraryScreen(),
 
-    const CommunityScreen(),  
-   CartScreen(),
+     CommunityScreen(),  
+   
     const MockTestScreen(),
     const ProfileScreen(),
   ];
