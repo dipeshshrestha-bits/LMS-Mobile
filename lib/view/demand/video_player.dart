@@ -51,8 +51,7 @@ class _MyVideoPlayerScreenState extends State<MyVideoPlayerScreen> {
     return Scaffold(
       backgroundColor: Colors.black,
       appBar: AppBar(
-        title: const Text("Video Player"),
-        backgroundColor: Colors.amber,
+        toolbarHeight: 1,
       ),
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
