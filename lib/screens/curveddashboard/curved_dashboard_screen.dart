@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:lms_mobile/screens/community_screen.dart';
 import 'package:lms_mobile/screens/home_screen.dart';
 import 'package:lms_mobile/screens/library_screen.dart';
-import 'package:lms_mobile/screens/mock_test.dart';
+import 'package:lms_mobile/screens/mockTest_Screens/mock_test_screen.dart';
 import 'package:lms_mobile/view/profile/profile_screen.dart';
 
 class CurvedDashboardScreen extends StatefulWidget {
@@ -15,13 +15,14 @@ class CurvedDashboardScreen extends StatefulWidget {
 
 class _CurvedDashboardScreenState extends State<CurvedDashboardScreen> {
   int _selectedIndex = 0;
+ 
   final List<Widget> _screens = const [
     HomeScreen(),
 
     LibraryScreen(),
 
     CommunityScreen(), 
-    MockTestScreen(),
+   MockTestScreen(),
     ProfileScreen(),
   ];
   @override
