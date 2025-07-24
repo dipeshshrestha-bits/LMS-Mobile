@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lms_mobile/screens/curveddashboard/curved_dashboard_screen.dart';
 import 'package:lms_mobile/screens/dashboard_screen.dart';
 import 'package:lms_mobile/view/auth/login_screen.dart';
 
@@ -24,7 +25,7 @@ class MyApp extends StatelessWidget {
       initialRoute: "/",
       routes: { 
         '/':(context)=>LoginScreen(), 
-        '/dashboard':(context)=>DashboardScreen()
+        '/dashboard':(context)=>CurvedDashboardScreen()
       },
     );
   }
