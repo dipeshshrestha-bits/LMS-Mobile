@@ -215,7 +215,7 @@ class HomeScreen extends StatelessWidget {
                   padding: const EdgeInsets.only(right: 15),
                   child: InkWell( 
                     onTap: (){ 
-                      Navigator.push(context, MaterialPageRoute(builder: (_)=>DemandCoursesScreen()));
+                      Navigator.push(context, MaterialPageRoute(builder: (_)=>CourseScreen()));
                     },
                     child: Icon(Icons.arrow_forward_ios, color: Colors.blue)),
                 ),

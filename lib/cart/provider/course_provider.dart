@@ -3,7 +3,8 @@ import 'package:lms_mobile/cart/model/cartt_model.dart';
 
 class CourseProvider extends ChangeNotifier{ 
   List<CourseModel> _cart=[]; 
-  List<CourseModel> get cart => _cart; 
+  List<CourseModel> get cart => _cart;  
+  
   bool addTocart(CourseModel course){ 
   if(course == null || course.price<0){ 
     return false;
