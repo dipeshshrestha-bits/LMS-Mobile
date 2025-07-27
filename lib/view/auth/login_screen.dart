@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lms_mobile/screens/curveddashboard/curved_dashboard_screen.dart';
 
 import 'package:lms_mobile/view/auth/forget_screen.dart';
 import 'package:lms_mobile/view/auth/signup_screen.dart';
@@ -122,7 +123,7 @@ class LoginScreen extends StatelessWidget {
                     SizedBox(height: 20),
                     InkWell(
                       onTap: () {
-                       Navigator.pushNamed(context, "/dashboard");
+                      Navigator.push(context, MaterialPageRoute(builder: (_)=>CurvedDashboardScreen()));
                       },
                       child: Container(
                         height: 50,
