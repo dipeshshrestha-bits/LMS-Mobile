@@ -2,8 +2,38 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/screens/all_courses_screens/all_courses_screen.dart';
 import 'package:lms_mobile/view/demand/demand_courses_screen.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class HomeScreen extends StatelessWidget {
+  final String facebookUrl = "https://www.facebook.com/";
+  //facebook launch huna ko lagi
+  void _launchfacebook() async {
+    final Uri url = Uri.parse(facebookUrl);
+    if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
+      throw "Couldn't lauch $url";
+    }
+  }
+
+  //instagram launch huna ko lagi
+  final String instagramUrl = "https://www.instagram.com/";
+  void _launcinstagram() async {
+    final Uri url = Uri.parse(instagramUrl);
+    if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
+      throw "Couldn't launch $url";
+    }
+  }
+
+  //neptech company
+  final String nepTechUrl = "https://www.neptechpal.com.np/";
+  void _launcgNeptech() async {
+    final Uri url = Uri.parse(nepTechUrl);
+    if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
+      throw "Couldn't launch $url";
+    }
+  }
+
   const HomeScreen({super.key});
 
   @override
@@ -39,12 +69,58 @@ class HomeScreen extends StatelessWidget {
       },
     ];
     return Scaffold(
-      appBar: AppBar(toolbarHeight: 1),
+      appBar: AppBar(backgroundColor: Colors.white24),
+      drawer: Drawer(
+        child: Container(
+          color: Colors.grey.shade400,
+          child: ListView(
+            padding: EdgeInsets.all(0),
+            children: <Widget>[
+              DrawerHeader(
+                decoration: BoxDecoration(
+                  image: DecorationImage(
+                    image: AssetImage("assets/neplearnlogo.png"),
+                  ),
+                ),
+                child: null,
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  IconButton(
+                    onPressed: _launchfacebook,
+                    icon: Icon(Icons.facebook),
+                  ),
+                  IconButton(
+                    onPressed: _launcinstagram,
+                    icon: Icon(FontAwesomeIcons.instagram),
+                  ),
+                  IconButton(
+                    onPressed: (_launcgNeptech),
+                    icon: Icon(FontAwesomeIcons.globe),
+                  ),
+                ],
+              ),
+              Divider(),
+              ListTile(leading: Icon(Icons.edit), title: Text("FAQs")),
+              Divider(),
+              ListTile(
+                leading: Icon(Icons.settings),
+                title: Text("Settings"),
+                onTap: () { 
+                 
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
 
       body: SingleChildScrollView(
         child: Column(
           children: [
             SizedBox(height: 20),
+
             Row(
               children: [
                 SizedBox(width: 10),
@@ -131,9 +207,13 @@ class HomeScreen extends StatelessWidget {
                   padding: const EdgeInsets.only(right: 15),
                   child: InkWell(
                     onTap: () {
-                      Navigator.push(context, MaterialPageRoute(builder: (_)=>AllCoursesScreen()));
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => AllCoursesScreen()),
+                      );
                     },
-                    child: Icon(Icons.arrow_forward_ios, color: Colors.blue)),
+                    child: Icon(Icons.arrow_forward_ios, color: Colors.blue),
+                  ),
                 ),
               ],
             ),
@@ -198,7 +278,9 @@ class HomeScreen extends StatelessWidget {
                 Row(
                   children: [
                     SizedBox(width: 15),
-                    InkWell( child: Icon(Icons.library_books, color: Colors.green)),
+                    InkWell(
+                      child: Icon(Icons.library_books, color: Colors.green),
+                    ),
                     SizedBox(width: 10),
                     Text(
                       "In Demand Courses",
@@ -213,11 +295,15 @@ class HomeScreen extends StatelessWidget {
 
                 Padding(
                   padding: const EdgeInsets.only(right: 15),
-                  child: InkWell( 
-                    onTap: (){ 
-                      Navigator.push(context, MaterialPageRoute(builder: (_)=>CourseScreen()));
+                  child: InkWell(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => CourseScreen()),
+                      );
                     },
-                    child: Icon(Icons.arrow_forward_ios, color: Colors.blue)),
+                    child: Icon(Icons.arrow_forward_ios, color: Colors.blue),
+                  ),
                 ),
               ],
             ),

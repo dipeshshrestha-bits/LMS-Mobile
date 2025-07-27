@@ -29,7 +29,10 @@ environment:
 # versions available, run `flutter pub outdated`.
 dependencies:
   flutter:
-    sdk: flutter
+    sdk: flutter  
+    
+  font_awesome_flutter: ^10.8.0
+  google_fonts: ^6.2.1
   google_nav_bar: ^5.0.7 
   video_player: ^2.10.0
   flutter_rating_bar: ^4.0.0
