@@ -1,40 +1,51 @@
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/cart/provider/course_provider.dart';
+import 'package:lms_mobile/core/static/services/onboarding_services.dart';
 import 'package:lms_mobile/screens/curveddashboard/curved_dashboard_screen.dart';
+
 import 'package:lms_mobile/screens/mockTest_Screens/provider/mock_test_provider.dart';
 import 'package:lms_mobile/view/auth/login_screen.dart';
+
+import 'package:lms_mobile/view/onboarding/onboarding_screen.dart';
+import 'package:lms_mobile/view/onboarding/splash_screen.dart';
 import 'package:provider/provider.dart';
 
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  bool showOnboarding = !(await SharedPreferenceServices.isOnboardingSeen());
 
-
-
-void main() {
-  runApp(const MyApp());
+  runApp(MyApp(showOnboarding: showOnboarding));
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final bool showOnboarding;
+  const MyApp({super.key, required this.showOnboarding});
 
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_)=> CourseProvider()),
-        ChangeNotifierProvider(create: (_)=>QuizProvider())
+        ChangeNotifierProvider(create: (_) => CourseProvider()),
+        ChangeNotifierProvider(create: (_) => QuizProvider()),
       ],
       child: MaterialApp(
         title: 'Flutter Demo',
         theme: ThemeData(
-      
           colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         ),
-       
+        //    home: showOnboarding
+        // ?const OnboardingScreen()
+        // :const  SplashScreen(),
+
         debugShowCheckedModeBanner: false,
         initialRoute: "/",
-        routes: { 
-          '/':(context)=>LoginScreen(), 
-          '/dashboard':(context)=>CurvedDashboardScreen()
+        routes: {
+          '/': (context) => SplashScreen(showOnboarding: showOnboarding),
+          '/onboarding': (context) => const OnboardingScreen(),
+          '/login':
+              (context) => const LoginScreen(), // <-- Add your login screen
+          '/dashboard': (context) => CurvedDashboardScreen(),
         },
       ),
     );

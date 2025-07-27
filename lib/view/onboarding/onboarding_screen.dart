@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:lms_mobile/view/auth/login_screen.dart';
+import 'package:lms_mobile/core/static/services/onboarding_services.dart';
+
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -8,120 +9,121 @@ class OnboardingScreen extends StatefulWidget {
   State<OnboardingScreen> createState() => _OnboardingScreenState();
 }
 
+
 class _OnboardingScreenState extends State<OnboardingScreen> {
   final PageController _controller = PageController();
   int index = 0;
 
   List<Map> Data = [
     {
-      'image': "assets/books.png",
-      'title': "Your Adventure in",
-      'subtitle': "Learning Loksewa",
+      'image': "assets/onboard1.png",
+      'title': "Generate Endpoint",
       'description':
-          "We are thrilled to join you in our community of LokSewa enthusiasts ",
+          "Create your unique webhook URL instantly for any service or application.",
     },
 
     {
-      'image': "assets/career.png",
-      'title': "Customize Your",
-      'subtitle': "Career Path",
+      'image': "assets/onboard2.png",
+      'title': "Configure Service",
       'description':
-          "Just Determine what you want to achieve and set milestone",
+          "Add the generated URL to your service's webhook settings and configure events.",
     },
 
     {
-      'image': "assets/liveclasses.png",
-      'title': "Join Our Live",
-      'subtitle': "Classes and Webminars",
+      'image': "assets/onboard3.png",
+      'title': "Receive & Process",
       'description':
-          "We offer live classes and webminars hosted by experienced instructors",
+          "Get real-time notifications and process webhook data through our dashboard.",
     },
   ];
-  void nextPage() {
+
+  get sharedpreference => null;
+
+  void nextPage() async {
     if (_controller.page!.round() < Data.length - 1) {
-      // setState(() {
-      //   index++;
-      // });
       _controller.nextPage(
-        duration: Duration(milliseconds: 300),
+        duration: Duration(milliseconds: 200),
         curve: Curves.easeInOut,
       );
+      setState(() {
+        index += 1;
+      });
     } else {
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (_) => LoginScreen()),
-      );
+      await SharedPreferenceServices.setOnboardingSeen();
+
+     Navigator.pushReplacementNamed(context, '/login');
     }
   }
 
   void skipToLastPage() {
     _controller.animateToPage(
       Data.length - 1,
-      duration: Duration(milliseconds: 300),
-      curve: Curves.easeInOut,
+      duration: Duration(milliseconds: 200),
+      curve: Curves.bounceInOut,
     );
+    setState(() {
+      index = Data.length - 1;
+    });
   }
 
-  // void previousPage() {
-  //   if (index > 0) {
-  //     setState(() {
-  //       index--;
-  //     });
-  //   }  // Do nothing if already on the first screen
+  @override
+  void initState() {
+    super.initState();
+  }
 
-  // }
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(toolbarHeight: 1),
+
       body: Column(
         children: [
+          SizedBox(height: 144),
           Expanded(
             child: PageView.builder(
+              // physics: BouncingScrollPhysics(),
+              onPageChanged: (i) {
+                setState(() {
+                  index = i;
+                });
+              },
               controller: _controller,
               itemCount: Data.length,
               itemBuilder: (context, index) {
                 return Column(
                   children: [
-                    SizedBox(height: 150),
-                    Padding(
-                      padding: const EdgeInsets.only(right: 20, left: 20),
-                      child: Image.asset(
-                        Data[index]['image'],
-                        height: 300,
-                        width: 200,
-                      ),
-                    ),
-                    SizedBox(height: 0),
-                    Text(
-                      Data[index]['title'],
-                      style: TextStyle(
-                        color: Colors.black,
-                        fontWeight: FontWeight.w400,
-                        fontSize: 25,
-                        height: 1,
-                      ),
-                    ),
-                    Text(
-                      Data[index]['subtitle'],
-                      style: TextStyle(
-                        color: Colors.blue,
-                        fontWeight: FontWeight.w400,
-                        fontSize: 25,
-                        height: 1,
-                      ),
-                    ),
-                    SizedBox(height: 60),
-                    Padding(
-                      padding: const EdgeInsets.only(right: 8, left: 8),
-                      child: Text(
-                        Data[index]['description'],
-                        style: TextStyle(
-                          color: Colors.black,
-                          fontWeight: FontWeight.w400,
-                          fontSize: 16,
-                        ),
-                        textAlign: TextAlign.center,
+                    Image.asset(Data[index]['image'], height: 350, width: 350),
+                    SizedBox(height: 24),
+                    Container(
+                      height: 105,
+                      width: 295,
+                      child: Column(
+                        children: [
+                          Text(
+                            Data[index]['title'],
+                            style: TextStyle(
+                              color: Color(0xff2D2B2E),
+                              fontSize: 24,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          SizedBox(height: 16),
+                          Text(
+                            Data[index]['description'],
+                            style: TextStyle(
+                              color: Color(0xff2D2B2E),
+                              fontWeight: FontWeight.w400,
+                              fontSize: 14,
+                              letterSpacing: -0.3,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ],
@@ -129,50 +131,67 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               },
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.only(left: 15, right: 15,bottom: 20),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                // CircleAvatar(
-                //   radius: 20,
-                //   child: IconButton(onPressed:previousPage , icon: Icon(Icons.arrow_back)),
-                // ),
-                InkWell(
-                  onTap: () {
-                skipToLastPage();
-                  },
-                  child: Text(
-                    "Skip",
-                    style: TextStyle(
-                      color: Colors.black,
-                      fontSize: 18,
-                      fontWeight: FontWeight.w400,
-                    ),
-                  ),
-                ),
 
-                //  CircleAvatar(
-                //   radius: 20,
-                //   child:IconButton(onPressed:nextPage , icon: Icon(Icons.arrow_forward)),
-                // )
-                InkWell(
-                  onTap: nextPage,
-                  child: Row(
-                    children: [
-                      Text(
-                        "Next",
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: List.generate(
+              Data.length,
+              (dotIndex) => Container(
+                margin: const EdgeInsets.symmetric(horizontal: 4),
+                width: 10,
+                height: 10,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: index == dotIndex ? Colors.green : Colors.grey[300],
+                ),
+              ),
+            ),
+          ),
+
+          Padding(
+            padding: const EdgeInsets.only(bottom: 50),
+            child: Container(
+              height: 28,
+              width: 338,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  InkWell(
+                    onTap: () {
+                      skipToLastPage();
+                    },
+                    child: const SizedBox(
+                      height: 28,
+                      width: 111,
+                      child: Text(
+                        "Skip",
                         style: TextStyle(
-                          color: Colors.black,
+                          color: Color(0xff2D2B2E),
                           fontSize: 18,
                           fontWeight: FontWeight.w400,
                         ),
                       ),
-                      Icon(Icons.arrow_forward, color: Colors.blue),
-                    ],
+                    ),
                   ),
-                ),
-              ],
+                  InkWell(
+                    onTap: nextPage,
+                    child: const SizedBox(
+                      height: 28,
+                      width: 111,
+                      child: Center(
+                        child: Text(
+                          "Next",
+                          style: TextStyle(
+                            color: Color(0xff0E9E74),
+                            fontSize: 18,
+                            fontWeight: FontWeight.w400,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ],
