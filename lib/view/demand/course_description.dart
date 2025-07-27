@@ -1,9 +1,9 @@
-// import 'package:flutter/material.dart';
-// import 'package:lms_mobile/cart/screens/cart_screen.dart';
-// import 'package:provider/provider.dart';
-// import 'package:lms_mobile/cart/model/cartt_model.dart';
-// import 'package:lms_mobile/cart/provider/course_provider.dart';
-// import 'package:lms_mobile/screens/community_screen.dart'; // Fixed: This was misnamed as dashboard_screen in your import
+import 'package:flutter/material.dart';
+import 'package:lms_mobile/cart/screens/cart_screen.dart';
+import 'package:provider/provider.dart';
+import 'package:lms_mobile/cart/model/cartt_model.dart';
+import 'package:lms_mobile/cart/provider/course_provider.dart';
+ // Fixed: This was misnamed as dashboard_screen in your import
 
 // class CourseScreen extends StatelessWidget {
 //   CourseScreen({super.key});

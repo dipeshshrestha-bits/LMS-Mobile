@@ -1,14 +1,33 @@
 import 'package:flutter/material.dart';
-import 'package:lms_mobile/view/onboarding/onboarding_screen.dart';
 
-class SplashScreen extends StatelessWidget {
-  const SplashScreen({super.key});
+
+
+class SplashScreen extends StatefulWidget {
+  const SplashScreen({super.key, required this.showOnboarding});
+  
+  final bool showOnboarding;
 
   @override
-  Widget build(BuildContext context) {
-    Future.delayed(Duration(seconds: 3),(){
-      Navigator.pushReplacement(context, MaterialPageRoute(builder: (_)=>OnboardingScreen()));
+  State<SplashScreen> createState() => _SplashScreenState();
+}
+
+class _SplashScreenState extends State<SplashScreen> {
+  @override
+  void initState() {
+    super.initState();
+    Future.delayed(const Duration(seconds: 2), () {
+      if (widget.showOnboarding) {
+        Navigator.pushReplacementNamed(context, '/onboarding');
+      } else {
+        Navigator.pushReplacementNamed(context, '/login');
+      }
     });
+  }
+  @override
+  Widget build(BuildContext context) {
+    // Future.delayed(Duration(seconds: 3),(){
+    //   Navigator.pushReplacement(context, MaterialPageRoute(builder: (_)=>LoginScreen()));
+    // });
     return Scaffold(
       body: Center(
 
