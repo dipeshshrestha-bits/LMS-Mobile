@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/screens/mockTest_Screens/provider/mock_test_provider.dart';
+import 'package:lms_mobile/screens/mockTest_Screens/review_screen.dart';
 import 'package:provider/provider.dart';
 
 class MockTestScreen extends StatefulWidget {
@@ -14,6 +17,7 @@ class _MockTestScreenState extends State<MockTestScreen> {
   bool _isInitialized = false;
   List<int?> selectedAnswer = [];
   int _currentPage = 0;
+  // int _currentIndex = 0;
 
   @override
   void didChangeDependencies() {
@@ -26,35 +30,55 @@ class _MockTestScreenState extends State<MockTestScreen> {
     }
   }
 
-  void _showScoreDialog(BuildContext context, int score, int total) {
+  void _showScoreDialog(BuildContext context, int score, int totalQuestions) {
     showDialog(
       context: context,
-      builder:
-          (context) => AlertDialog(
-            title: const Text('Quiz Completed!'),
-            content: Text('Your score: $score/$total'),
-            actions: [
-              TextButton(
-                onPressed: () {
-                  Navigator.of(context).pop();
-                  // Optionally reset the quiz or navigate elsewhere
-                  setState(() {
-                    selectedAnswer = List.filled(
-                      Provider.of<QuizProvider>(
-                        context,
-                        listen: false,
-                      ).questions.length,
-                      null,
-                    );
-                    _currentPage = 0;
-                    _pageController.jumpToPage(0);
-                  });
-                },
-                child: const Text('OK'),
-              ),
-            ],
-          ),
+      barrierDismissible: false,
+      builder: (context) {
+        return AlertDialog(
+          title: const Text("Quiz Completed!"),
+          content: Text("Your score: $score / $totalQuestions"),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop(); // Close dialog
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder:
+                        (_) => ReviewScreen(selectedAnswers: selectedAnswer),
+                  ),
+                );
+              },
+              child: const Text("Review Answers"),
+            ),
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop(); // Close dialog only
+              },
+              child: const Text("Close"),
+            ),
+          ],
+        );
+      },
     );
+  }
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    Future.delayed(Duration.zero, () {
+      final quizProvider = Provider.of<QuizProvider>(context, listen: false);
+     
+      quizProvider.startTimer(() {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (_) => ReviewScreen(selectedAnswers: selectedAnswer),
+          ),
+        );
+      });
+    });
   }
 
   int _calculateScore(QuizProvider quizProvider) {
@@ -68,10 +92,10 @@ class _MockTestScreenState extends State<MockTestScreen> {
     return score;
   }
 
-
   @override
   Widget build(BuildContext context) {
     final quizProvider = Provider.of<QuizProvider>(context);
+
     return Scaffold(
       appBar: AppBar(toolbarHeight: 1),
 
@@ -83,9 +107,20 @@ class _MockTestScreenState extends State<MockTestScreen> {
             child: PageView.builder(
               controller: _pageController,
               physics: NeverScrollableScrollPhysics(),
-              onPageChanged: (index){
+              onPageChanged: (index) {
                 setState(() {
                   _currentPage = index;
+                });
+
+                quizProvider.setCurrentIndex(index);
+                quizProvider.resetTimer();
+                quizProvider.startTimer(() {
+                  Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => ReviewScreen(selectedAnswers: selectedAnswer),
+                    ),
+                  );
                 });
               },
               itemCount: quizProvider.questions.length,
@@ -135,7 +170,6 @@ class _MockTestScreenState extends State<MockTestScreen> {
                         final hasAnswered = selectedAnswer[index] != null;
 
                         Color getBorderColor() {
-                         
                           if (!hasAnswered) return Colors.grey;
                           if (isSelected && isCorrect) return Colors.green;
                           if (isSelected && !isCorrect) return Colors.red;
@@ -164,7 +198,11 @@ class _MockTestScreenState extends State<MockTestScreen> {
                                   },
 
                           child: Padding(
-                            padding: const EdgeInsets.only(left: 15, right: 15,top: 10),
+                            padding: const EdgeInsets.only(
+                              left: 15,
+                              right: 15,
+                              top: 10,
+                            ),
                             child: Container(
                               height: 50,
                               width: double.maxFinite,
@@ -173,9 +211,9 @@ class _MockTestScreenState extends State<MockTestScreen> {
                                 border: Border.all(color: getBorderColor()),
                                 borderRadius: BorderRadius.circular(15),
                               ),
-                            
+
                               child: Padding(
-                                padding: const EdgeInsets.only(left: 5,top: 5),
+                                padding: const EdgeInsets.only(left: 5, top: 5),
                                 child: Text(
                                   "${String.fromCharCode(65 + optionIndex)}.${quizProvider.questions[index].options[optionIndex]}",
                                   style: TextStyle(
@@ -190,13 +228,18 @@ class _MockTestScreenState extends State<MockTestScreen> {
                         );
                       },
                     ),
-
                   ],
                 );
               },
             ),
           ),
-          SizedBox(height: 50),
+          SizedBox(height: 20),
+
+          Text(
+            "Time Left ${quizProvider.timeLeft}s",
+            style: TextStyle(color: Colors.red, fontSize: 18),
+          ),
+          SizedBox(height: 30),
 
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -242,23 +285,23 @@ class _MockTestScreenState extends State<MockTestScreen> {
                   onTap: () {
                     if (_pageController.page! <
                         quizProvider.questions.length - 1) {
-                          if (selectedAnswer[_currentPage] == null) {
+                      if (selectedAnswer[_currentPage] == null) {
                         // Show SnackBar if no answer is selected
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
-                            content: Text("Please select an answer before proceeding."),
+                            content: Text(
+                              "Please select an answer before proceeding.",
+                            ),
                             backgroundColor: Colors.red,
                             duration: Duration(seconds: 2),
                           ),
                         );
-                      }
-                      else {
+                      } else {
                         _pageController.nextPage(
-                        duration: const Duration(milliseconds: 300),
-                        curve: Curves.ease,
-                      );
+                          duration: const Duration(milliseconds: 300),
+                          curve: Curves.ease,
+                        );
                       }
-                      
                     } else {
                       final score = _calculateScore(quizProvider);
                       _showScoreDialog(
@@ -266,6 +309,14 @@ class _MockTestScreenState extends State<MockTestScreen> {
                         score,
                         quizProvider.questions.length,
                       );
+                      // Future.delayed(const Duration(milliseconds: 300));
+                      // Navigator.of(context).push(
+                      //   MaterialPageRoute(
+                      //     builder:
+                      //         (_) =>
+                      //             ReviewScreen(selectedAnswers: selectedAnswer),
+                      //   ),
+                      // );
                     }
                   },
                   child: Container(
@@ -278,9 +329,9 @@ class _MockTestScreenState extends State<MockTestScreen> {
                     child: Row(
                       children: [
                         SizedBox(width: 15),
-                        
+
                         Text(
-                          _currentPage == quizProvider.questions.length -1 
+                          _currentPage == quizProvider.questions.length - 1
                               ? "submit"
                               : "next",
                           style: TextStyle(
@@ -292,7 +343,11 @@ class _MockTestScreenState extends State<MockTestScreen> {
                         if (_currentPage != quizProvider.questions.length - 1)
                           const SizedBox(width: 5),
                         if (_currentPage != quizProvider.questions.length - 1)
-                          const Icon(Icons.arrow_forward, color: Colors.white, size: 20),
+                          const Icon(
+                            Icons.arrow_forward,
+                            color: Colors.white,
+                            size: 20,
+                          ),
                       ],
                     ),
                   ),
