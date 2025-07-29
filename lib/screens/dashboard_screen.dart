@@ -25,7 +25,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     HomeScreen(),
     LibraryScreen(),
     CommunityScreen(),
-     // added a placeholder
+    // added a placeholder
     ProfileScreen(),
   ];
 
@@ -47,10 +47,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         unselectedItemColor: Colors.grey,
         type: BottomNavigationBarType.fixed,
         items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: "Home",
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
           BottomNavigationBarItem(
             icon: Icon(Icons.library_books),
             label: 'Library',
@@ -59,13 +56,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
             icon: Icon(Icons.message),
             label: "Community",
           ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person),
-            label: "Profile",
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: "Profile"),
         ],
       ),
     );
   }
 }
- 
