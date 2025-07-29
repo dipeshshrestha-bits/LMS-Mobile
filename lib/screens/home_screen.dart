@@ -8,7 +8,11 @@ import 'package:google_fonts/google_fonts.dart';
 
 class HomeScreen extends StatelessWidget {
   final String facebookUrl = "https://www.facebook.com/";
+  final String instagramUrl = "https://www.instagram.com/";
+  final String playStoreUrl =
+      "https://play.google.com/store/apps/details?id=com.neptechpal.loksewatayari";
   //facebook launch huna ko lagi
+
   void _launchfacebook() async {
     final Uri url = Uri.parse(facebookUrl);
     if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
@@ -17,7 +21,7 @@ class HomeScreen extends StatelessWidget {
   }
 
   //instagram launch huna ko lagi
-  final String instagramUrl = "https://www.instagram.com/";
+
   void _launcinstagram() async {
     final Uri url = Uri.parse(instagramUrl);
     if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
@@ -29,6 +33,14 @@ class HomeScreen extends StatelessWidget {
   final String nepTechUrl = "https://www.neptechpal.com.np/";
   void _launcgNeptech() async {
     final Uri url = Uri.parse(nepTechUrl);
+    if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
+      throw "Couldn't launch $url";
+    }
+  }
+
+  //loksewa company
+  void _lauchApp() async {
+    final Uri url = Uri.parse(playStoreUrl);
     if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
       throw "Couldn't launch $url";
     }
@@ -72,7 +84,7 @@ class HomeScreen extends StatelessWidget {
       appBar: AppBar(backgroundColor: Colors.white24),
       drawer: Drawer(
         child: Container(
-          color: Colors.grey.shade400,
+          color: Colors.white,
           child: ListView(
             padding: EdgeInsets.all(0),
             children: <Widget>[
@@ -102,14 +114,29 @@ class HomeScreen extends StatelessWidget {
                 ],
               ),
               Divider(),
-              ListTile(leading: Icon(Icons.edit), title: Text("FAQs")),
+              ListTile(leading: Icon(Icons.info), title: Text("FAQs")),
               Divider(),
               ListTile(
-                leading: Icon(Icons.settings),
-                title: Text("Settings"),
-                onTap: () { 
-                 
-                },
+                leading: Icon(Icons.edit),
+                title: Text("Blogs"),
+                onTap: () {},
+              ),
+              Divider(),
+              ListTile(
+                leading: Icon(FontAwesomeIcons.whatsapp),
+                title: Text("Chat with us"),
+              ),
+              Divider(),
+              ListTile(
+                leading: Container(
+                  height: 30,
+                  width: 30,
+
+                  child: Image(image: AssetImage("assets/playstore.png")),
+                ),
+                title: Text("Rate us"),
+                onTap: _lauchApp,
+                trailing: Icon(Icons.arrow_forward),
               ),
             ],
           ),
