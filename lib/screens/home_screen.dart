@@ -4,7 +4,7 @@ import 'package:lms_mobile/screens/all_courses_screens/all_courses_screen.dart';
 import 'package:lms_mobile/view/demand/demand_courses_screen.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:google_fonts/google_fonts.dart';
+
 
 class HomeScreen extends StatelessWidget {
   final String facebookUrl = "https://www.facebook.com/";

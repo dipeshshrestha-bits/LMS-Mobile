@@ -81,7 +81,7 @@ class ReviewScreen extends StatelessWidget {
                     )
                   else
                     Text(
-                      "❌ Your answer: ${selected != null ? String.fromCharCode(65 + selected!) : "None"}",
+                      "❌ Your answer: ${selected != null ? String.fromCharCode(65 + selected) : "None"}",
                       style: const TextStyle(color: Colors.red),
                     ),
                 ],

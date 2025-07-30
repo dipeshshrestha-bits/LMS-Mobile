@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:lms_mobile/core/static/mock_test_questions.dart';
 import 'package:lms_mobile/screens/mockTest_Screens/provider/mock_test_provider.dart';
 import 'package:lms_mobile/screens/mockTest_Screens/review_screen.dart';
 import 'package:provider/provider.dart';
@@ -29,6 +30,20 @@ class _MockTestScreenState extends State<MockTestScreen> {
       _isInitialized = true;
     }
   }
+
+  void _autoMoveToNextQuestion(QuizProvider quizProvider) {
+  if (_currentPage < quizProvider.questions.length - 1) {
+    // Move to next question automatically
+    _pageController.nextPage(
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.ease,
+    );
+  } else {
+    // If it's the last question, show score dialog
+    final score = _calculateScore(quizProvider);
+    _showScoreDialog(context, score, quizProvider.questions.length);
+  }
+}
 
   void _showScoreDialog(BuildContext context, int score, int totalQuestions) {
     showDialog(
@@ -71,12 +86,7 @@ class _MockTestScreenState extends State<MockTestScreen> {
       final quizProvider = Provider.of<QuizProvider>(context, listen: false);
      
       quizProvider.startTimer(() {
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(
-            builder: (_) => ReviewScreen(selectedAnswers: selectedAnswer),
-          ),
-        );
+         _autoMoveToNextQuestion(quizProvider);
       });
     });
   }
@@ -115,12 +125,13 @@ class _MockTestScreenState extends State<MockTestScreen> {
                 quizProvider.setCurrentIndex(index);
                 quizProvider.resetTimer();
                 quizProvider.startTimer(() {
-                  Navigator.pushReplacement(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => ReviewScreen(selectedAnswers: selectedAnswer),
-                    ),
-                  );
+                  _autoMoveToNextQuestion(quizProvider);
+                  // Navigator.pushReplacement(
+                  //   context,
+                  //   MaterialPageRoute(
+                  //     builder: (_) => ReviewScreen(selectedAnswers: selectedAnswer),
+                  //   ),
+                  // );
                 });
               },
               itemCount: quizProvider.questions.length,
@@ -297,10 +308,8 @@ class _MockTestScreenState extends State<MockTestScreen> {
                           ),
                         );
                       } else {
-                        _pageController.nextPage(
-                          duration: const Duration(milliseconds: 300),
-                          curve: Curves.ease,
-                        );
+                        quizProvider.stopTimer();
+                        _pageController.nextPage(duration: const Duration(milliseconds:300), curve: Curves.ease);
                       }
                     } else {
                       final score = _calculateScore(quizProvider);

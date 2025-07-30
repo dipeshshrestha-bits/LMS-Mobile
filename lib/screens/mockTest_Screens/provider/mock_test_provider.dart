@@ -46,22 +46,15 @@ class QuizProvider extends ChangeNotifier {
     _timer?.cancel(); 
     _timeLeft =15;
 
-    _timer = Timer.periodic(Duration(seconds:1),(Timer){
-      _timeLeft--;
-      notifyListeners();
-
-      if (_timeLeft == 0){
-        Timer.cancel();
-       if (_currentIndex < questions.length -1 ){
-        _currentIndex ++;
-        _timeLeft = 15;
+    _timer = Timer.periodic(const Duration(seconds:1),(Timer){
+       if (_timeLeft > 0) {
+        _timeLeft--;
         notifyListeners();
-        startTimer(onQuizend);
-       }
-       else{
+      } else {
+        Timer.cancel();
         onQuizend();
-       }
       }
+     
     });
   
 
@@ -79,5 +72,11 @@ void resetTimer() {
   _currentIndex = index;
   notifyListeners();
 }
+
+@override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
 
 }
