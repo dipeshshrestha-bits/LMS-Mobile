@@ -73,7 +73,7 @@ class ReviewScreen extends StatelessWidget {
                       ),
                     );
                   }),
-                  const SizedBox(height: 5),
+                  const SizedBox(height: 10),
                   if (selected == correct)
                     const Text(
                       "✅ Your answer was correct!",
@@ -81,9 +81,40 @@ class ReviewScreen extends StatelessWidget {
                     )
                   else
                     Text(
-                      "❌ Your answer: ${selected != null ? String.fromCharCode(65 + selected!) : "None"}",
+                      "❌ Your answer: ${selected != null ? String.fromCharCode(65 + selected) : "None"}",
                       style: const TextStyle(color: Colors.red),
                     ),
+                  const SizedBox(height: 10),
+                  Container(
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: Colors.blue.withOpacity(0.1),
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(
+                        color: Colors.blue.withOpacity(0.3),
+                        width: 1,
+                      ),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          "Explanation:",
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            color: Colors.blue,
+                          ),
+                        ),
+                        const SizedBox(height: 5),
+                        Text(
+                          question.description,
+                          style: const TextStyle(
+                            fontSize: 14,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ],
               ),
             ),
