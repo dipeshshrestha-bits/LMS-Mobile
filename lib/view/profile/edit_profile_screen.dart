@@ -115,7 +115,8 @@ class _EditProfileWidgetState extends State<EditProfileWidget>
                 controller: widget.controller,
                 focusNode: _focusNode,
                 keyboardType: widget.keyboardType,
-                initialValue: widget.controller == null ? widget.initialValue : null,
+                initialValue:
+                    widget.controller == null ? widget.initialValue : null,
                 validator: widget.validator,
                 style: const TextStyle(
                   color: Colors.black87,
@@ -129,31 +130,35 @@ class _EditProfileWidgetState extends State<EditProfileWidget>
                     fontSize: 15,
                     fontWeight: FontWeight.w400,
                   ),
-                  prefixIcon: widget.prefixIcon != null
-                      ? Container(
-                          margin: EdgeInsets.all(12),
-                          padding: EdgeInsets.all(8),
-                          decoration: BoxDecoration(
-                            color: _isFocused
-                                ? Colors.indigo.withOpacity(0.1)
-                                : Colors.grey.withOpacity(0.1),
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: Icon(
-                            widget.prefixIcon,
-                            color: _isFocused ? Colors.indigo : Colors.grey[600],
-                            size: 20,
-                          ),
-                        )
-                      : null,
+                  prefixIcon:
+                      widget.prefixIcon != null
+                          ? Container(
+                            margin: EdgeInsets.all(12),
+                            padding: EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              color:
+                                  _isFocused
+                                      ? Colors.indigo.withOpacity(0.1)
+                                      : Colors.grey.withOpacity(0.1),
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: Icon(
+                              widget.prefixIcon,
+                              color:
+                                  _isFocused ? Colors.indigo : Colors.grey[600],
+                              size: 20,
+                            ),
+                          )
+                          : null,
                   contentPadding: const EdgeInsets.symmetric(
                     horizontal: 20,
                     vertical: 16,
                   ),
                   filled: true,
-                  fillColor: _isFocused
-                      ? Colors.indigo.withOpacity(0.03)
-                      : Colors.grey.withOpacity(0.05),
+                  fillColor:
+                      _isFocused
+                          ? Colors.indigo.withOpacity(0.03)
+                          : Colors.grey.withOpacity(0.05),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
                     borderSide: BorderSide.none,
@@ -167,24 +172,15 @@ class _EditProfileWidgetState extends State<EditProfileWidget>
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
-                    borderSide: BorderSide(
-                      color: Colors.indigo,
-                      width: 2,
-                    ),
+                    borderSide: BorderSide(color: Colors.indigo, width: 2),
                   ),
                   errorBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
-                    borderSide: BorderSide(
-                      color: Colors.red[400]!,
-                      width: 2,
-                    ),
+                    borderSide: BorderSide(color: Colors.red[400]!, width: 2),
                   ),
                   focusedErrorBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
-                    borderSide: BorderSide(
-                      color: Colors.red[400]!,
-                      width: 2,
-                    ),
+                    borderSide: BorderSide(color: Colors.red[400]!, width: 2),
                   ),
                 ),
               ),
@@ -210,13 +206,13 @@ class _EditProfileScreenState extends State<EditProfileScreen>
   late AnimationController _fadeController;
   late Animation<Offset> _slideAnimation;
   late Animation<double> _fadeAnimation;
-  
+
   // Controllers for form fields
   final _nameController = TextEditingController();
   final _emailController = TextEditingController();
   final _phoneController = TextEditingController();
   final _provinceController = TextEditingController();
-  
+
   bool _isLoading = false;
 
   @override
@@ -245,7 +241,7 @@ class _EditProfileScreenState extends State<EditProfileScreen>
     // Initialize with current data
     _nameController.text = "Samir Bahadur Thapa";
     _emailController.text = "bahadurthapaSamir@gmail.com";
-    
+
     _startAnimations();
   }
 
@@ -304,11 +300,7 @@ class _EditProfileScreenState extends State<EditProfileScreen>
                   color: Colors.green.withOpacity(0.1),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(
-                  Icons.check,
-                  color: Colors.green,
-                  size: 40,
-                ),
+                child: Icon(Icons.check, color: Colors.green, size: 40),
               ),
               SizedBox(height: 20),
               Text(
@@ -323,10 +315,7 @@ class _EditProfileScreenState extends State<EditProfileScreen>
               Text(
                 "Your profile has been successfully updated.",
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: Colors.grey[600],
-                  fontSize: 14,
-                ),
+                style: TextStyle(color: Colors.grey[600], fontSize: 14),
               ),
               SizedBox(height: 20),
               ElevatedButton(
@@ -343,7 +332,10 @@ class _EditProfileScreenState extends State<EditProfileScreen>
                 ),
                 child: Text(
                   "OK",
-                  style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600),
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ],
@@ -375,7 +367,11 @@ class _EditProfileScreenState extends State<EditProfileScreen>
                 border: Border.all(color: Colors.white.withOpacity(0.3)),
               ),
               child: IconButton(
-                icon: Icon(Icons.arrow_back_ios_new, color: Colors.white, size: 20),
+                icon: Icon(
+                  Icons.arrow_back_ios_new,
+                  color: Colors.white,
+                  size: 20,
+                ),
                 onPressed: () => Navigator.pop(context),
               ),
             ),
@@ -386,9 +382,9 @@ class _EditProfileScreenState extends State<EditProfileScreen>
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                     colors: [
-                      Color(0xFF667eea),
-                      Color(0xFF764ba2),
-                      Color(0xFFf093fb),
+                      Colors.indigo.shade400,
+                      Colors.blue.shade500,
+                      Colors.indigo.shade600,
                     ],
                   ),
                 ),
@@ -434,7 +430,9 @@ class _EditProfileScreenState extends State<EditProfileScreen>
                                   child: CircleAvatar(
                                     radius: 55,
                                     backgroundColor: Colors.amber,
-                                    backgroundImage: AssetImage("assets/neplearn.png"),
+                                    backgroundImage: AssetImage(
+                                      "assets/neplearn.png",
+                                    ),
                                     child: Container(
                                       decoration: BoxDecoration(
                                         shape: BoxShape.circle,
@@ -464,7 +462,10 @@ class _EditProfileScreenState extends State<EditProfileScreen>
                                   decoration: BoxDecoration(
                                     color: Colors.indigo,
                                     shape: BoxShape.circle,
-                                    border: Border.all(color: Colors.white, width: 3),
+                                    border: Border.all(
+                                      color: Colors.white,
+                                      width: 3,
+                                    ),
                                     boxShadow: [
                                       BoxShadow(
                                         color: Colors.black.withOpacity(0.2),
@@ -514,7 +515,7 @@ class _EditProfileScreenState extends State<EditProfileScreen>
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       SizedBox(height: 30),
-                      
+
                       Padding(
                         padding: EdgeInsets.symmetric(horizontal: 20),
                         child: Text(
@@ -555,7 +556,9 @@ class _EditProfileScreenState extends State<EditProfileScreen>
                           if (value == null || value.isEmpty) {
                             return 'Please enter your email';
                           }
-                          if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(value)) {
+                          if (!RegExp(
+                            r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
+                          ).hasMatch(value)) {
                             return 'Please enter a valid email';
                           }
                           return null;
@@ -619,35 +622,37 @@ class _EditProfileScreenState extends State<EditProfileScreen>
                               onTap: _isLoading ? null : _saveProfile,
                               borderRadius: BorderRadius.circular(16),
                               child: Center(
-                                child: _isLoading
-                                    ? SizedBox(
-                                        width: 24,
-                                        height: 24,
-                                        child: CircularProgressIndicator(
-                                          color: Colors.white,
-                                          strokeWidth: 2,
-                                        ),
-                                      )
-                                    : Row(
-                                        mainAxisAlignment: MainAxisAlignment.center,
-                                        children: [
-                                          Icon(
-                                            Icons.save_outlined,
+                                child:
+                                    _isLoading
+                                        ? SizedBox(
+                                          width: 24,
+                                          height: 24,
+                                          child: CircularProgressIndicator(
                                             color: Colors.white,
-                                            size: 22,
+                                            strokeWidth: 2,
                                           ),
-                                          SizedBox(width: 10),
-                                          Text(
-                                            "Save Changes",
-                                            style: TextStyle(
+                                        )
+                                        : Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: [
+                                            Icon(
+                                              Icons.save_outlined,
                                               color: Colors.white,
-                                              fontSize: 18,
-                                              fontWeight: FontWeight.w600,
-                                              letterSpacing: 0.5,
+                                              size: 22,
                                             ),
-                                          ),
-                                        ],
-                                      ),
+                                            SizedBox(width: 10),
+                                            Text(
+                                              "Save Changes",
+                                              style: TextStyle(
+                                                color: Colors.white,
+                                                fontSize: 18,
+                                                fontWeight: FontWeight.w600,
+                                                letterSpacing: 0.5,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
                               ),
                             ),
                           ),
