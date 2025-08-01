@@ -376,7 +376,7 @@ class _SettingScreenState extends State<SettingScreen>
             floating: false,
             pinned: true,
             elevation: 0,
-            backgroundColor: Color(0xFF667eea),
+            backgroundColor: Colors.indigo.shade400,
             flexibleSpace: FlexibleSpaceBar(
               background: Container(
                 decoration: BoxDecoration(
@@ -384,8 +384,8 @@ class _SettingScreenState extends State<SettingScreen>
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                     colors: [
-                      Color(0xFF667eea),
-                      Color(0xFF764ba2),
+                      Colors.indigo.shade400,
+                      Colors.blue.shade500,
                     ],
                   ),
                 ),
@@ -484,7 +484,7 @@ class _SettingScreenState extends State<SettingScreen>
                             title: "Change Password",
                             subtitle: "Update your account password",
                             icon: Icons.lock_outline,
-                            iconColor: Colors.blue,
+                            iconColor: Colors.indigo.shade400,
                           ),
                         ),
                       );
@@ -515,7 +515,7 @@ class _SettingScreenState extends State<SettingScreen>
                             title: "Blocked Accounts",
                             subtitle: "Manage blocked users",
                             icon: Icons.block_outlined,
-                            iconColor: Colors.orange,
+                            iconColor: Colors.blue.shade500,
                           ),
                         ),
                       );
@@ -553,7 +553,7 @@ class _SettingScreenState extends State<SettingScreen>
                             title: "Terms of Use",
                             subtitle: "Read our terms and conditions",
                             icon: Icons.description_outlined,
-                            iconColor: Colors.green,
+                            iconColor: Colors.indigo.shade600,
                           ),
                         ),
                       );
@@ -575,7 +575,7 @@ class _SettingScreenState extends State<SettingScreen>
                             title: "Privacy Policy",
                             subtitle: "Learn how we protect your data",
                             icon: Icons.privacy_tip_outlined,
-                            iconColor: Colors.purple,
+                            iconColor: Colors.indigo.shade400,
                           ),
                         ),
                       );
