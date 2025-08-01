@@ -12,7 +12,7 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen>
-    with TickerProviderStateMixin {
+    with TickerProviderStateMixin {     
   late AnimationController _fadeController;
   late AnimationController _slideController;
   late Animation<double> _fadeAnimation;
@@ -140,7 +140,7 @@ class _LoginScreenState extends State<LoginScreen>
 
                     // Login Form Container
                     Container(
-                      width: double.infinity,
+                      width: double.infinity, 
                       padding: EdgeInsets.all(20),
                       decoration: BoxDecoration(
                         color: Colors.white.withOpacity(0.95),
