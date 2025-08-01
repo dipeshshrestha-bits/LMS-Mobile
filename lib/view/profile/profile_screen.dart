@@ -76,11 +76,7 @@ class _ProfileScreenState extends State<ProfileScreen>
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [
-              Color(0xFF667eea),
-              Color(0xFF764ba2),
-              Color(0xFFf093fb),
-            ],
+            colors: [Color(0xFF667eea), Color(0xFF764ba2), Color(0xFFf093fb)],
             stops: [0.0, 0.5, 1.0],
           ),
         ),
@@ -96,12 +92,18 @@ class _ProfileScreenState extends State<ProfileScreen>
                     return Opacity(
                       opacity: _fadeAnimation.value.clamp(0.0, 1.0),
                       child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: 20,
+                        ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Container(
-                              padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 20,
+                                vertical: 10,
+                              ),
                               decoration: BoxDecoration(
                                 color: Colors.white.withOpacity(0.2),
                                 borderRadius: BorderRadius.circular(25),
@@ -192,7 +194,10 @@ class _ProfileScreenState extends State<ProfileScreen>
                                   height: 110,
                                   decoration: BoxDecoration(
                                     gradient: LinearGradient(
-                                      colors: [Colors.indigo[200]!, Colors.purple[200]!],
+                                      colors: [
+                                        Colors.indigo[200]!,
+                                        Colors.purple[200]!,
+                                      ],
                                     ),
                                   ),
                                   child: Image.asset(
@@ -200,11 +205,12 @@ class _ProfileScreenState extends State<ProfileScreen>
                                     width: 110,
                                     height: 110,
                                     fit: BoxFit.cover,
-                                    errorBuilder: (context, error, stackTrace) => Icon(
-                                      Icons.person,
-                                      size: 60,
-                                      color: Colors.white,
-                                    ),
+                                    errorBuilder:
+                                        (context, error, stackTrace) => Icon(
+                                          Icons.person,
+                                          size: 60,
+                                          color: Colors.white,
+                                        ),
                                   ),
                                 ),
                               ),
@@ -215,9 +221,10 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                         // Name with shimmer effect
                         ShaderMask(
-                          shaderCallback: (bounds) => LinearGradient(
-                            colors: [Colors.white, Colors.white70],
-                          ).createShader(bounds),
+                          shaderCallback:
+                              (bounds) => LinearGradient(
+                                colors: [Colors.white, Colors.white70],
+                              ).createShader(bounds),
                           child: Text(
                             "Samir Bahadur Thapa",
                             style: TextStyle(
@@ -232,7 +239,10 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                         // Email with glassmorphism container
                         Container(
-                          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 8,
+                          ),
                           decoration: BoxDecoration(
                             color: Colors.white.withOpacity(0.1),
                             borderRadius: BorderRadius.circular(20),
@@ -268,10 +278,15 @@ class _ProfileScreenState extends State<ProfileScreen>
                             Navigator.push(
                               context,
                               PageRouteBuilder(
-                                pageBuilder: (context, animation, secondaryAnimation) =>
-                                    EditProfileScreen(),
-                                transitionsBuilder:
-                                    (context, animation, secondaryAnimation, child) {
+                                pageBuilder:
+                                    (context, animation, secondaryAnimation) =>
+                                        EditProfileScreen(),
+                                transitionsBuilder: (
+                                  context,
+                                  animation,
+                                  secondaryAnimation,
+                                  child,
+                                ) {
                                   return SlideTransition(
                                     position: Tween<Offset>(
                                       begin: Offset(1.0, 0.0),
@@ -313,9 +328,13 @@ class _ProfileScreenState extends State<ProfileScreen>
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   ShaderMask(
-                                    shaderCallback: (bounds) => LinearGradient(
-                                      colors: [Color(0xFF667eea), Color(0xFF764ba2)],
-                                    ).createShader(bounds),
+                                    shaderCallback:
+                                        (bounds) => LinearGradient(
+                                          colors: [
+                                            Color(0xFF667eea),
+                                            Color(0xFF764ba2),
+                                          ],
+                                        ).createShader(bounds),
                                     child: Icon(
                                       Icons.edit_outlined,
                                       color: Colors.white,
@@ -324,9 +343,13 @@ class _ProfileScreenState extends State<ProfileScreen>
                                   ),
                                   SizedBox(width: 10),
                                   ShaderMask(
-                                    shaderCallback: (bounds) => LinearGradient(
-                                      colors: [Color(0xFF667eea), Color(0xFF764ba2)],
-                                    ).createShader(bounds),
+                                    shaderCallback:
+                                        (bounds) => LinearGradient(
+                                          colors: [
+                                            Color(0xFF667eea),
+                                            Color(0xFF764ba2),
+                                          ],
+                                        ).createShader(bounds),
                                     child: Text(
                                       "Edit Profile",
                                       style: TextStyle(
@@ -376,17 +399,28 @@ class _ProfileScreenState extends State<ProfileScreen>
                           icon: Icons.settings_outlined,
                           title: "Settings",
                           subtitle: "App preferences and account settings",
-                          gradientColors: [Color(0xFF667eea), Color(0xFF764ba2)],
+                          gradientColors: [
+                            Color(0xFF667eea),
+                            Color(0xFF764ba2),
+                          ],
                           delay: 100,
                           onTap: () {
                             Navigator.push(
                               context,
                               PageRouteBuilder(
-                                pageBuilder: (context, animation, secondaryAnimation) =>
-                                    SettingScreen(),
-                                transitionsBuilder:
-                                    (context, animation, secondaryAnimation, child) {
-                                  return FadeTransition(opacity: animation, child: child);
+                                pageBuilder:
+                                    (context, animation, secondaryAnimation) =>
+                                        SettingScreen(),
+                                transitionsBuilder: (
+                                  context,
+                                  animation,
+                                  secondaryAnimation,
+                                  child,
+                                ) {
+                                  return FadeTransition(
+                                    opacity: animation,
+                                    child: child,
+                                  );
                                 },
                               ),
                             );
@@ -399,7 +433,10 @@ class _ProfileScreenState extends State<ProfileScreen>
                           icon: Icons.lock_outline,
                           title: "Privacy Policy",
                           subtitle: "Read our privacy terms",
-                          gradientColors: [Color(0xFFf093fb), Color(0xFFf5576c)],
+                          gradientColors: [
+                            Color(0xFFf093fb),
+                            Color(0xFFf5576c),
+                          ],
                           delay: 200,
                           onTap: () {},
                         ),
@@ -409,7 +446,10 @@ class _ProfileScreenState extends State<ProfileScreen>
                           icon: Icons.help_outline,
                           title: "Help & Support",
                           subtitle: "Get help and contact support",
-                          gradientColors: [Color(0xFF4facfe), Color(0xFF00f2fe)],
+                          gradientColors: [
+                            Color(0xFF4facfe),
+                            Color(0xFF00f2fe),
+                          ],
                           delay: 300,
                           onTap: () {},
                         ),
@@ -419,7 +459,10 @@ class _ProfileScreenState extends State<ProfileScreen>
                           icon: Icons.star_outline,
                           title: "Rate Us",
                           subtitle: "Rate our app on the store",
-                          gradientColors: [Color(0xFFffecd2), Color(0xFFfcb69f)],
+                          gradientColors: [
+                            Color(0xFFffecd2),
+                            Color(0xFFfcb69f),
+                          ],
                           delay: 400,
                           onTap: () {},
                           isLast: true,
@@ -485,11 +528,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                             ),
                           ],
                         ),
-                        child: Icon(
-                          icon,
-                          color: Colors.white,
-                          size: 24,
-                        ),
+                        child: Icon(icon, color: Colors.white, size: 24),
                       ),
                       SizedBox(width: 20),
                       Expanded(
