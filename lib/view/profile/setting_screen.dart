@@ -414,7 +414,7 @@ class _SettingScreenState extends State<SettingScreen>
                     context,
                     PageRouteBuilder(
                       pageBuilder: (context, animation, secondaryAnimation) =>
-                          DashboardScreen(),
+                          CurvedDashboardScreen(),
                       transitionsBuilder: (context, animation, secondaryAnimation, child) {
                         return SlideTransition(
                           position: Tween<Offset>(
