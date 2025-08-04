@@ -76,7 +76,7 @@ class _ProfileScreenState extends State<ProfileScreen>
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color(0xFF667eea), Color(0xFF764ba2), Color(0xFFf093fb)],
+            colors: [Colors.indigo.shade400, Colors.blue.shade500, Colors.indigo.shade600],
             stops: [0.0, 0.5, 1.0],
           ),
         ),
@@ -195,8 +195,8 @@ class _ProfileScreenState extends State<ProfileScreen>
                                   decoration: BoxDecoration(
                                     gradient: LinearGradient(
                                       colors: [
-                                        Colors.indigo[200]!,
-                                        Colors.purple[200]!,
+                                        Colors.indigo.shade400,
+                                        Colors.blue.shade500,
                                       ],
                                     ),
                                   ),
@@ -331,8 +331,8 @@ class _ProfileScreenState extends State<ProfileScreen>
                                     shaderCallback:
                                         (bounds) => LinearGradient(
                                           colors: [
-                                            Color(0xFF667eea),
-                                            Color(0xFF764ba2),
+                                            Colors.indigo.shade400,
+                                            Colors.indigo.shade600,
                                           ],
                                         ).createShader(bounds),
                                     child: Icon(
@@ -346,8 +346,8 @@ class _ProfileScreenState extends State<ProfileScreen>
                                     shaderCallback:
                                         (bounds) => LinearGradient(
                                           colors: [
-                                            Color(0xFF667eea),
-                                            Color(0xFF764ba2),
+                                            Colors.indigo.shade400,
+                                            Colors.indigo.shade600,
                                           ],
                                         ).createShader(bounds),
                                     child: Text(
@@ -400,8 +400,8 @@ class _ProfileScreenState extends State<ProfileScreen>
                           title: "Settings",
                           subtitle: "App preferences and account settings",
                           gradientColors: [
-                            Color(0xFF667eea),
-                            Color(0xFF764ba2),
+                            Colors.indigo.shade400,
+                            Colors.indigo.shade600,
                           ],
                           delay: 100,
                           onTap: () {
@@ -434,8 +434,8 @@ class _ProfileScreenState extends State<ProfileScreen>
                           title: "Privacy Policy",
                           subtitle: "Read our privacy terms",
                           gradientColors: [
-                            Color(0xFFf093fb),
-                            Color(0xFFf5576c),
+                            Colors.blue.shade500,
+                            Colors.indigo.shade600,
                           ],
                           delay: 200,
                           onTap: () {},
@@ -447,8 +447,8 @@ class _ProfileScreenState extends State<ProfileScreen>
                           title: "Help & Support",
                           subtitle: "Get help and contact support",
                           gradientColors: [
-                            Color(0xFF4facfe),
-                            Color(0xFF00f2fe),
+                            Colors.indigo.shade400,
+                            Colors.blue.shade500,
                           ],
                           delay: 300,
                           onTap: () {},
@@ -460,8 +460,8 @@ class _ProfileScreenState extends State<ProfileScreen>
                           title: "Rate Us",
                           subtitle: "Rate our app on the store",
                           gradientColors: [
-                            Color(0xFFffecd2),
-                            Color(0xFFfcb69f),
+                            Colors.blue.shade500,
+                            Colors.indigo.shade400,
                           ],
                           delay: 400,
                           onTap: () {},

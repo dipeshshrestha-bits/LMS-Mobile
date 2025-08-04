@@ -24,7 +24,7 @@ class AllCoursesScreen extends StatelessWidget {
           onPressed: () {
             Navigator.push(
               context,
-              MaterialPageRoute(builder: (_) => DashboardScreen()),
+              MaterialPageRoute(builder: (_) => CurvedDashboardScreen()),
             );
           },
           child: Icon(Icons.arrow_back, color: Colors.white),
