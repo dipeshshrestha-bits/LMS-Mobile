@@ -160,7 +160,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     onTap: () {
                       skipToLastPage();
                     },
-                    child: const SizedBox(
+                    child: SizedBox (
                       height: 28,
                       width: 111,
                       child: Text(
@@ -175,7 +175,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   ),
                   InkWell(
                     onTap: nextPage,
-                    child: const SizedBox(
+                    child: SizedBox(
                       height: 28,
                       width: 111,
                       child: Center(

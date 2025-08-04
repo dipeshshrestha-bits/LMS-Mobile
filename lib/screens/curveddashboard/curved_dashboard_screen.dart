@@ -232,75 +232,7 @@ class _CurvedDashboardScreenState extends State<CurvedDashboardScreen>
                 },
               ),
 
-              // Floating Title Card
-              // Positioned(
-              //   top: MediaQuery.of(context).padding.top + 10,
-              //   left: 20,
-              //   right: 20,
-              //   child: AnimatedBuilder(
-              //     animation: _pageAnimation,
-              //     builder: (context, child) {
-              //       return Transform.translate(
-              //         offset: Offset(0, -50 * (1 - _pageAnimation.value)),
-              //         child: Opacity(
-              //           opacity: _pageAnimation.value,
-              //           child: Container(
-              //             padding: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-              //             decoration: BoxDecoration(
-              //               gradient: LinearGradient(
-              //                 colors: _gradientColors[_selectedIndex],
-              //                 begin: Alignment.topLeft,
-              //                 end: Alignment.bottomRight,
-              //               ),
-              //               borderRadius: BorderRadius.circular(20),
-              //               boxShadow: [
-              //                 BoxShadow(
-              //                   color: _gradientColors[_selectedIndex][0].withOpacity(0.3),
-              //                   blurRadius: 20,
-              //                   offset: Offset(0, 10),
-              //                 ),
-              //               ],
-              //             ),
-              //             child: Row(
-              //               children: [
-              //                 Icon(
-              //                   _icons[_selectedIndex],
-              //                   color: Colors.white,
-              //                   size: 24,
-              //                 ),
-              //                 SizedBox(width: 12),
-              //                 Text(
-              //                   _labels[_selectedIndex],
-              //                   style: TextStyle(
-              //                     color: Colors.white,
-              //                     fontSize: 18,
-              //                     fontWeight: FontWeight.bold,
-              //                   ),
-              //                 ),
-              //                 Spacer(),
-              //                 Container(
-              //                   padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              //                   decoration: BoxDecoration(
-              //                     color: Colors.white.withOpacity(0.2),
-              //                     borderRadius: BorderRadius.circular(12),
-              //                   ),
-              //                   child: Text(
-              //                     'Active',
-              //                     style: TextStyle(
-              //                       color: Colors.white,
-              //                       fontSize: 12,
-              //                       fontWeight: FontWeight.w600,
-              //                     ),
-              //                   ),
-              //                 ),
-              //               ],
-              //             ),
-              //           ),
-              //         ),
-              //       );
-              //     },
-              //   ),
-              // ),
+             
             ],
           ),
           bottomNavigationBar: Container(

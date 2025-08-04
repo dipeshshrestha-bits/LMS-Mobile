@@ -13,7 +13,7 @@ class ReviewScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Review Answers"),
+        title:  Text("Review Answers"),
         backgroundColor: Colors.green,
       ),
       body: ListView.builder(
@@ -75,7 +75,7 @@ class ReviewScreen extends StatelessWidget {
                   }),
                   const SizedBox(height: 10),
                   if (selected == correct)
-                    const Text(
+                     Text(
                       "✅ Your answer was correct!",
                       style: TextStyle(color: Colors.green),
                     )
@@ -98,7 +98,7 @@ class ReviewScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
+                       Text(
                           "Explanation:",
                           style: TextStyle(
                             fontWeight: FontWeight.bold,

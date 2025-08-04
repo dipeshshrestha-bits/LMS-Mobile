@@ -423,7 +423,7 @@ class HomeScreen extends StatelessWidget {
             SizedBox(height: 20),
 
             SizedBox(
-              height: 250,
+              height: 320,
               child: ListView.builder(
                 scrollDirection: Axis.horizontal,
                 itemCount: Recently.length,
@@ -471,6 +471,8 @@ class HomeScreen extends StatelessWidget {
             ),
           ],
         ),
+        
+        
       ),
     );
   }

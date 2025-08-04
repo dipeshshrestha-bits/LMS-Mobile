@@ -20,7 +20,7 @@ class ForgetScreen extends StatelessWidget {
         backgroundColor: Colors.indigo,
       ),
       body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20),
+        padding: EdgeInsets.symmetric(horizontal: 20), 
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

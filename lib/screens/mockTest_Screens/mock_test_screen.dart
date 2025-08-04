@@ -44,7 +44,7 @@ class _MockTestScreenState extends State<MockTestScreen> {
       barrierDismissible: false,
       builder: (context) {
         return AlertDialog(
-          title: const Text("Quiz Completed!"),
+          title: Text("Quiz Completed!"),
           content: Text("Your score: $score / $totalQuestions"),
           actions: [
             TextButton(
@@ -56,13 +56,13 @@ class _MockTestScreenState extends State<MockTestScreen> {
                   ),
                 );
               },
-              child: const Text("Review Answers"),
+              child:  Text("Review Answers"),
             ),
             TextButton(
               onPressed: () {
                 Navigator.of(context).pop();
               },
-              child: const Text("Close"),
+              child:  Text("Close"),
             ),
           ],
         );
@@ -108,12 +108,12 @@ class _MockTestScreenState extends State<MockTestScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Text(
+         Text(
             "Mock Test",
             style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 20),
-          const Text(
+           Text(
             "You will have 15 seconds for each question",
             style: TextStyle(fontSize: 16),
           ),
@@ -123,7 +123,7 @@ class _MockTestScreenState extends State<MockTestScreen> {
             style: ElevatedButton.styleFrom(
               padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
             ),
-            child: const Text(
+            child:  Text(
               "Start Quiz",
               style: TextStyle(fontSize: 18),
             ),
@@ -275,7 +275,7 @@ class _MockTestScreenState extends State<MockTestScreen> {
                     color: Colors.green,
                     borderRadius: BorderRadius.circular(30),
                   ),
-                  child: const Row(
+                  child:  Row(
                     children: [
                       Icon(Icons.arrow_back, color: Colors.white, size: 20),
                       Text(
@@ -298,7 +298,7 @@ class _MockTestScreenState extends State<MockTestScreen> {
                   if (_pageController.page! < quizProvider.questions.length - 1) {
                     if (selectedAnswer[_currentPage] == null) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
+                         SnackBar(
                           content: Text("Please select an answer before proceeding."),
                           backgroundColor: Colors.red,
                           duration: Duration(seconds: 2),

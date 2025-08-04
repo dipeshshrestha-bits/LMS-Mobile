@@ -38,7 +38,7 @@ class CourseScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Demand Courses'),
+        title:  Text('Demand Courses'),
         actions: [
           Consumer<CourseProvider>(
             builder: (context, provider, child) => Stack(
