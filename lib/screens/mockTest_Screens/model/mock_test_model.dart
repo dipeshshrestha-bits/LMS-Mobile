@@ -8,6 +8,7 @@ class QuestionModel {
   int remainingTime = 15; // user's selected answer, nullable
 
   QuestionModel({
+   
     required this.questionText,
     required this.options,
     required this.correctAnswerIndex,
@@ -18,10 +19,12 @@ class QuestionModel {
 
 class QuizModel {
   final String quizTitle;
+  final String image;
   // final String description;
   final List<QuestionModel> questions;
 
   QuizModel({
+    required this.image,
     required this.quizTitle,
     required this.questions,
     // required this.description,

@@ -23,6 +23,7 @@ class LibraryScreen extends StatelessWidget {
             ),
           ),
           leading: Icon(Icons.library_add, color: Colors.white, size: 25),
+          automaticallyImplyLeading: false,
           actions: [
             Padding(
               padding: const EdgeInsets.only(right: 20),
