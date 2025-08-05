@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/view/profile/edit_profile_screen.dart';
 import 'package:lms_mobile/view/profile/setting_screen.dart';
-import 'package:lms_mobile/view/profile/widget/profile_listlitle_widget.dart';
+
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
