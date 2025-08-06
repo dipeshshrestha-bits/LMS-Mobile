@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lms_mobile/cart/screens/cart_screen.dart';
 import 'package:lms_mobile/screens/home_screen.dart';
 import 'package:lms_mobile/screens/library_screen.dart';
-import 'package:lms_mobile/screens/mockTest_Screens/quiz_game.dart';
+import 'package:lms_mobile/screens/quiz_game.dart';
 import 'package:lms_mobile/view/profile/profile_screen.dart';
 
 class CurvedDashboardScreen extends StatefulWidget {

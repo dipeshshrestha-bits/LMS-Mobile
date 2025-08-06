@@ -292,6 +292,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<void> _loadData() async {
     try {
       // Load all data concurrently
+      // ignore: unused_local_variable
       final futures = await Future.wait([
         _loadCategories(),
         _loadDemandCourses(),
