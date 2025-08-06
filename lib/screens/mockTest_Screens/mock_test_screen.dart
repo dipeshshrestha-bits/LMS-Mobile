@@ -128,28 +128,33 @@ class _MockTestScreenState extends State<MockTestScreen> {
     final currentQuestion = _quizProvider.questions[_currentPage];
 
     return WillPopScope(
-      // onWillPop: _onBackPressed,
-      onWillPop: ()async {
-        Navigator.push(context, MaterialPageRoute(builder: (_)=> CurvedDashboardScreen()));
+      onWillPop: ()async{
+        Navigator.push(context, MaterialPageRoute(builder: (_)=>CurvedDashboardScreen()));
         return false;
+
+        
+        // Navigator.pushAndRemoveUntil(
+        //   context,
+        //   MaterialPageRoute(builder: (context) => CurvedDashboardScreen()),
+        //   (route) => false, // Remove all previous routes
+        // );
+        // return false;
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text(_quizProvider.allQuizes[widget.quizIndex].quizTitle,style: TextStyle(color: Colors.white),),
+          title: Text(_quizProvider.allQuizes[widget.quizIndex].quizTitle,style: TextStyle(color: Colors.white,fontWeight: FontWeight.w400),),
           backgroundColor: Colors.indigo,
-          
           automaticallyImplyLeading: !_quizStarted,
-          // leading: Icon(Icons.arrow_back,color: Colors.white,),
           actions: [
             if (_quizStarted)
               Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: Center(
                   child: Text(
-                    "Time left: ${(_quizProvider.timeLeft ~/ 60).toString().padLeft(2, '0')}:"
+                    "Time Left: ${(_quizProvider.timeLeft ~/ 60).toString().padLeft(2, '0')}:"
                     "${(_quizProvider.timeLeft % 60).toString().padLeft(2, '0')}",
                     style: const TextStyle(
-                      fontSize: 20,
+                      fontSize: 18,
                       color: Colors.red,
                       fontWeight: FontWeight.bold,
                     ),
