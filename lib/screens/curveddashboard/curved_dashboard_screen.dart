@@ -37,9 +37,7 @@ class _CurvedDashboardScreenState extends State<CurvedDashboardScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       // Top bar with current page name
-      appBar: AppBar(
-        
-      ),
+    
 
       // Main content - shows the current selected page
       body: pages[currentIndex],
