@@ -12,6 +12,7 @@ class QuizGame extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.black87,
       appBar: AppBar(
+        automaticallyImplyLeading: false,
         title: Text("Quiz Game",style: TextStyle(color: Colors.white,fontSize: 25,fontWeight: FontWeight.w500),),
         backgroundColor: Colors.indigo,
         centerTitle: true,
@@ -82,31 +83,3 @@ class QuizGame extends StatelessWidget {
   }
 }
 
-// List quiz =[
-//   {
-//     'image':'assets/books.png',
-//     'title':"App Developing",
-//     'subtitle':"20+ questions"
-//   },
-
-//    {
-//     'image':'assets/career.png',
-//     'title':"Graphic Designing",
-//     'subtitle':"20+ questions"
-//   },
-
-
-//    {
-//     'image':'assets/google.png',
-//     'title':"Mern Stack",
-//     'subtitle':"20+ questions"
-//   },
-
-
-//    {
-//     'image':'assets/demo1.jpg',
-//     'title':"Cyber security",
-//     'subtitle':"20+ questions"
-//   },
-
-// ];
