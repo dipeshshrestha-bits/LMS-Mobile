@@ -249,7 +249,7 @@ class ApiService {
     await Future.delayed(Duration(milliseconds: 300));
     return UserProfile(
       name: "Dipesh Shrestha",
-      avatar: "assets/user_avatar.png",
+      avatar: "assets/neplearn.png",
       email: "dipesh@example.com",
     );
   }
@@ -426,7 +426,9 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     if (errorMessage != null) {
       return Scaffold(
-        appBar: AppBar(backgroundColor: Colors.white24),
+        appBar: AppBar(
+          automaticallyImplyLeading: false,
+          backgroundColor: Colors.white24),
         body: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -821,7 +823,7 @@ class _HomeScreenState extends State<HomeScreen> {
         _sectionHeader(title: "Recently Added", icon: Icons.recent_actors),
         SizedBox(height: 10),
         SizedBox(
-          height: 270,
+          height: 280,
           child: isLoadingRecentCourses
               ? _buildLoadingList()
               : recentCourses.isEmpty
@@ -948,6 +950,8 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ],
         ),
+        
+        
       ),
     );
   }
