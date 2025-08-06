@@ -1,0 +1,225 @@
+[33mcommit 0e1f2684e549d86fdc1526a4af9b6570e5cd0ad7[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mDipesh[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Merge: 1dd640e 4051441
+Author: Dipesh Shrestha <dipeshshrestha617@gmail.com>
+Date:   Tue Aug 5 17:06:58 2025 +0545
+
+    Merge pull request #41 from Neptechpal-pvt-ltd/Dipesh
+    
+    create  different sector for quiz and assign their own questions comp…
+
+[33mcommit 4051441aaafe9b93a5d806400321cd3c233f4b72[m[33m ([m[1;31morigin/Dipesh[m[33m)[m
+Author: Dipesh Shrestha <dipeshshrestha617@gmail.com>
+Date:   Tue Aug 5 17:04:23 2025 +0545
+
+    create  different sector for quiz and assign their own questions completely
+
+[33mcommit 1dd640e97236ac40c73d053e686224e0cdfbc5e7[m
+Merge: 1502726 bfa081b
+Author: Samir Bahadur Thapa <161230158+samirbahadurthapa@users.noreply.github.com>
+Date:   Tue Aug 5 13:39:40 2025 +0545
+
+    Merge pull request #40 from Neptechpal-pvt-ltd/Samir
+    
+    feat: Complete home screen redesign and dynamic categories system
+
+[33mcommit bfa081bfa3b6861a15682169c0eff78c7ef09f6f[m
+Author: samirbahadurthapa <sinkythapa@gmail.com>
+Date:   Tue Aug 5 13:38:57 2025 +0545
+
+    feat: Complete home screen redesign and dynamic categories system
+    
+    - Add beautiful home screen with category grid and featured course section
+    - Implement dynamic category system supporting 5 categories (Technology, Science, Art, Business, Languages)
+    - Enhance AllCategoriesScreen with rich course information and modern UI
+    - Add category-specific configurations (colors, icons, labels)
+    - Implement realistic course data with proper counts per category
+    - Add instructor information, course duration, and difficulty levels
+    - Improve user experience with pull-to-refresh and enhanced navigation
+
+[33mcommit 1502726daa7cd96c92c5227ccdfaec929a117975[m[33m ([m[1;32mmain[m[33m)[m
+Merge: 28e7eb8 95e731f
+Author: Dipesh Shrestha <dipeshshrestha617@gmail.com>
+Date:   Mon Aug 4 13:04:25 2025 +0545
+
+    feat : main pulled
+
+[33mcommit 28e7eb848f9e518d87771ee1487400144ef244ee[m
+Author: Dipesh Shrestha <dipeshshrestha617@gmail.com>
+Date:   Mon Aug 4 12:52:41 2025 +0545
+
+    chapters and pdfs assigned to each courses
+
+[33mcommit 95e731f626856d7c292d86c6d7b633336b5595f0[m
+Merge: fd10e2f 6b62e3d
+Author: Samir Bahadur Thapa <161230158+samirbahadurthapa@users.noreply.github.com>
+Date:   Sun Aug 3 14:36:31 2025 +0545
+
+    Merge pull request #39 from Neptechpal-pvt-ltd/Samir
+    
+    feat:added tabbar view in allcategoriescreen
+
+[33mcommit 6b62e3de9bd217c795d107e3ca6ecfca29c1b571[m
+Author: samirbahadurthapa <sinkythapa@gmail.com>
+Date:   Sun Aug 3 14:35:56 2025 +0545
+
+    feat:added tabbar view in allcategoriescreen
+
+[33mcommit fd10e2fc93c2593f2a8d71367108c3a5919697cb[m
+Merge: 05192e0 e4f26f3
+Author: Samir Bahadur Thapa <161230158+samirbahadurthapa@users.noreply.github.com>
+Date:   Sun Aug 3 13:01:15 2025 +0545
+
+    Merge pull request #38 from Neptechpal-pvt-ltd/Samir
+    
+    feat(home):update on the all categories section
+
+[33mcommit e4f26f3304edee34cd4af3f5cdfa6fc1d042010f[m
+Author: samirbahadurthapa <sinkythapa@gmail.com>
+Date:   Sun Aug 3 13:00:23 2025 +0545
+
+    feat(home):update on the all categories section
+
+[33mcommit 05192e0e1d60a0e8367e0a1fd994525914c144b8[m
+Merge: 7977a03 257cedd
+Author: Samir Bahadur Thapa <161230158+samirbahadurthapa@users.noreply.github.com>
+Date:   Sun Aug 3 11:59:33 2025 +0545
+
+    Merge pull request #37 from Neptechpal-pvt-ltd/Samir
+    
+    feat:added simple ui for dashboard
+
+[33mcommit 257ceddada38ef12007ec04321f8540815478a39[m
+Author: samirbahadurthapa <sinkythapa@gmail.com>
+Date:   Sun Aug 3 11:57:24 2025 +0545
+
+    feat:added simple ui for dashboard
+
+[33mcommit 7977a03fafdc3e522f494a2f7a0acb4c8926e58d[m
+Merge: f3254a2 39a901a
+Author: Samir Bahadur Thapa <161230158+samirbahadurthapa@users.noreply.github.com>
+Date:   Fri Aug 1 14:30:50 2025 +0545
+
+    Merge pull request #36 from Neptechpal-pvt-ltd/Samir
+    
+    Update:fixed color code of profile screen,edit profile, setting
+
+[33mcommit 39a901a3524a84bc70b8616f5946aa46d7760558[m
+Author: samirbahadurthapa <sinkythapa@gmail.com>
+Date:   Fri Aug 1 14:29:53 2025 +0545
+
+    Update:fixed color code of profile screen,edit profile, setting
+
+[33mcommit f3254a2eceac80c97f65662e7ead1d98009f91c0[m
+Merge: 25ab124 adb8cc2
+Author: Samir Bahadur Thapa <161230158+samirbahadurthapa@users.noreply.github.com>
+Date:   Fri Aug 1 13:18:07 2025 +0545
+
+    Merge pull request #35 from Neptechpal-pvt-ltd/Samir
+    
+    Update ChangeSettingScreen UI/logic
+
+[33mcommit adb8cc209753b8cd5b1e7f586d743f84c6c2bfb6[m
+Author: samirbahadurthapa <sinkythapa@gmail.com>
+Date:   Fri Aug 1 13:16:08 2025 +0545
+
+    Update ChangeSettingScreen UI/logic
+
+[33mcommit 25ab12406e518bea74801fab7229dd55d33e29c2[m
+Merge: ef74864 67a9298
+Author: Samir Bahadur Thapa <161230158+samirbahadurthapa@users.noreply.github.com>
+Date:   Fri Aug 1 12:27:57 2025 +0545
+
+    Merge pull request #34 from Neptechpal-pvt-ltd/Samir
+    
+    feat(profile): enhanced Edit Profile UI with improved layout and inpu…
+
+[33mcommit 67a9298cd1aa03d887ff1363f71af399c5a79b52[m[33m ([m[1;31morigin/Samir[m[33m)[m
+Author: samirbahadurthapa <sinkythapa@gmail.com>
+Date:   Fri Aug 1 12:26:56 2025 +0545
+
+    feat(profile): enhanced Edit Profile UI with improved layout and input validation
+
+[33mcommit ef74864464aceb0fc85d7980edf1806763400efc[m
+Merge: 3715a64 52c3dad
+Author: Samir Bahadur Thapa <161230158+samirbahadurthapa@users.noreply.github.com>
+Date:   Fri Aug 1 12:07:42 2025 +0545
+
+    Merge pull request #33 from Neptechpal-pvt-ltd/Samir
+    
+    Samir
+
+[33mcommit 52c3dadc8c8fa50ecf4ca46dc9d4153aa9659a63[m
+Author: samirbahadurthapa <sinkythapa@gmail.com>
+Date:   Fri Aug 1 12:05:41 2025 +0545
+
+    feat:enchanced ui of profile screen
+
+[33mcommit 58fa5cd2de564816137fbbfc72d69abd680e286e[m
+Merge: b68a832 3715a64
+Author: samirbahadurthapa <sinkythapa@gmail.com>
+Date:   Wed Jul 30 13:37:47 2025 +0545
+
+    Merge branch 'main' of https://github.com/Neptechpal-pvt-ltd/LMS-Mobile into Samir
+
+[33mcommit 3715a6408c77382bb6a1aaa138fab08d3bcef99b[m
+Merge: efa8b67 48f9ab7
+Author: Dipesh Shrestha <dipeshshrestha617@gmail.com>
+Date:   Wed Jul 30 12:51:30 2025 +0545
+
+    Merge pull request #32 from Neptechpal-pvt-ltd/Dipesh
+    
+    description added and shown in review screen
+
+[33mcommit 48f9ab7b6d6ccf156d3c2c31c45488280225e43e[m
+Author: Dipesh Shrestha <dipeshshrestha617@gmail.com>
+Date:   Wed Jul 30 12:50:44 2025 +0545
+
+    description added and shown in review screen
+
+[33mcommit efa8b67bf0ea8038c56abda0fdb1755f6d90364c[m
+Merge: 1ce1061 77f29fd
+Author: Dipesh Shrestha <dipeshshrestha617@gmail.com>
+Date:   Wed Jul 30 12:29:23 2025 +0545
+
+    Merge pull request #31 from Neptechpal-pvt-ltd/Dipesh
+    
+    Mock test screen timer error fixed
+
+[33mcommit 77f29fde73cb7db2b289f184fc1d3cea8fc69c84[m
+Author: Dipesh Shrestha <dipeshshrestha617@gmail.com>
+Date:   Wed Jul 30 12:28:22 2025 +0545
+
+    Mock test screen timer error fixed
+
+[33mcommit 1ce10611b41f042216915beb3fd650a3d5b3b454[m
+Merge: 355b3ee 297e98f
+Author: Samir Bahadur Thapa <161230158+samirbahadurthapa@users.noreply.github.com>
+Date:   Tue Jul 29 13:36:10 2025 +0545
+
+    Merge pull request #30 from Neptechpal-pvt-ltd/Samir
+    
+    style(dashboard): improved layout spacing and color scheme
+
+[33mcommit b68a832f4128c4d03c741954824461f62308241a[m
+Author: samirbahadurthapa <sinkythapa@gmail.com>
+Date:   Tue Jul 29 13:32:59 2025 +0545
+
+    style(dashboard): improved layout spacing and color scheme
+
+[33mcommit 297e98ff2a016e33835594c3838b44317c6c7608[m
+Author: samirbahadurthapa <sinkythapa@gmail.com>
+Date:   Tue Jul 29 13:32:59 2025 +0545
+
+    style(dashboard): improved layout spacing and color scheme
+
+[33mcommit 355b3ee029788f7c6a63f9361ea7b74242d28388[m
+Merge: 8def40c f5cebe3
+Author: Samir Bahadur Thapa <161230158+samirbahadurthapa@users.noreply.github.com>
+Date:   Tue Jul 29 13:13:49 2025 +0545
+
+    Merge pull request #29 from Neptechpal-pvt-ltd/Samir
+    
+    feat(login): complete UI overhaul of login screen
+
+[33mcommit f5cebe3a17f6ad140c8a546c36c77b8a2fa00524[m
+Author: s

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lms_mobile/screens/curveddashboard/curved_dashboard_screen.dart';
 import 'package:lms_mobile/screens/mockTest_Screens/model/mock_test_model.dart';
 import 'package:lms_mobile/screens/mockTest_Screens/provider/mock_test_provider.dart';
 import 'package:lms_mobile/screens/mockTest_Screens/review_screen.dart';
@@ -28,15 +29,51 @@ class _MockTestScreenState extends State<MockTestScreen> {
     });
   }
 
+  Future<bool> _onBackPressed() async {
+    if (!_quizStarted) {
+      return true; // Allow back if quiz hasn't started
+    }
+    
+    final shouldExit = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => AlertDialog(
+        title: const Text('Exit Quiz?'),
+        content: const Text('Are you sure you want to exit the quiz? Your progress will be lost.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text('Exit'),
+          ),
+        ],
+      ),
+    ) ?? false;
+    
+    if (shouldExit) {
+      _quizProvider.stopTimer();
+      _quizProvider.resetQuiz();
+    }
+    
+    return shouldExit;
+  }
+
   void _startQuiz() {
     setState(() {
       _quizStarted = true;
     });
-    _quizProvider.startTimer(() {
-      if (mounted) {
-        _autoMoveToNextQuestion();
-      }
-    });
+    _quizProvider.startTimer(_onTimeEnd);
+  }
+
+  void _onTimeEnd() {
+    if (mounted) {
+      _quizProvider.completeQuiz();
+      final score = _calculateScore();
+      _showScoreDialog(context, score, _quizProvider.questions.length);
+    }
   }
 
   void _showScoreDialog(BuildContext context, int score, int totalQuestions) {
@@ -64,7 +101,7 @@ class _MockTestScreenState extends State<MockTestScreen> {
             ),
             TextButton(
               onPressed: () {
-                Navigator.of(context).pop();
+                Navigator.of(context).popUntil((route) => route.isFirst);
               },
               child: const Text("Close"),
             ),
@@ -72,22 +109,6 @@ class _MockTestScreenState extends State<MockTestScreen> {
         );
       },
     );
-  }
-
-  void _autoMoveToNextQuestion() {
-    if (_currentPage < _quizProvider.questions.length - 1) {
-      setState(() {
-        _currentPage++;
-      });
-      _quizProvider.setCurrentIndex(_currentPage);
-      _quizProvider.resetTimer();
-      _quizProvider.startTimer(() {
-        _autoMoveToNextQuestion();
-      });
-    } else {
-      final score = _calculateScore();
-      _showScoreDialog(context, score, _quizProvider.questions.length);
-    }
   }
 
   int _calculateScore() {
@@ -106,12 +127,39 @@ class _MockTestScreenState extends State<MockTestScreen> {
     _quizProvider = Provider.of<QuizProvider>(context);
     final currentQuestion = _quizProvider.questions[_currentPage];
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(_quizProvider.allQuizes[widget.quizIndex].quizTitle),
-        backgroundColor: Colors.indigo,
+    return WillPopScope(
+      // onWillPop: _onBackPressed,
+      onWillPop: ()async {
+        Navigator.push(context, MaterialPageRoute(builder: (_)=> CurvedDashboardScreen()));
+        return false;
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(_quizProvider.allQuizes[widget.quizIndex].quizTitle,style: TextStyle(color: Colors.white),),
+          backgroundColor: Colors.indigo,
+          
+          automaticallyImplyLeading: !_quizStarted,
+          // leading: Icon(Icons.arrow_back,color: Colors.white,),
+          actions: [
+            if (_quizStarted)
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Center(
+                  child: Text(
+                    "Time left: ${(_quizProvider.timeLeft ~/ 60).toString().padLeft(2, '0')}:"
+                    "${(_quizProvider.timeLeft % 60).toString().padLeft(2, '0')}",
+                    style: const TextStyle(
+                      fontSize: 20,
+                      color: Colors.red,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+        body: _quizStarted ? _buildQuestionContent(currentQuestion) : _buildStartScreen(),
       ),
-      body: _quizStarted ? _buildQuestionContent(currentQuestion) : _buildStartScreen(),
     );
   }
 
@@ -126,7 +174,7 @@ class _MockTestScreenState extends State<MockTestScreen> {
           ),
           const SizedBox(height: 20),
           Text(
-            "${_quizProvider.questions.length} questions | 15 seconds each",
+            "${_quizProvider.questions.length} questions | 5 minutes total",
             style: const TextStyle(fontSize: 16),
           ),
           const SizedBox(height: 40),
@@ -188,12 +236,6 @@ class _MockTestScreenState extends State<MockTestScreen> {
             ],
           ),
         ),
-        const SizedBox(height: 20),
-        Text(
-          "Time Left: ${_quizProvider.timeLeft}s",
-          style: const TextStyle(color: Colors.red, fontSize: 18),
-        ),
-        const SizedBox(height: 30),
         _buildNavigationButtons(),
       ],
     );
@@ -207,18 +249,16 @@ class _MockTestScreenState extends State<MockTestScreen> {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
       child: InkWell(
-        onTap: hasAnswered
-            ? null
-            : () {
-                setState(() {
-                  selectedAnswer[_currentPage] = optionIndex;
-                });
-              },
+        onTap: () {
+          setState(() {
+            selectedAnswer[_currentPage] = optionIndex;
+          });
+        },
         child: Container(
           decoration: BoxDecoration(
-            color: _getOptionBackgroundColor(isSelected, isCorrect, hasAnswered),
+            color: isSelected ? Colors.indigo.withOpacity(0.1) : Colors.white,
             border: Border.all(
-              color: _getOptionBorderColor(isSelected, isCorrect, hasAnswered),
+              color: isSelected ? Colors.indigo : Colors.grey,
               width: 2,
             ),
             borderRadius: BorderRadius.circular(12),
@@ -228,27 +268,24 @@ class _MockTestScreenState extends State<MockTestScreen> {
             children: [
               Text(
                 "${String.fromCharCode(65 + optionIndex)}.",
-                style: const TextStyle(
+                style: TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 16,
+                  color: isSelected ? Colors.indigo : null,
                 ),
               ),
               const SizedBox(width: 16),
               Expanded(
                 child: Text(
                   question.options[optionIndex],
-                  style: const TextStyle(fontSize: 16),
+                  style: TextStyle(
+                    fontSize: 16,
+                    color: isSelected ? Colors.indigo : null,
+                  ),
                 ),
               ),
-              if (hasAnswered)
-                Icon(
-                  isSelected
-                      ? (isCorrect ? Icons.check_circle : Icons.cancel)
-                      : (isCorrect ? Icons.check_circle : null),
-                  color: isSelected
-                      ? (isCorrect ? Colors.green : Colors.red)
-                      : (isCorrect ? Colors.green : null),
-                ),
+              if (isSelected)
+                const Icon(Icons.check, color: Colors.indigo),
             ],
           ),
         ),
@@ -256,55 +293,31 @@ class _MockTestScreenState extends State<MockTestScreen> {
     );
   }
 
-  Color _getOptionBackgroundColor(bool isSelected, bool isCorrect, bool hasAnswered) {
-    if (!hasAnswered) return Colors.white;
-    if (isSelected && isCorrect) return Colors.green.withOpacity(0.1);
-    if (isSelected && !isCorrect) return Colors.red.withOpacity(0.1);
-    if (isCorrect) return Colors.green.withOpacity(0.1);
-    return Colors.white;
-  }
-
-  Color _getOptionBorderColor(bool isSelected, bool isCorrect, bool hasAnswered) {
-    if (!hasAnswered) return Colors.grey;
-    if (isSelected && isCorrect) return Colors.green;
-    if (isSelected && !isCorrect) return Colors.red;
-    if (isCorrect) return Colors.green;
-    return Colors.grey;
-  }
-
   Widget _buildNavigationButtons() {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+      padding: const EdgeInsets.only(bottom: 150,left: 30,right: 30),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           ElevatedButton(
             onPressed: _currentPage > 0
                 ? () {
-                    _quizProvider.stopTimer();
                     setState(() {
                       _currentPage--;
                     });
                     _quizProvider.setCurrentIndex(_currentPage);
-                    _quizProvider.resetTimer();
-                    _quizProvider.startTimer( () {
-                      _autoMoveToNextQuestion();
-                    });
                   }
                 : null,
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.indigo,
+              backgroundColor: Colors.grey,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(8),
               ),
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
             ),
-            child: const Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(Icons.arrow_back, color: Colors.white),
-                SizedBox(width: 8),
-                Text("Previous", style: TextStyle(color: Colors.white)),
-              ],
+            child: const Text(
+              "Previous",
+              style: TextStyle(color: Colors.white),
             ),
           ),
           ElevatedButton(
@@ -318,19 +331,24 @@ class _MockTestScreenState extends State<MockTestScreen> {
                     ),
                   );
                 } else {
-                  _quizProvider.stopTimer();
                   setState(() {
                     _currentPage++;
                   });
                   _quizProvider.setCurrentIndex(_currentPage);
-                  _quizProvider.resetTimer();
-                  _quizProvider.startTimer(() {
-                    _autoMoveToNextQuestion();
-                  });
                 }
               } else {
-                final score = _calculateScore();
-                _showScoreDialog(context, score, _quizProvider.questions.length);
+                if (selectedAnswer[_currentPage] == null) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text("Please select an answer to complete the quiz."),
+                      backgroundColor: Colors.red,
+                    ),
+                  );
+                } else {
+                  _quizProvider.completeQuiz();
+                  final score = _calculateScore();
+                  _showScoreDialog(context, score, _quizProvider.questions.length);
+                }
               }
             },
             style: ElevatedButton.styleFrom(
@@ -338,21 +356,13 @@ class _MockTestScreenState extends State<MockTestScreen> {
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(8),
               ),
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
             ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  _currentPage == _quizProvider.questions.length - 1
-                      ? "Submit"
-                      : "Next",
-                  style: const TextStyle(color: Colors.white),
-                ),
-                if (_currentPage != _quizProvider.questions.length - 1)
-                  const SizedBox(width: 8),
-                if (_currentPage != _quizProvider.questions.length - 1)
-                  const Icon(Icons.arrow_forward, color: Colors.white),
-              ],
+            child: Text(
+              _currentPage == _quizProvider.questions.length - 1
+                  ? "Submit Quiz"
+                  : "Next",
+              style: const TextStyle(color: Colors.white),
             ),
           ),
         ],
