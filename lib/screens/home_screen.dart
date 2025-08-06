@@ -821,7 +821,7 @@ class _HomeScreenState extends State<HomeScreen> {
         _sectionHeader(title: "Recently Added", icon: Icons.recent_actors),
         SizedBox(height: 10),
         SizedBox(
-          height: 280,
+          height: 270,
           child: isLoadingRecentCourses
               ? _buildLoadingList()
               : recentCourses.isEmpty
@@ -844,7 +844,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Padding(
       padding: const EdgeInsets.all(8),
       child: Container(
-        width: 220,
+        width: 210,
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(15),
