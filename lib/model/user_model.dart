@@ -1,12 +1,12 @@
 class User {
-  final int id;
+  final int? id;  
   final String name;
   final String email;
   final String? phoneNumber;
   final String? role;
 
   User({
-    required this.id,
+    this.id,  
     required this.name,
     required this.email,
     this.phoneNumber,
@@ -16,8 +16,8 @@ class User {
   factory User.fromJson(Map<String, dynamic> json) {
     return User(
       id: json["id"],
-      name: json["name"],
-      email: json["email"],
+      name: json["name"] ?? '',
+      email: json["email"] ?? '',
       phoneNumber: json["phone_number"],
       role: json["role"],
     );
