@@ -4,66 +4,59 @@ import 'package:lms_mobile/core/static/mock_test_questions.dart';
 import 'package:lms_mobile/screens/mockTest_Screens/model/mock_test_model.dart';
 
 class QuizProvider extends ChangeNotifier {
-  int _currentIndex =0;
-   Timer? _timer;
+  int _currentIndex = 0;
+  Timer? _timer;
   int _timeLeft = 300;
   int _selectedQuizIndex = 0;
   List<QuizModel> allQuizes = quizList;
-  bool _quizCompleted =false;
+  bool _quizCompleted = false;
 
   int get timeLeft => _timeLeft;
   int get currentIndex => _currentIndex;
-  int get selectedQuizIndex =>  _selectedQuizIndex;
+  int get selectedQuizIndex => _selectedQuizIndex;
   bool get quizCompleted => _quizCompleted;
 
   QuizModel get currentQuiz => allQuizes[_selectedQuizIndex];
-  List<QuestionModel>  get questions => currentQuiz.questions; 
-  QuestionModel get currentQuestion =>  questions[_currentIndex];
+  List<QuestionModel> get questions => currentQuiz.questions;
+  QuestionModel get currentQuestion => questions[_currentIndex];
 
   int get totalQuestions => questions.length;
 
-
-
-   void setSelectedQuiz(int index, {required bool notify}) {
+  void setSelectedQuiz(int index, {required bool notify}) {
     _selectedQuizIndex = index;
-    _currentIndex =0;
-    _timeLeft =300;
+    _currentIndex = 0;
+    _timeLeft = 300;
     _timer?.cancel();
-   
-    for (var question in currentQuiz.questions) {
-    question.selectedAnswerIndex = null;
-  }
-  if (notify ) notifyListeners();
-  }
-  
- 
 
-  void selectAnswer(int selectIndex){
+    for (var question in currentQuiz.questions) {
+      question.selectedAnswerIndex = null;
+    }
+    if (notify) notifyListeners();
+  }
+
+  void selectAnswer(int selectIndex) {
     currentQuestion.selectedAnswerIndex = selectIndex;
     notifyListeners();
   }
 
-  void nextQuestion (){
-    if (_currentIndex < questions.length - 1){
-      _currentIndex ++;
+  void nextQuestion() {
+    if (_currentIndex < questions.length - 1) {
+      _currentIndex++;
       notifyListeners();
-
     }
-    
   }
-
- 
 
   int calculateScore() {
-    return questions.where((q) => q.selectedAnswerIndex == q.correctAnswerIndex).length;
+    return questions
+        .where((q) => q.selectedAnswerIndex == q.correctAnswerIndex)
+        .length;
   }
 
-
- void startTimer(VoidCallback onTimeEnd) {
+  void startTimer(VoidCallback onTimeEnd) {
     _timer?.cancel();
     _timeLeft = 300;
     notifyListeners();
-    
+
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       if (_timeLeft > 0) {
         _timeLeft--;
@@ -75,51 +68,45 @@ class QuizProvider extends ChangeNotifier {
     });
   }
 
-   void completeQuiz() {
+  void completeQuiz() {
     _quizCompleted = true;
     _timer?.cancel();
     notifyListeners();
   }
 
-  
   void stopTimer() {
-  _timer?.cancel();
-}
+    _timer?.cancel();
+  }
 
-// void resetTimer() {
-//   _currentIndex = 0;
-//   _timeLeft = 300;
-//   notifyListeners();
-//   }
+  // void resetTimer() {
+  //   _currentIndex = 0;
+  //   _timeLeft = 300;
+  //   notifyListeners();
+  //   }
 
   void setCurrentIndex(int index) {
-  _currentIndex = index;
-  notifyListeners();
-}
+    _currentIndex = index;
+    notifyListeners();
+  }
 
-
-
- void resetQuiz() {
+  void resetQuiz() {
     _currentIndex = 0;
     _timeLeft = 300;
     _timer?.cancel();
-    
+
     // Clear all selected answers
     for (var quiz in allQuizes) {
       for (var question in quiz.questions) {
         question.selectedAnswerIndex = null;
       }
     }
-    
+
     notifyListeners();
   }
 
-   
-
-@override
+  @override
   void dispose() {
     _timer?.cancel();
     super.dispose();
   }
-
 }
