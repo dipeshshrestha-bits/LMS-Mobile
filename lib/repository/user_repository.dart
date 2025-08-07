@@ -16,23 +16,27 @@ class UserRepository {
     required String phoneNumber,
   }) async {
     final url = Uri.parse('$baseUrl/api/auth/register');
-    
+
     try {
+      final requestBody = json.encode({
+        'fullname': fullName,
+        'email': email,
+        'password': password,
+        'cpassword': confirmPassword,
+        'phone_number': phoneNumber,
+      });
+
+      print('Register request body: $requestBody');
+
       final response = await http.post(
         url,
         headers: {'Content-Type': 'application/json'},
-        body: json.encode({
-          'fullname': fullName,
-          'email': email,
-          'password': password,
-          'cpassword': confirmPassword,
-          'phone_number': phoneNumber,
-        }),
+        body: requestBody,
       );
 
+      print('Register response: ${response.body}');
       final responseData = json.decode(response.body);
-      
-      // Handle both array and object responses
+
       dynamic responseBody = responseData;
       if (responseData is List) {
         if (responseData.isNotEmpty) {
@@ -43,18 +47,36 @@ class UserRepository {
       }
 
       if (response.statusCode == 200 || response.statusCode == 201) {
-        return ApiResponse<User>.fromJson(
-          {
-            'status': response.statusCode,
-            'data': responseBody,
-            'message': 'Registration successful'
-          },
-          (data) => User.fromJson(data ?? {}),
-        );
+        return ApiResponse<User>.fromJson({
+          'status': response.statusCode,
+          'data': responseBody,
+          'message': 'Registration successful',
+        }, (data) => User.fromJson(data ?? {}));
       } else {
+        // Improved error extraction from nested response
+        String errorMessage = 'Registration failed';
+
+        if (responseBody is Map) {
+          if (responseBody.containsKey('message')) {
+            errorMessage = responseBody['message'];
+          }
+          if (responseBody.containsKey('data')) {
+            final dataErrors = responseBody['data'];
+            if (dataErrors is Map) {
+              for (var key in dataErrors.keys) {
+                final messages = dataErrors[key];
+                if (messages is List && messages.isNotEmpty) {
+                  errorMessage = messages[0];
+                  break;
+                }
+              }
+            }
+          }
+        }
+
         return ApiResponse<User>(
           status: response.statusCode,
-          message: responseBody['message'] ?? 'Registration failed',
+          message: errorMessage,
         );
       }
     } catch (e) {
