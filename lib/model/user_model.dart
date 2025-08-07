@@ -1,41 +1,33 @@
 class User {
-  final String id;
-  final String fullName;
+  final int id;
+  final String name;
   final String email;
   final String? phoneNumber;
-  final String? token;
-  final bool? isVerified;
+  final String? role;
 
   User({
     required this.id,
-    required this.fullName,
+    required this.name,
     required this.email,
-    required this.phoneNumber,
-    required this.token,
-    required this.isVerified,
+    this.phoneNumber,
+    this.role,
   });
-  
 
   factory User.fromJson(Map<String, dynamic> json) {
     return User(
-      id: json['id'] ?? json['_id'] ?? '',
-      fullName: json['fullname'] ?? json['fullName'] ?? '',
-      email: json['email'] ?? '',
-      phoneNumber: json['phone_number'] ?? json['phoneNumber'],
-      token: json['token'],
-      isVerified: json['isVerified'] ?? false,
+      id: json["id"],
+      name: json["name"],
+      email: json["email"],
+      phoneNumber: json["phone_number"],
+      role: json["role"],
     );
   }
 
-  Map<String, dynamic> toJson() {
-    return {
-      'fullname': fullName,
-      'email': email,
-      if (phoneNumber != null) 'phone_number': phoneNumber,
-      if (token != null) 'token': token,
-      'password': '', // Will be set separately
-      'cpassword': '', // Will be set separately
-    };
-  }
-
+  Map<String, dynamic> toJson() => {
+    "id": id,
+    "name": name,
+    "email": email,
+    "phone_number": phoneNumber,
+    "role": role,
+  };
 }
