@@ -27,8 +27,8 @@ class QuizGame extends StatelessWidget {
       body: Column(
         children: [
           Expanded(
-            child: ListView.builder(
-              padding: EdgeInsets.symmetric(horizontal: 5),
+            child: ListView.separated(
+              padding: EdgeInsets.only(left : 5, right: 5, top: 8),
               itemCount: quizProvider.allQuizes.length,
               itemBuilder: (context, index) {
                 return InkWell(
@@ -46,8 +46,15 @@ class QuizGame extends StatelessWidget {
                     width: double.maxFinite,
                     decoration: BoxDecoration(
                       border: Border.all(width: 0.25, color: Colors.white),
-                      color: Colors.grey,
+                      color: Colors.white,
                       borderRadius: BorderRadius.circular(15),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black,
+                          offset: Offset(1, 1),
+                          blurRadius: 3,
+                        )
+                      ]
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.center,
@@ -74,17 +81,17 @@ class QuizGame extends StatelessWidget {
                                     Text(
                                       quizProvider.allQuizes[index].quizTitle,
                                       style: TextStyle(
-                                        color: Colors.white,
+                                        color: Colors.black,
                                         fontSize: 20,
-                                        fontWeight: FontWeight.w400,
+                                        fontWeight: FontWeight.w500,
                                       ),
                                     ),
                                     Text(
                                       "${quizProvider.allQuizes[index].questions.length} Questions",
                                       style: TextStyle(
-                                        color: Colors.white,
+                                        color: Colors.black,
                                         fontSize: 15,
-                                        fontWeight: FontWeight.w300,
+                                        fontWeight: FontWeight.w400,
                                       ),
                                     ),
                                   ],
@@ -94,8 +101,9 @@ class QuizGame extends StatelessWidget {
                             Padding(
                               padding: const EdgeInsets.only(right: 25),
                               child: Icon(
+                                size: 30,
                                 Icons.chevron_right,
-                                color: Colors.white,
+                                color: Colors.black,
                               ),
                             ),
                           ],
@@ -105,6 +113,7 @@ class QuizGame extends StatelessWidget {
                   ),
                 );
               },
+              separatorBuilder: (context, index) => SizedBox(height: 8)
             ),
           ),
         ],
