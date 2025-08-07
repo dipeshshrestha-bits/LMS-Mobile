@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:lms_mobile/provider/login_provider.dart';
 import 'dart:ui';
 import 'package:lms_mobile/screens/curveddashboard/curved_dashboard_screen.dart';
 import 'package:lms_mobile/view/auth/forget_screen.dart';
 import 'package:lms_mobile/view/auth/signup_screen.dart';
+import 'package:provider/provider.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -60,7 +62,8 @@ class _LoginScreenState extends State<LoginScreen>
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) { 
+    final loginprovider=Provider.of<LoginProvider>(context);
     return Scaffold(
       body: Container(
         decoration: BoxDecoration(
