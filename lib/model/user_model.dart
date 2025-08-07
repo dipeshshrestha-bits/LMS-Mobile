@@ -1,20 +1,20 @@
-class UserModel {
-  UserModel({
-    required this.id,
-    required this.name,
-    required this.email,
-    required this.phoneNumber,
-    required this.role,
-  });
-
-  final int? id;
-  final String? name;
-  final String? email;
+class User {
+  final int id;
+  final String name;
+  final String email;
   final String? phoneNumber;
   final String? role;
 
-  factory UserModel.fromJson(Map<String, dynamic> json) {
-    return UserModel(
+  User({
+    required this.id,
+    required this.name,
+    required this.email,
+    this.phoneNumber,
+    this.role,
+  });
+
+  factory User.fromJson(Map<String, dynamic> json) {
+    return User(
       id: json["id"],
       name: json["name"],
       email: json["email"],

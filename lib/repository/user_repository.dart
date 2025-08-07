@@ -1,0 +1,67 @@
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+import 'package:lms_mobile/api%20response/api_response.dart';
+import 'package:lms_mobile/model/user_model.dart';
+
+class UserRepository {
+  String baseUrl = 'https://lms.neptechpal.com.np';
+
+  UserRepository({required this.baseUrl});
+
+  Future<ApiResponse<User>> register({
+    required String fullName,
+    required String email,
+    required String password,
+    required String confirmPassword,
+    required String phoneNumber,
+  }) async {
+    final url = Uri.parse('$baseUrl/api/auth/register');
+    
+    try {
+      final response = await http.post(
+        url,
+        headers: {'Content-Type': 'application/json'},
+        body: json.encode({
+          'fullname': fullName,
+          'email': email,
+          'password': password,
+          'cpassword': confirmPassword,
+          'phone_number': phoneNumber,
+        }),
+      );
+
+      final responseData = json.decode(response.body);
+      
+      // Handle both array and object responses
+      dynamic responseBody = responseData;
+      if (responseData is List) {
+        if (responseData.isNotEmpty) {
+          responseBody = responseData.first;
+        } else {
+          responseBody = {};
+        }
+      }
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        return ApiResponse<User>.fromJson(
+          {
+            'status': response.statusCode,
+            'data': responseBody,
+            'message': 'Registration successful'
+          },
+          (data) => User.fromJson(data ?? {}),
+        );
+      } else {
+        return ApiResponse<User>(
+          status: response.statusCode,
+          message: responseBody['message'] ?? 'Registration failed',
+        );
+      }
+    } catch (e) {
+      return ApiResponse<User>(
+        status: 500,
+        message: 'Network error: ${e.toString()}',
+      );
+    }
+  }
+}
