@@ -1,6 +1,6 @@
+import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/provider/login_provider.dart';
-import 'dart:ui';
 import 'package:lms_mobile/screens/curveddashboard/curved_dashboard_screen.dart';
 import 'package:lms_mobile/view/auth/forget_screen.dart';
 import 'package:lms_mobile/view/auth/signup_screen.dart';
@@ -14,14 +14,13 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen>
-    with TickerProviderStateMixin {     
+    with TickerProviderStateMixin {
   late AnimationController _fadeController;
   late AnimationController _slideController;
   late Animation<double> _fadeAnimation;
   late Animation<Offset> _slideAnimation;
 
   bool _obscurePassword = true;
-  bool _isLoading = false;
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
@@ -62,8 +61,9 @@ class _LoginScreenState extends State<LoginScreen>
   }
 
   @override
-  Widget build(BuildContext context) { 
-    final loginprovider=Provider.of<LoginProvider>(context);
+  Widget build(BuildContext context) {
+    final loginprovider = Provider.of<LoginProvider>(context);
+
     return Scaffold(
       body: Container(
         decoration: BoxDecoration(
@@ -75,12 +75,12 @@ class _LoginScreenState extends State<LoginScreen>
               Colors.blue.shade500,
               Colors.indigo.shade600,
             ],
-            stops: [0.0, 0.5, 1.0],
+            stops: const [0.0, 0.5, 1.0],
           ),
         ),
         child: SafeArea(
           child: SingleChildScrollView(
-            physics: NeverScrollableScrollPhysics(),
+            physics: const NeverScrollableScrollPhysics(),
             child: ConstrainedBox(
               constraints: BoxConstraints(
                 minHeight:
@@ -93,9 +93,8 @@ class _LoginScreenState extends State<LoginScreen>
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
-                    SizedBox(height: 10),
+                    const SizedBox(height: 10),
 
-                    // Animated Logo Section
                     FadeTransition(
                       opacity: _fadeAnimation,
                       child: Container(
@@ -113,7 +112,7 @@ class _LoginScreenState extends State<LoginScreen>
                             BoxShadow(
                               color: Colors.black.withOpacity(0.1),
                               blurRadius: 20,
-                              offset: Offset(0, 10),
+                              offset: const Offset(0, 10),
                             ),
                           ],
                         ),
@@ -128,7 +127,7 @@ class _LoginScreenState extends State<LoginScreen>
                                   color: Colors.white.withOpacity(0.2),
                                 ),
                               ),
-                              child: Icon(
+                              child: const Icon(
                                 Icons.school_rounded,
                                 size: 100,
                                 color: Colors.white,
@@ -139,12 +138,12 @@ class _LoginScreenState extends State<LoginScreen>
                       ),
                     ),
 
-                    SizedBox(height: 10),
+                    const SizedBox(height: 10),
 
-                    // Login Form Container
+                  
                     Container(
-                      width: double.infinity, 
-                      padding: EdgeInsets.all(20),
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(20),
                       decoration: BoxDecoration(
                         color: Colors.white.withOpacity(0.95),
                         borderRadius: BorderRadius.circular(24),
@@ -152,7 +151,7 @@ class _LoginScreenState extends State<LoginScreen>
                           BoxShadow(
                             color: Colors.black.withOpacity(0.1),
                             blurRadius: 20,
-                            offset: Offset(0, 10),
+                            offset: const Offset(0, 10),
                           ),
                         ],
                       ),
@@ -160,11 +159,11 @@ class _LoginScreenState extends State<LoginScreen>
                         mainAxisSize: MainAxisSize.min,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          // Welcome Text
+                          
                           Center(
                             child: Column(
                               children: [
-                                Text(
+                                const Text(
                                   "Welcome Back!",
                                   style: TextStyle(
                                     fontSize: 22,
@@ -172,7 +171,7 @@ class _LoginScreenState extends State<LoginScreen>
                                     color: Color(0xFF2D3748),
                                   ),
                                 ),
-                                SizedBox(height: 4),
+                                const SizedBox(height: 4),
                                 Text(
                                   "Sign in to continue your learning journey",
                                   style: TextStyle(
@@ -185,9 +184,9 @@ class _LoginScreenState extends State<LoginScreen>
                             ),
                           ),
 
-                          SizedBox(height: 16),
+                          const SizedBox(height: 16),
 
-                          // Email Field
+                          
                           _buildInputField(
                             controller: _emailController,
                             label: "Email Address",
@@ -196,9 +195,9 @@ class _LoginScreenState extends State<LoginScreen>
                             keyboardType: TextInputType.emailAddress,
                           ),
 
-                          SizedBox(height: 10),
+                          const SizedBox(height: 10),
 
-                          // Password Field
+                        
                           _buildInputField(
                             controller: _passwordController,
                             label: "Password",
@@ -221,9 +220,9 @@ class _LoginScreenState extends State<LoginScreen>
                             ),
                           ),
 
-                          SizedBox(height: 4),
+                          const SizedBox(height: 4),
 
-                          // Forgot Password
+                        
                           Align(
                             alignment: Alignment.centerRight,
                             child: TextButton(
@@ -231,7 +230,7 @@ class _LoginScreenState extends State<LoginScreen>
                                 Navigator.push(
                                   context,
                                   MaterialPageRoute(
-                                    builder: (_) => ForgetScreen(),
+                                    builder: (_) => const ForgetScreen(),
                                   ),
                                 );
                               },
@@ -246,27 +245,41 @@ class _LoginScreenState extends State<LoginScreen>
                             ),
                           ),
 
-                          SizedBox(height: 12),
+                          const SizedBox(height: 12),
 
-                          // Login Button
+                         
                           _buildGradientButton(
                             text: "Sign In",
                             onPressed: _handleLogin,
-                            isLoading: _isLoading,
+                            isLoading: loginprovider.isLoading,
                           ),
 
-                          SizedBox(height: 12),
+                          const SizedBox(height: 12),
 
-                          // Divider
+                         
+                          if (loginprovider.errorMessage != null)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 12),
+                              child: Text(
+                                loginprovider.errorMessage!,
+                                style: const TextStyle(
+                                  color: Colors.red,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                                textAlign: TextAlign.center,
+                              ),
+                            ),
+
+                          
                           Row(
                             children: [
                               Expanded(child: Divider(color: Colors.grey[300])),
-                              Padding(
+                              const Padding(
                                 padding: EdgeInsets.symmetric(horizontal: 12),
                                 child: Text(
                                   "or continue with",
                                   style: TextStyle(
-                                    color: Colors.grey[600],
+                                    color: Colors.grey,
                                     fontWeight: FontWeight.w500,
                                     fontSize: 12,
                                   ),
@@ -276,9 +289,9 @@ class _LoginScreenState extends State<LoginScreen>
                             ],
                           ),
 
-                          SizedBox(height: 12),
+                          const SizedBox(height: 12),
 
-                          // Google Sign In Button
+                         
                           _buildSocialButton(
                             text: "Continue with Google",
                             imagePath: 'assets/google.png',
@@ -287,9 +300,9 @@ class _LoginScreenState extends State<LoginScreen>
                             },
                           ),
 
-                          SizedBox(height: 16),
+                          const SizedBox(height: 16),
 
-                          // Sign Up Link
+                         
                           Center(
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -306,7 +319,7 @@ class _LoginScreenState extends State<LoginScreen>
                                     Navigator.push(
                                       context,
                                       MaterialPageRoute(
-                                        builder: (_) => SignupScreen(),
+                                        builder: (_) => const SignupScreen(),
                                       ),
                                     );
                                   },
@@ -326,7 +339,7 @@ class _LoginScreenState extends State<LoginScreen>
                       ),
                     ),
 
-                    SizedBox(height: 10),
+                    const SizedBox(height: 10),
                   ],
                 ),
               ),
@@ -352,20 +365,20 @@ class _LoginScreenState extends State<LoginScreen>
       children: [
         Text(
           label,
-          style: TextStyle(
+          style: const TextStyle(
             fontSize: 13,
             fontWeight: FontWeight.w600,
             color: Color(0xFF2D3748),
           ),
         ),
-        SizedBox(height: 5),
+        const SizedBox(height: 5),
         Container(
           decoration: BoxDecoration(
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withOpacity(0.05),
                 blurRadius: 10,
-                offset: Offset(0, 4),
+                offset: const Offset(0, 4),
               ),
             ],
           ),
@@ -373,7 +386,7 @@ class _LoginScreenState extends State<LoginScreen>
             controller: controller,
             obscureText: obscureText,
             keyboardType: keyboardType,
-            style: TextStyle(fontSize: 13),
+            style: const TextStyle(fontSize: 13),
             decoration: InputDecoration(
               hintText: hint,
               hintStyle: TextStyle(color: Colors.grey[400]),
@@ -389,7 +402,10 @@ class _LoginScreenState extends State<LoginScreen>
                 borderRadius: BorderRadius.circular(12),
                 borderSide: BorderSide(color: Colors.indigo.shade600, width: 2),
               ),
-              contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: 8,
+              ),
             ),
           ),
         ),
@@ -414,7 +430,7 @@ class _LoginScreenState extends State<LoginScreen>
           BoxShadow(
             color: Colors.indigo.shade600.withOpacity(0.3),
             blurRadius: 12,
-            offset: Offset(0, 6),
+            offset: const Offset(0, 6),
           ),
         ],
       ),
@@ -426,7 +442,7 @@ class _LoginScreenState extends State<LoginScreen>
           child: Center(
             child:
                 isLoading
-                    ? SizedBox(
+                    ? const SizedBox(
                       width: 24,
                       height: 24,
                       child: CircularProgressIndicator(
@@ -436,7 +452,7 @@ class _LoginScreenState extends State<LoginScreen>
                     )
                     : Text(
                       text,
-                      style: TextStyle(
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
@@ -464,7 +480,7 @@ class _LoginScreenState extends State<LoginScreen>
           BoxShadow(
             color: Colors.black.withOpacity(0.05),
             blurRadius: 10,
-            offset: Offset(0, 4),
+            offset: const Offset(0, 4),
           ),
         ],
       ),
@@ -477,10 +493,10 @@ class _LoginScreenState extends State<LoginScreen>
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Image.asset(imagePath, height: 24, width: 24),
-              SizedBox(width: 12),
+              const SizedBox(width: 12),
               Text(
                 text,
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
                   color: Color(0xFF2D3748),
@@ -494,20 +510,29 @@ class _LoginScreenState extends State<LoginScreen>
   }
 
   void _handleLogin() async {
-    setState(() {
-      _isLoading = true;
-    });
-
-    // Simulate login process
-    await Future.delayed(Duration(seconds: 1));
+    final loginprovider = Provider.of<LoginProvider>(context, listen: false);
 
     setState(() {
-      _isLoading = false;
+      // No need for _isLoading here, provider handles loading state
     });
 
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (_) => CurvedDashboardScreen()),
+    bool success = await loginprovider.login(
+      _emailController.text.trim(),
+      _passwordController.text,
     );
+
+    if (success) {
+      
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (_) => CurvedDashboardScreen()),
+      );
+    } else {
+     
+      final error = loginprovider.errorMessage ?? "Login failed";
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(error)));
+    }
   }
 }

@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:lms_mobile/cart/provider/course_provider.dart';
 import 'package:lms_mobile/core/static/services/onboarding_services.dart';
-import 'package:lms_mobile/provider/login_provider.dart';
 import 'package:lms_mobile/screens/curveddashboard/curved_dashboard_screen.dart';
-
-import 'package:lms_mobile/screens/mockTest_Screens/provider/mock_test_provider.dart';
 import 'package:lms_mobile/view/auth/login_screen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:provider/provider.dart';
 
+import 'package:lms_mobile/provider/login_provider.dart';
+import 'package:lms_mobile/cart/provider/course_provider.dart';
+import 'package:lms_mobile/screens/mockTest_Screens/provider/mock_test_provider.dart';
+
+import 'package:lms_mobile/view/auth/auth_determiner.dart';
 import 'package:lms_mobile/view/onboarding/onboarding_screen.dart';
 import 'package:lms_mobile/view/onboarding/splash_screen.dart';
-import 'package:provider/provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -22,31 +24,28 @@ class MyApp extends StatelessWidget {
   final bool showOnboarding;
   const MyApp({super.key, required this.showOnboarding});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
-      providers: [ 
+      providers: [
         ChangeNotifierProvider(create: (_) => LoginProvider()),
         ChangeNotifierProvider(create: (_) => CourseProvider()),
         ChangeNotifierProvider(create: (_) => QuizProvider()),
       ],
       child: MaterialApp(
-        title: 'Flutter Demo',
+        title: 'LMS App',
+        debugShowCheckedModeBanner: false,
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         ),
-        //    home: showOnboarding
-        // ?const OnboardingScreen()
-        // :const  SplashScreen(),
 
-        debugShowCheckedModeBanner: false,
-        initialRoute: "/",
+        // Use AuthDeterminer to decide where to go after onboarding
+        home:
+            showOnboarding ? const OnboardingScreen() : const AuthDeterminer(),
+
         routes: {
-          '/': (context) => SplashScreen(showOnboarding: showOnboarding),
           '/onboarding': (context) => const OnboardingScreen(),
-          '/login':
-              (context) => LoginScreen(), // <-- Add your login screen
+          '/login': (context) => LoginScreen(),
           '/dashboard': (context) => CurvedDashboardScreen(),
         },
       ),

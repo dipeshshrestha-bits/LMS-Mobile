@@ -1,26 +1,79 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
 import 'package:lms_mobile/model/login_response.dart';
-import 'package:lms_mobile/repository/auth_repositry.dart';
+import 'package:lms_mobile/model/user_model.dart' hide UserModel;
+import 'package:shared_preferences/shared_preferences.dart';
 
-class LoginProvider extends ChangeNotifier{ 
-  final AuthRepositry _authRepositry= AuthRepositry(); 
-  bool isLoading=false; 
-  String? errorMessage; 
-  LoginResponse? loginResponse; 
+class LoginProvider with ChangeNotifier {
+  bool _isLoading = false;
+  String? _errorMessage;
+  UserModel? _user;
+  String? _token;
 
-  Future<void> login(String email,String password) async 
-{ 
-  isLoading=true; 
-  errorMessage=null; 
-  notifyListeners(); 
- try{ 
-  loginResponse=await _authRepositry.login(email, password); 
- }catch(e){ 
-  errorMessage=e.toString();
- }finally{ 
-  isLoading=false; 
-  notifyListeners();
- }
-}
+  bool get isLoading => _isLoading;
+  String? get errorMessage => _errorMessage;
+  UserModel? get user => _user;
+  String? get token => _token;
 
+  final String _baseUrl = "https://lms.neptechpal.com.np/api/auth";
+
+  Future<bool> login(String email, String password) async {
+    _isLoading = true;
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      final response = await http.post(
+        Uri.parse("$_baseUrl/login"),
+        headers: {
+          "Accept": "application/json",
+          "Content-Type": "application/json",
+        },
+        body: jsonEncode({"email": email, "password": password}),
+      );
+
+      final data = jsonDecode(response.body);
+
+      if (response.statusCode == 200 && data['status'] == 200) {
+        final loginResponse = LoginResponseModel.fromJson(data);
+
+        _user = loginResponse.data?.user;
+        _token = loginResponse.data?.token;
+
+        final prefs = await SharedPreferences.getInstance();
+
+        if (_token != null) {
+          await prefs.setString('token', _token!);
+        }
+
+        if (_user != null) {
+          await prefs.setString('user', jsonEncode(_user!.toJson()));
+        }
+
+        _isLoading = false;
+        notifyListeners();
+        return true;
+      } else {
+        _errorMessage = data["message"] ?? "Login failed";
+      }
+    } catch (e) {
+      _errorMessage = "An error occurred: $e";
+    }
+
+    _isLoading = false;
+    notifyListeners();
+    return false;
+  }
+
+  Future<void> logout() async {
+    _user = null;
+    _token = null;
+
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove('token');
+    await prefs.remove('user');
+
+    notifyListeners();
+  }
 }
