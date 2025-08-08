@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:lms_mobile/model/login_response.dart';
 import 'package:lms_mobile/model/user_model.dart' hide UserModel;
+import 'package:lms_mobile/utils/auth_utils.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class LoginProvider with ChangeNotifier {
@@ -75,5 +76,10 @@ class LoginProvider with ChangeNotifier {
     await prefs.remove('user');
 
     notifyListeners();
+  } 
+
+  void LogOut(BuildContext context) async{    //logOut ko lagi ho hai kta ho
+    await AuthUtils.LogOut(); 
+    Navigator.pushReplacementNamed(context, '/login');
   }
 }
