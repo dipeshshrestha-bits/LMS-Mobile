@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/screens/curveddashboard/curved_dashboard_screen.dart';
+import 'package:lms_mobile/utils/auth_utils.dart';
 import 'package:lms_mobile/view/profile/blocked_screen.dart';
 import 'package:lms_mobile/view/profile/change_password_screen.dart';
 
@@ -268,7 +269,7 @@ class _SettingScreenState extends State<SettingScreen>
               ),
               SizedBox(height: 20),
               Text(
-                "Delete Account",
+                "Logout Account",
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
@@ -277,7 +278,7 @@ class _SettingScreenState extends State<SettingScreen>
               ),
               SizedBox(height: 12),
               Text(
-                "Are you sure you want to delete your account? This action cannot be undone and all your data will be permanently lost.",
+                "Are you sure you want to logout your account? ",
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: Colors.grey[600],
@@ -308,29 +309,29 @@ class _SettingScreenState extends State<SettingScreen>
                     ),
                   ),
                   SizedBox(width: 12),
-                  Expanded(
-                    child: ElevatedButton(
-                      onPressed: () {
-                        Navigator.of(context).pop();
-                        _showDeleteSuccessSnackBar();
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.red[400],
-                        padding: EdgeInsets.symmetric(vertical: 12),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        elevation: 0,
-                      ),
-                      child: Text(
-                        "Delete",
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ),
+                  // Expanded(
+                  //   child: ElevatedButton(
+                  //     onPressed: () {
+                  //       Navigator.of(context).pop();
+                  //       _showDeleteSuccessSnackBar();
+                  //     },
+                  //     style: ElevatedButton.styleFrom(
+                  //       backgroundColor: Colors.red[400],
+                  //       padding: EdgeInsets.symmetric(vertical: 12),
+                  //       shape: RoundedRectangleBorder(
+                  //         borderRadius: BorderRadius.circular(12),
+                  //       ),
+                  //       elevation: 0,
+                  //     ),
+                  //     child: Text(
+                  //       "Delete",
+                  //       style: TextStyle(
+                  //         color: Colors.white,
+                  //         fontWeight: FontWeight.w600,
+                  //       ),
+                  //     ),
+                  //   ),
+                  // ),
                 ],
               ),
             ],
@@ -340,29 +341,29 @@ class _SettingScreenState extends State<SettingScreen>
     );
   }
 
-  void _showDeleteSuccessSnackBar() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Row(
-          children: [
-            Icon(Icons.check_circle, color: Colors.white),
-            SizedBox(width: 12),
-            Text(
-              'Account deletion initiated',
-              style: TextStyle(fontWeight: FontWeight.w500),
-            ),
-          ],
-        ),
-        backgroundColor: Colors.red[400],
-        behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
-        margin: EdgeInsets.all(16),
-        duration: Duration(seconds: 3),
-      ),
-    );
-  }
+  // void _showDeleteSuccessSnackBar() {
+  //   ScaffoldMessenger.of(context).showSnackBar(
+  //     SnackBar(
+  //       content: Row(
+  //         children: [
+  //           Icon(Icons.check_circle, color: Colors.white),
+  //           SizedBox(width: 12),
+  //           Text(
+  //             'Account deletion initiated',
+  //             style: TextStyle(fontWeight: FontWeight.w500),
+  //           ),
+  //         ],
+  //       ),
+  //       backgroundColor: Colors.red[400],
+  //       behavior: SnackBarBehavior.floating,
+  //       shape: RoundedRectangleBorder(
+  //         borderRadius: BorderRadius.circular(12),
+  //       ),
+  //       margin: EdgeInsets.all(16),
+  //       duration: Duration(seconds: 3),
+  //     ),
+  //   );
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -598,27 +599,56 @@ class _SettingScreenState extends State<SettingScreen>
                       ),
                     ),
                   ),
-
-                  AnimationBuilder(
-                    animation: _itemAnimations[4],
-                    builder: (context, child) {
-                      final clampedValue = _itemAnimations[4].value.clamp(0.0, 1.0);
-                      return Transform.translate(
-                        offset: Offset(0, (1 - clampedValue) * 50),
-                        child: Opacity(
-                          opacity: clampedValue,
-                          child: SettingListtileWidget(
-                            onPress: _showDeleteDialog,
-                            title: "LogOut Account",
-                            subtitle: "Your account has been logouted",
-                            icon: Icons.delete_outline,
-                            iconColor: Colors.red,
-                            isDangerous: true,
-                          ),
-                        ),
-                      );
+                 
+                 
+                 AnimationBuilder(
+  animation: _itemAnimations[4],
+  builder: (context, child) {
+    final clampedValue = _itemAnimations[4].value.clamp(0.0, 1.0);
+    return Transform.translate(
+      offset: Offset(0, (1 - clampedValue) * 50),
+      child: Opacity(
+        opacity: clampedValue,
+        child: SettingListtileWidget(
+          onPress: () {
+            showDialog(
+              context: context,
+              builder: (context) => AlertDialog(
+                title: Text("Logout"),
+                content: Text("Are you sure you want to logout?"),
+                actions: [
+                  TextButton(
+                    onPressed: () {
+                      Navigator.of(context).pop(); // Close dialog
                     },
+                    child: Text("Cancel"),
                   ),
+                  TextButton(
+                    onPressed: () async {
+                      Navigator.of(context).pop(); // Close dialog
+                      await AuthUtils.LogOut(); // Clear token
+                      Navigator.pushReplacementNamed(context, '/login'); // Redirect
+                    },
+                    child: Text(
+                      "Logout",
+                      style: TextStyle(color: Colors.red),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+          title: "LogOut Account",
+          subtitle: "Your account has been logouted",
+          icon: Icons.delete_outline,
+          iconColor: Colors.red,
+          isDangerous: true,
+        ),
+      ),
+    );
+  },
+),
+
 
                   SizedBox(height: 40),
                 ],
