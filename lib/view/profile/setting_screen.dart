@@ -589,7 +589,7 @@ class _SettingScreenState extends State<SettingScreen>
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 20, vertical: 8),
                     child: Text(
-                      "Danger Zone",
+                      "Logout Zone",
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
@@ -609,8 +609,8 @@ class _SettingScreenState extends State<SettingScreen>
                           opacity: clampedValue,
                           child: SettingListtileWidget(
                             onPress: _showDeleteDialog,
-                            title: "Delete Account",
-                            subtitle: "Permanently delete your account",
+                            title: "LogOut Account",
+                            subtitle: "Your account has been logouted",
                             icon: Icons.delete_outline,
                             iconColor: Colors.red,
                             isDangerous: true,
