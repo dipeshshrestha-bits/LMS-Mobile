@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lms_mobile/provider/user_provider.dart';
 import 'package:lms_mobile/screens/curveddashboard/curved_dashboard_screen.dart';
 import 'package:lms_mobile/screens/home_screen.dart';
+import 'package:lms_mobile/view/auth/login_screen.dart';
 import 'package:provider/provider.dart';
 
 class SignupScreen extends StatefulWidget {
@@ -59,7 +60,9 @@ class _SignupScreenState extends State<SignupScreen> {
                   padding: const EdgeInsets.only(bottom: 16),
                   child: Text(
                     userProvider.error!,
-                    style: TextStyle(color: Theme.of(context).colorScheme.error),
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
                   ),
                 ),
 
@@ -69,7 +72,9 @@ class _SignupScreenState extends State<SignupScreen> {
                   padding: const EdgeInsets.only(bottom: 16),
                   child: Text(
                     userProvider.successMessage!,
-                    style: TextStyle(color: Theme.of(context).colorScheme.primary),
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
                   ),
                 ),
 
@@ -237,42 +242,61 @@ class _SignupScreenState extends State<SignupScreen> {
                     //   borderRadius: BorderRadius.circular(15),
                     // ),
                   ),
-                  onPressed: userProvider.isLoading
-                      ? null
-                      : () async {
-                        FocusScope.of(context).unfocus();
-                          if (_formKey.currentState!.validate()) {
-                            try {
-                              await userProvider.registerUser(
-                              fullName: _fullNameController.text.trim(),
-                              email: _emailController.text.trim(),
-                              password: _passwordController.text,
-                              phoneNumber: _phoneNumberController.text.trim(),
-                            );
-                            
-                            if (userProvider.user != null && mounted) {
-                              Navigator.of(context).pushReplacement(
-                                MaterialPageRoute(builder: (_) => CurvedDashboardScreen()),
-                              );
+                  onPressed:
+                      userProvider.isLoading
+                          ? null
+                          : () async {
+                            FocusScope.of(context).unfocus();
+                            if (_formKey.currentState!.validate()) {
+                              try {
+                                await userProvider.registerUser(
+                                  fullName: _fullNameController.text.trim(),
+                                  email: _emailController.text.trim(),
+                                  password: _passwordController.text,
+                                  phoneNumber:
+                                      _phoneNumberController.text.trim(),
+                                );
+
+                                if (userProvider.user != null && mounted) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                      content: Text(
+                                        "Account created successfully!",
+                                      ),
+                                      backgroundColor: Colors.green,
+                                    ),
+                                  );
+                                  Navigator.of(context).pushReplacement(
+                                    MaterialPageRoute(
+                                      builder: (_) => LoginScreen(),
+                                    ),
+                                  );
+                                } else {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                      content: Text(
+                                        "Couldn't create your Account",
+                                      ),
+                                      backgroundColor: Colors.red,
+                                    ),
+                                  );
+                                }
+                              } catch (e) {
+                                print("Error logging in");
+                              }
                             }
-                            } catch(e){
-                              
-                            }
-                          
-                          } 
-                        },
-                  child: userProvider.isLoading
-                      ? const CircularProgressIndicator(
-                          color: Colors.white,
-                        )
-                      : const Text(
-                          'Sign Up',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
+                          },
+                  child:
+                      userProvider.isLoading
+                          ? const CircularProgressIndicator(color: Colors.white)
+                          : const Text(
+                            'Sign Up',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
-                        ),
                 ),
               ),
 

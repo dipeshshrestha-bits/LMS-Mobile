@@ -50,7 +50,7 @@ class QuizGame extends StatelessWidget {
                       borderRadius: BorderRadius.circular(15),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black,
+                          color: Colors.grey,
                           offset: Offset(1, 1),
                           blurRadius: 3,
                         )
