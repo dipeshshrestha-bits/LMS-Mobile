@@ -8,7 +8,6 @@ import 'package:lms_mobile/view/auth/login_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:provider/provider.dart';
 
-import 'package:lms_mobile/provider/login_provider.dart';
 import 'package:lms_mobile/cart/provider/course_provider.dart';
 import 'package:lms_mobile/screens/mockTest_Screens/provider/mock_test_provider.dart';
 
@@ -18,23 +17,40 @@ import 'package:lms_mobile/view/onboarding/splash_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
   bool showOnboarding = !(await SharedPreferenceServices.isOnboardingSeen());
 
-  runApp(MyApp(showOnboarding: showOnboarding));
+  final loginProvider = LoginProvider();
+  await loginProvider.loadUserFromPrefs();
+
+  runApp(MyApp(showOnboarding: showOnboarding, loginProvider: loginProvider));
 }
 
 class MyApp extends StatelessWidget {
   final bool showOnboarding;
-  const MyApp({super.key, required this.showOnboarding});
+  final LoginProvider loginProvider;
+
+  const MyApp({
+    super.key,
+    required this.showOnboarding,
+    required this.loginProvider,
+  });
 
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => LoginProvider()),
+        ChangeNotifierProvider<LoginProvider>.value(value: loginProvider),
         ChangeNotifierProvider(create: (_) => CourseProvider()),
         ChangeNotifierProvider(create: (_) => QuizProvider()),
-        ChangeNotifierProvider(create: (_)=> UserProvider(userRepository: UserRepository(baseUrl: 'https://lms.neptechpal.com.np') ))
+        ChangeNotifierProvider(
+          create:
+              (_) => UserProvider(
+                userRepository: UserRepository(
+                  baseUrl: 'https://lms.neptechpal.com.np',
+                ),
+              ),
+        ),
       ],
       child: MaterialApp(
         title: 'LMS App',
@@ -42,11 +58,8 @@ class MyApp extends StatelessWidget {
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         ),
-
-        // Use AuthDeterminer to decide where to go after onboarding
         home:
             showOnboarding ? const OnboardingScreen() : const AuthDeterminer(),
-
         routes: {
           '/onboarding': (context) => const OnboardingScreen(),
           '/login': (context) => LoginScreen(),

@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/provider/login_provider.dart';
 import 'package:lms_mobile/screens/curveddashboard/curved_dashboard_screen.dart';
+import 'package:lms_mobile/screens/home_screen.dart';
 import 'package:lms_mobile/view/auth/forget_screen.dart';
 import 'package:lms_mobile/view/auth/signup_screen.dart';
 import 'package:provider/provider.dart';
@@ -140,7 +141,6 @@ class _LoginScreenState extends State<LoginScreen>
 
                     const SizedBox(height: 10),
 
-                  
                     Container(
                       width: double.infinity,
                       padding: const EdgeInsets.all(20),
@@ -159,7 +159,6 @@ class _LoginScreenState extends State<LoginScreen>
                         mainAxisSize: MainAxisSize.min,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          
                           Center(
                             child: Column(
                               children: [
@@ -186,7 +185,6 @@ class _LoginScreenState extends State<LoginScreen>
 
                           const SizedBox(height: 16),
 
-                          
                           _buildInputField(
                             controller: _emailController,
                             label: "Email Address",
@@ -197,7 +195,6 @@ class _LoginScreenState extends State<LoginScreen>
 
                           const SizedBox(height: 10),
 
-                        
                           _buildInputField(
                             controller: _passwordController,
                             label: "Password",
@@ -222,7 +219,6 @@ class _LoginScreenState extends State<LoginScreen>
 
                           const SizedBox(height: 4),
 
-                        
                           Align(
                             alignment: Alignment.centerRight,
                             child: TextButton(
@@ -247,7 +243,6 @@ class _LoginScreenState extends State<LoginScreen>
 
                           const SizedBox(height: 12),
 
-                         
                           _buildGradientButton(
                             text: "Sign In",
                             onPressed: _handleLogin,
@@ -256,7 +251,6 @@ class _LoginScreenState extends State<LoginScreen>
 
                           const SizedBox(height: 12),
 
-                         
                           if (loginprovider.errorMessage != null)
                             Padding(
                               padding: const EdgeInsets.only(bottom: 12),
@@ -270,7 +264,6 @@ class _LoginScreenState extends State<LoginScreen>
                               ),
                             ),
 
-                          
                           Row(
                             children: [
                               Expanded(child: Divider(color: Colors.grey[300])),
@@ -291,7 +284,6 @@ class _LoginScreenState extends State<LoginScreen>
 
                           const SizedBox(height: 12),
 
-                         
                           _buildSocialButton(
                             text: "Continue with Google",
                             imagePath: 'assets/google.png',
@@ -302,7 +294,6 @@ class _LoginScreenState extends State<LoginScreen>
 
                           const SizedBox(height: 16),
 
-                         
                           Center(
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -522,13 +513,15 @@ class _LoginScreenState extends State<LoginScreen>
     );
 
     if (success) {
-      
+      if (loginprovider.user != null) {
+        await saveUserName(loginprovider.user!.name ?? 'User'); // Save username locally
+      }
+
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (_) => CurvedDashboardScreen()),
       );
     } else {
-     
       final error = loginprovider.errorMessage ?? "Login failed";
       ScaffoldMessenger.of(
         context,
