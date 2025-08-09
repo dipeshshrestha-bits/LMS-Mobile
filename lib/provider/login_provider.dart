@@ -67,6 +67,20 @@ class LoginProvider with ChangeNotifier {
     return false;
   }
 
+  Future<void> loadUserFromPrefs() async {
+    final prefs = await SharedPreferences.getInstance();
+    final userString = prefs.getString('user');
+    if (userString != null) {
+      try {
+        final Map<String, dynamic> userMap = jsonDecode(userString);
+        _user = UserModel.fromJson(userMap);
+        notifyListeners();
+      } catch (e) {
+        // silently ignore or log error if needed
+      }
+    }
+  }
+
   Future<void> logout() async {
     _user = null;
     _token = null;
@@ -76,10 +90,10 @@ class LoginProvider with ChangeNotifier {
     await prefs.remove('user');
 
     notifyListeners();
-  } 
+  }
 
-  void LogOut(BuildContext context) async{    //logOut ko lagi ho hai kta ho
-    await AuthUtils.LogOut(); 
+  void LogOut(BuildContext context) async {
+    await AuthUtils.LogOut();
     Navigator.pushReplacementNamed(context, '/login');
   }
 }

@@ -258,6 +258,7 @@ class _SignupScreenState extends State<SignupScreen> {
                                 );
 
                                 if (userProvider.user != null && mounted) {
+                                  await saveUserName(userProvider.user!.name);
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     const SnackBar(
                                       content: Text(
@@ -300,7 +301,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 ),
               ),
 
-              // Login Link
+              
               TextButton(
                 onPressed: () {
                   Navigator.of(context).pop();

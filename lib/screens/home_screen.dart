@@ -1,11 +1,16 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
+import 'package:lms_mobile/model/login_response.dart';
 import 'package:lms_mobile/screens/all_courses_screens/all%20categories%20sceen.dart';
 // import 'package:lms_mobile/screens/all_courses_screens/all_categories_sceen.dart';
 import 'package:lms_mobile/screens/all_courses_screens/all_courses_screen.dart';
+import 'package:lms_mobile/screens/welcome_name.dart';
 import 'package:lms_mobile/view/demand/demand_courses_screen.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'dart:io';
+import 'dart:convert';
 
 // Models
 class Category {
@@ -77,11 +82,7 @@ class UserProfile {
   final String? avatar;
   final String? email;
 
-  UserProfile({
-    required this.name,
-    this.avatar,
-    this.email,
-  });
+  UserProfile({required this.name, this.avatar, this.email});
 
   factory UserProfile.fromJson(Map<String, dynamic> json) {
     return UserProfile(
@@ -121,11 +122,36 @@ class ApiService {
   static Future<List<Category>> fetchCategories() async {
     await Future.delayed(Duration(seconds: 1));
     return [
-      Category(id: 1, title: "Technology", color: Colors.blue, subtitle: "12 courses"),
-      Category(id: 2, title: "Science", color: Colors.green, subtitle: "10 courses"),
-      Category(id: 3, title: "Art", color: Colors.purple, subtitle: "8 courses"),
-      Category(id: 4, title: "Business", color: Colors.orange, subtitle: "15 courses"),
-      Category(id: 5, title: "Languages", color: Colors.red, subtitle: "6 courses"),
+      Category(
+        id: 1,
+        title: "Technology",
+        color: Colors.blue,
+        subtitle: "12 courses",
+      ),
+      Category(
+        id: 2,
+        title: "Science",
+        color: Colors.green,
+        subtitle: "10 courses",
+      ),
+      Category(
+        id: 3,
+        title: "Art",
+        color: Colors.purple,
+        subtitle: "8 courses",
+      ),
+      Category(
+        id: 4,
+        title: "Business",
+        color: Colors.orange,
+        subtitle: "15 courses",
+      ),
+      Category(
+        id: 5,
+        title: "Languages",
+        color: Colors.red,
+        subtitle: "6 courses",
+      ),
     ];
   }
 
@@ -245,14 +271,31 @@ class ApiService {
     ];
   }
 
-  static Future<UserProfile> fetchUserProfile() async {
+  static Future<UserProfile?> fetchUserProfile() async {
+    // Simulate delay
     await Future.delayed(Duration(milliseconds: 300));
-    return UserProfile(
-      name: "Dipesh Shrestha",
-      avatar: "assets/neplearn.png",
-      email: "dipesh@example.com",
-    );
+
+    // Try to get user JSON from SharedPreferences
+    final prefs = await SharedPreferences.getInstance();
+    final userString = prefs.getString('user');
+    if (userString != null) {
+      try {
+        final Map<String, dynamic> userMap = jsonDecode(userString);
+        return UserProfile.fromJson(userMap);
+      } catch (e) {
+        // parsing error
+        return null;
+      }
+    }
+
+    // Return null or default if no user found
+    return null;
   }
+}
+
+Future<void> saveUserName(String name) async {
+  final prefs = await SharedPreferences.getInstance();
+  await prefs.setString('username', name);
 }
 
 class HomeScreen extends StatefulWidget {
@@ -265,7 +308,8 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final String facebookUrl = "https://www.facebook.com/";
   final String instagramUrl = "https://www.instagram.com/";
-  final String playStoreUrl = "https://play.google.com/store/apps/details?id=com.neptechpal.loksewatayari";
+  final String playStoreUrl =
+      "https://play.google.com/store/apps/details?id=com.neptechpal.loksewatayari";
   final String nepTechUrl = "https://www.neptechpal.com.np/";
 
   // State variables
@@ -274,7 +318,7 @@ class _HomeScreenState extends State<HomeScreen> {
   List<Course> recentCourses = [];
   List<CarouselItem> carouselItems = [];
   UserProfile? userProfile;
-  
+
   bool isLoadingCategories = true;
   bool isLoadingDemandCourses = true;
   bool isLoadingRecentCourses = true;
@@ -416,9 +460,9 @@ class _HomeScreenState extends State<HomeScreen> {
     final Uri uri = Uri.parse(url);
     if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text("Couldn't launch $url")),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text("Couldn't launch $url")));
       }
     }
   }
@@ -429,7 +473,8 @@ class _HomeScreenState extends State<HomeScreen> {
       return Scaffold(
         appBar: AppBar(
           automaticallyImplyLeading: false,
-          backgroundColor: Colors.white24),
+          backgroundColor: Colors.white24,
+        ),
         body: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -438,10 +483,7 @@ class _HomeScreenState extends State<HomeScreen> {
               SizedBox(height: 16),
               Text(errorMessage!, style: TextStyle(fontSize: 16)),
               SizedBox(height: 16),
-              ElevatedButton(
-                onPressed: _refreshData,
-                child: Text("Retry"),
-              ),
+              ElevatedButton(onPressed: _refreshData, child: Text("Retry")),
             ],
           ),
         ),
@@ -518,7 +560,11 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             Divider(),
             ListTile(
-              leading: Image.asset("assets/playstore.png", height: 30, width: 30),
+              leading: Image.asset(
+                "assets/playstore.png",
+                height: 30,
+                width: 30,
+              ),
               title: Text("Rate us"),
               trailing: Icon(Icons.arrow_forward),
               onTap: () => _launchURL(playStoreUrl),
@@ -540,34 +586,22 @@ class _HomeScreenState extends State<HomeScreen> {
             CircleAvatar(
               radius: 25,
               backgroundColor: Colors.black,
-              backgroundImage: userProfile?.avatar != null 
-                ? AssetImage(userProfile!.avatar!) 
-                : null,
-              child: userProfile?.avatar == null 
-                ? Icon(Icons.person, color: Colors.white)
-                : null,
+              backgroundImage:
+                  userProfile?.avatar != null && userProfile!.avatar!.isNotEmpty
+                      ? AssetImage(
+                        userProfile!.avatar!,
+                      )
+                      : AssetImage(
+                        "assets/profile.png",
+                      ),
+              child: null,
             ),
           const SizedBox(width: 10),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text("Welcome,", style: TextStyle(fontSize: 21, fontWeight: FontWeight.w500)),
-              if (isLoadingProfile)
-                Container(
-                  width: 120,
-                  height: 20,
-                  decoration: BoxDecoration(
-                    color: Colors.grey[300],
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                )
-              else
-                Text(
-                  userProfile?.name ?? "User",
-                  style: TextStyle(fontSize: 21, fontWeight: FontWeight.w500),
-                ),
-            ],
+          WelcomeSection(
+            isLoadingProfile: isLoadingProfile,
+            userProfile: userProfile,
           ),
+
           Spacer(),
           CircleAvatar(
             child: Icon(Icons.share, color: Colors.indigo),
@@ -609,76 +643,77 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     return CarouselSlider(
-      items: carouselItems.map((item) {
-        return Container(
-          margin: EdgeInsets.symmetric(horizontal: 8),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.1),
-                blurRadius: 8,
-                offset: Offset(0, 4),
+      items:
+          carouselItems.map((item) {
+            return Container(
+              margin: EdgeInsets.symmetric(horizontal: 8),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(12),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.1),
+                    blurRadius: 8,
+                    offset: Offset(0, 4),
+                  ),
+                ],
               ),
-            ],
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: Stack(
-              children: [
-                Image.asset(
-                  item.image,
-                  width: double.infinity,
-                  height: double.infinity,
-                  fit: BoxFit.cover,
-                ),
-                if (item.title != null || item.description != null)
-                  Positioned(
-                    bottom: 0,
-                    left: 0,
-                    right: 0,
-                    child: Container(
-                      padding: EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.bottomCenter,
-                          end: Alignment.topCenter,
-                          colors: [
-                            Colors.black.withOpacity(0.8),
-                            Colors.transparent,
-                          ],
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: Stack(
+                  children: [
+                    Image.asset(
+                      item.image,
+                      width: double.infinity,
+                      height: double.infinity,
+                      fit: BoxFit.cover,
+                    ),
+                    if (item.title != null || item.description != null)
+                      Positioned(
+                        bottom: 0,
+                        left: 0,
+                        right: 0,
+                        child: Container(
+                          padding: EdgeInsets.all(16),
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.bottomCenter,
+                              end: Alignment.topCenter,
+                              colors: [
+                                Colors.black.withOpacity(0.8),
+                                Colors.transparent,
+                              ],
+                            ),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              if (item.title != null)
+                                Text(
+                                  item.title!,
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              if (item.description != null)
+                                Text(
+                                  item.description!,
+                                  style: TextStyle(
+                                    color: Colors.white70,
+                                    fontSize: 14,
+                                  ),
+                                ),
+                            ],
+                          ),
                         ),
                       ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          if (item.title != null)
-                            Text(
-                              item.title!,
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 18,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          if (item.description != null)
-                            Text(
-                              item.description!,
-                              style: TextStyle(
-                                color: Colors.white70,
-                                fontSize: 14,
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        );
-      }).toList(),
+                  ],
+                ),
+              ),
+            );
+          }).toList(),
       options: CarouselOptions(
         height: 200,
         autoPlay: true,
@@ -705,19 +740,20 @@ class _HomeScreenState extends State<HomeScreen> {
         SizedBox(height: 10),
         SizedBox(
           height: 120,
-          child: isLoadingCategories
-              ? _buildLoadingList()
-              : categories.isEmpty
+          child:
+              isLoadingCategories
+                  ? _buildLoadingList()
+                  : categories.isEmpty
                   ? Center(child: Text("No categories available"))
                   : ListView.builder(
-                      itemCount: categories.length,
-                      scrollDirection: Axis.horizontal,
-                      padding: EdgeInsets.symmetric(horizontal: 8),
-                      itemBuilder: (context, index) {
-                        final category = categories[index];
-                        return _buildCategoryCard(category);
-                      },
-                    ),
+                    itemCount: categories.length,
+                    scrollDirection: Axis.horizontal,
+                    padding: EdgeInsets.symmetric(horizontal: 8),
+                    itemBuilder: (context, index) {
+                      final category = categories[index];
+                      return _buildCategoryCard(category);
+                    },
+                  ),
         ),
       ],
     );
@@ -731,11 +767,12 @@ class _HomeScreenState extends State<HomeScreen> {
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (_) =>AllCatgoriesScreen(
-                categoryId: category.id,
-                categoryTitle: category.title,
-                subtitle: category.subtitle,
-              ),
+              builder:
+                  (_) => AllCatgoriesScreen(
+                    categoryId: category.id,
+                    categoryTitle: category.title,
+                    subtitle: category.subtitle,
+                  ),
             ),
           );
         },
@@ -792,27 +829,29 @@ class _HomeScreenState extends State<HomeScreen> {
         _sectionHeader(
           title: "In Demand Courses",
           icon: Icons.library_books,
-          onTap: () => Navigator.push(
-            context,
-            MaterialPageRoute(builder: (_) => CourseScreen()),
-          ),
+          onTap:
+              () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => CourseScreen()),
+              ),
         ),
         SizedBox(height: 10),
         SizedBox(
           height: 300,
-          child: isLoadingDemandCourses
-              ? _buildLoadingList()
-              : demandCourses.isEmpty
+          child:
+              isLoadingDemandCourses
+                  ? _buildLoadingList()
+                  : demandCourses.isEmpty
                   ? Center(child: Text("No demand courses available"))
                   : ListView.builder(
-                      itemCount: demandCourses.length,
-                      scrollDirection: Axis.horizontal,
-                      padding: EdgeInsets.symmetric(horizontal: 8),
-                      itemBuilder: (context, index) {
-                        final course = demandCourses[index];
-                        return _buildCourseCard(course);
-                      },
-                    ),
+                    itemCount: demandCourses.length,
+                    scrollDirection: Axis.horizontal,
+                    padding: EdgeInsets.symmetric(horizontal: 8),
+                    itemBuilder: (context, index) {
+                      final course = demandCourses[index];
+                      return _buildCourseCard(course);
+                    },
+                  ),
         ),
       ],
     );
@@ -825,19 +864,20 @@ class _HomeScreenState extends State<HomeScreen> {
         SizedBox(height: 10),
         SizedBox(
           height: 290,
-          child: isLoadingRecentCourses
-              ? _buildLoadingList()
-              : recentCourses.isEmpty
+          child:
+              isLoadingRecentCourses
+                  ? _buildLoadingList()
+                  : recentCourses.isEmpty
                   ? Center(child: Text("No recent courses available"))
                   : ListView.builder(
-                      scrollDirection: Axis.horizontal,
-                      itemCount: recentCourses.length,
-                      padding: EdgeInsets.symmetric(horizontal: 8),
-                      itemBuilder: (context, index) {
-                        final course = recentCourses[index];
-                        return _buildCourseCard(course, showRating: true);
-                      },
-                    ),
+                    scrollDirection: Axis.horizontal,
+                    itemCount: recentCourses.length,
+                    padding: EdgeInsets.symmetric(horizontal: 8),
+                    itemBuilder: (context, index) {
+                      final course = recentCourses[index];
+                      return _buildCourseCard(course, showRating: true);
+                    },
+                  ),
         ),
       ],
     );
@@ -879,7 +919,10 @@ class _HomeScreenState extends State<HomeScreen> {
                       top: 8,
                       right: 8,
                       child: Container(
-                        padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 4,
+                        ),
                         decoration: BoxDecoration(
                           color: Colors.green,
                           borderRadius: BorderRadius.circular(12),
@@ -904,10 +947,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 children: [
                   Text(
                     course.title,
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -925,7 +965,10 @@ class _HomeScreenState extends State<HomeScreen> {
                         course.payment,
                         style: TextStyle(
                           fontSize: 18,
-                          color: course.isFree ? Colors.green : Colors.indigoAccent,
+                          color:
+                              course.isFree
+                                  ? Colors.green
+                                  : Colors.indigoAccent,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -951,8 +994,6 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ],
         ),
-        
-        
       ),
     );
   }
