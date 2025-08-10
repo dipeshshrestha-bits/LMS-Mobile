@@ -1,20 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/view/all_courses_screens/all_courses_widget.dart';
-import 'package:lms_mobile/view/all_courses_screens/courses_chapter.dart';
+import 'package:lms_mobile/view/all_courses_screens/courses_chapter_screen.dart';
 import 'package:lms_mobile/view/dashboard/curved_dashboard_screen.dart';
 
 class AllCoursesScreen extends StatelessWidget {
   const AllCoursesScreen({super.key});
-
-  // void _openPDF(String url) async {
-  //   final Uri pdfUri = Uri.parse(url);
-  //   if (await canLaunchUrl(pdfUri)) {
-  //     await launchUrl(pdfUri, mode: LaunchMode.externalApplication);
-  //   } else {
-  //     throw 'Could not launch PDF';
-  //   }
-  // }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(

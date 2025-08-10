@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:lms_mobile/view/cart_screen.dart';
+import 'package:lms_mobile/view/cart/cart_screen.dart';
 import 'package:lms_mobile/view_model/course_provider.dart';
 import 'package:lms_mobile/model/cart_model.dart';
 import 'package:provider/provider.dart';

@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/core/static/mock_test_questions.dart';
-import 'package:lms_mobile/view/mockTest_Screens/model/mock_test_model.dart';
+import 'package:lms_mobile/model/mock_test_model.dart';
 
 class QuizProvider extends ChangeNotifier {
   int _currentIndex = 0;

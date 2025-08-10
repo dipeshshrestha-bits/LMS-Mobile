@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:lms_mobile/view/mockTest_Screens/mock_test_screen.dart';
-import 'package:lms_mobile/view/mockTest_Screens/provider/mock_test_provider.dart';
+import 'package:lms_mobile/view/mock_test_screen/mock_test_screen.dart';
+import 'package:lms_mobile/repository/mock_test_respostory.dart';
 import 'package:provider/provider.dart';
 
 class QuizGame extends StatelessWidget {
