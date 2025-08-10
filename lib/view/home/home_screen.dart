@@ -19,10 +19,6 @@ import 'dart:convert';
 
 // Services
 
-Future<void> saveUserName(String name) async {
-  final prefs = await SharedPreferences.getInstance();
-  await prefs.setString('username', name);
-}
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});

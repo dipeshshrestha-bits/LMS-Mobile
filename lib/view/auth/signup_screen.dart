@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/view_model/user_provider.dart';
-import 'package:lms_mobile/view/dashboard/curved_dashboard_screen.dart';
-import 'package:lms_mobile/view/home/home_screen.dart';
 import 'package:lms_mobile/view/auth/login_screen.dart';
 import 'package:provider/provider.dart';
+import 'package:lms_mobile/repository/user_repository.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
@@ -19,6 +18,7 @@ class _SignupScreenState extends State<SignupScreen> {
   final _phoneNumberController = TextEditingController();
   final _passwordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
+  final userRepository = UserRepository(baseUrl: 'https://lms.neptechpal.com.np');
   bool _obscurePassword = true;
   bool _obscureConfirmPassword = true;
 
@@ -238,9 +238,6 @@ class _SignupScreenState extends State<SignupScreen> {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.indigo,
                     padding: const EdgeInsets.symmetric(vertical: 16),
-                    // shape: RoundedRectangleBorder(
-                    //   borderRadius: BorderRadius.circular(15),
-                    // ),
                   ),
                   onPressed:
                       userProvider.isLoading
@@ -258,7 +255,7 @@ class _SignupScreenState extends State<SignupScreen> {
                                 );
 
                                 if (userProvider.user != null && mounted) {
-                                  await saveUserName(userProvider.user!.name);
+                                  await userRepository.saveUserName(userProvider.user!.name);
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     const SnackBar(
                                       content: Text(
@@ -301,7 +298,6 @@ class _SignupScreenState extends State<SignupScreen> {
                 ),
               ),
 
-              
               TextButton(
                 onPressed: () {
                   Navigator.of(context).pop();
