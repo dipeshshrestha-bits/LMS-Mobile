@@ -1,7 +1,9 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:lms_mobile/model/carousel_model.dart';
 import 'package:lms_mobile/model/course_model.dart';
+import 'package:lms_mobile/model/user_profile_model.dart';
 import 'package:lms_mobile/view/all_courses_screens/all%20categories%20sceen.dart';
 import 'package:lms_mobile/view/home/home_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
