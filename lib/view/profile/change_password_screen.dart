@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lms_mobile/core/utils/auth_utils.dart';
 
 
 class PasswordFormField extends StatefulWidget {
@@ -62,28 +63,7 @@ class _PasswordFormFieldState extends State<PasswordFormField>
     super.dispose();
   }
 
-  double _getPasswordStrength(String password) {
-    if (password.isEmpty) return 0.0;
 
-    double strength = 0.0;
-
-    // Length check
-    if (password.length >= 8) strength += 0.25;
-
-    // Uppercase check
-    if (password.contains(RegExp(r'[A-Z]'))) strength += 0.25;
-
-    // Lowercase check
-    if (password.contains(RegExp(r'[a-z]'))) strength += 0.25;
-
-    // Number and special character check
-    if (password.contains(RegExp(r'[0-9]')) &&
-        password.contains(RegExp(r'[!@#$%^&*(),.?":{}|<>]'))) {
-      strength += 0.25;
-    }
-
-    return strength;
-  }
 
   Color _getStrengthColor(double strength) {
     if (strength <= 0.25) return Colors.red;
@@ -103,7 +83,10 @@ class _PasswordFormFieldState extends State<PasswordFormField>
   Widget build(BuildContext context) {
     final strength =
         widget.showStrengthIndicator
-            ? _getPasswordStrength(widget.controller.text)
+            ?
+
+            AuthUtils().getPasswordStrength(widget.controller.text)
+            //  _getPasswordStrength(widget.controller.text)
             : 0.0;
 
     return Padding(

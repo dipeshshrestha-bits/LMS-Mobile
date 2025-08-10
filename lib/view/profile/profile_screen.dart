@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:lms_mobile/model/user_model.dart';
+import 'package:lms_mobile/view_model/user_provider.dart';
+import 'package:lms_mobile/view/home_screen.dart';
 import 'package:lms_mobile/view/profile/edit_profile_screen.dart';
 import 'package:lms_mobile/view/profile/setting_screen.dart';
+import 'package:provider/provider.dart';
 
 
-class ProfileScreen extends StatefulWidget {
-  const ProfileScreen({super.key});
+class ProfileScreen extends StatefulWidget { 
+ final User?user;
+  const ProfileScreen({super.key, this.user});
 
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();
@@ -69,7 +74,9 @@ class _ProfileScreenState extends State<ProfileScreen>
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) { 
+    final userProvider = Provider.of<UserProvider>(context);
+    final userName = userProvider.user?.name;
     return Scaffold(
       body: Container(
         decoration: BoxDecoration(
@@ -77,7 +84,7 @@ class _ProfileScreenState extends State<ProfileScreen>
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [Colors.indigo.shade400, Colors.blue.shade500, Colors.indigo.shade600],
-            stops: [0.0, 0.5, 1.0],
+            stops: [0.0, 0.4, 4.0],
           ),
         ),
         child: SafeArea(
@@ -226,7 +233,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                                 colors: [Colors.white, Colors.white70],
                               ).createShader(bounds),
                           child: Text(
-                            "Samir Bahadur Thapa",
+                             'Welcome, \n${userName != null && userName.isNotEmpty ? userName : 'User'}'.toUpperCase(),
                             style: TextStyle(
                               fontWeight: FontWeight.w800,
                               fontSize: 26,

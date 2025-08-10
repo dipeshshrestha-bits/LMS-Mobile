@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:lms_mobile/screens/curveddashboard/curved_dashboard_screen.dart';
+import 'package:lms_mobile/view/dashboard/curved_dashboard_screen.dart';
 import 'package:lms_mobile/view/auth/login_screen.dart';
 
 class AuthDeterminer extends StatefulWidget {

@@ -1,4 +1,4 @@
-import 'package:lms_mobile/screens/mockTest_Screens/model/mock_test_model.dart';
+import 'package:lms_mobile/view/mockTest_Screens/model/mock_test_model.dart';
 
 final quizList =[ 
   // questions for app development
