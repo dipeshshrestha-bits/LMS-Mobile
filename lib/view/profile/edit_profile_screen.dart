@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:lms_mobile/view/home_screen.dart';
+import 'package:lms_mobile/view/home/home_screen.dart';
 
 class EditProfileWidget extends StatefulWidget {
   final String label;

@@ -1,7 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
-import 'package:lms_mobile/view/home_screen.dart';
+import 'package:lms_mobile/view/home/home_screen.dart';
 
 class WelcomeSection extends StatelessWidget {
   final bool isLoadingProfile;
