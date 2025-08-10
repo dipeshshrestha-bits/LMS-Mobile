@@ -1,7 +1,7 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:lms_mobile/model/auth/login_response.dart';
+import 'package:lms_mobile/view/auth/login_response.dart';
 import 'package:lms_mobile/model/carousel.dart';
 import 'package:lms_mobile/model/category_model.dart';
 import 'package:lms_mobile/model/course_model.dart';
