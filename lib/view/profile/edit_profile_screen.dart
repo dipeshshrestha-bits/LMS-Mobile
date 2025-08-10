@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:lms_mobile/view/home_screen.dart';
 
 class EditProfileWidget extends StatefulWidget {
   final String label;
@@ -10,7 +11,7 @@ class EditProfileWidget extends StatefulWidget {
   final bool isRequired;
   final String? Function(String?)? validator;
   final TextEditingController? controller;
-
+  
   const EditProfileWidget({
     super.key,
     required this.label,
@@ -239,7 +240,8 @@ class _EditProfileScreenState extends State<EditProfileScreen>
     );
 
     // Initialize with current data
-    _nameController.text = "Samir Bahadur Thapa";
+    // _nameController.text = ${userProfile?.name ?? 'User'}'.toUpperCase(), 
+      _nameController.text="SamirBhadurThapa";  
     _emailController.text = "bahadurthapaSamir@gmail.com";
 
     _startAnimations();

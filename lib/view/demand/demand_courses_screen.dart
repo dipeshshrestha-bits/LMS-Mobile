@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:lms_mobile/cart/screens/cart_screen.dart';
-import 'package:lms_mobile/cart/provider/course_provider.dart';
-import 'package:lms_mobile/cart/model/cartt_model.dart';
+import 'package:lms_mobile/view/cart_screen.dart';
+import 'package:lms_mobile/view_model/course_provider.dart';
+import 'package:lms_mobile/model/cartt_model.dart';
 import 'package:provider/provider.dart';
 
 class CourseScreen extends StatelessWidget {
