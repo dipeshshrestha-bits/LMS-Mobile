@@ -1,11 +1,13 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:lms_mobile/repository/user_repository.dart';
 import 'package:lms_mobile/view_model/login_provider.dart';
 import 'package:lms_mobile/view/dashboard/curved_dashboard_screen.dart';
 import 'package:lms_mobile/view/home/home_screen.dart';
 import 'package:lms_mobile/view/auth/forget_screen.dart';
 import 'package:lms_mobile/view/auth/signup_screen.dart';
 import 'package:provider/provider.dart';
+import 'package:lms_mobile/repository/user_repository.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -24,6 +26,9 @@ class _LoginScreenState extends State<LoginScreen>
   bool _obscurePassword = true;
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
+
+  final userRepository = UserRepository(baseUrl: 'https://lms.neptechpal.com.np');
+
 
   @override
   void initState() {
@@ -105,13 +110,13 @@ class _LoginScreenState extends State<LoginScreen>
                           shape: BoxShape.circle,
                           gradient: LinearGradient(
                             colors: [
-                              Colors.white.withOpacity(0.3),
-                              Colors.white.withOpacity(0.1),
+                              Colors.white.withValues(alpha: 0.3),
+                              Colors.white.withValues(alpha: 0.1),
                             ],
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.1),
+                              color: Colors.black.withValues(alpha: 0.1),
                               blurRadius: 20,
                               offset: const Offset(0, 10),
                             ),
@@ -125,7 +130,7 @@ class _LoginScreenState extends State<LoginScreen>
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
                                 border: Border.all(
-                                  color: Colors.white.withOpacity(0.2),
+                                  color: Colors.white.withValues(alpha: 0.2),
                                 ),
                               ),
                               child: const Icon(
@@ -145,11 +150,11 @@ class _LoginScreenState extends State<LoginScreen>
                       width: double.infinity,
                       padding: const EdgeInsets.all(20),
                       decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.95),
+                        color: Colors.white.withValues(alpha: 0.95),
                         borderRadius: BorderRadius.circular(24),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.1),
+                            color: Colors.black.withValues(alpha: 0.1),
                             blurRadius: 20,
                             offset: const Offset(0, 10),
                           ),
@@ -367,7 +372,7 @@ class _LoginScreenState extends State<LoginScreen>
           decoration: BoxDecoration(
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.05),
+                color: Colors.black.withValues(alpha: 0.05),
                 blurRadius: 10,
                 offset: const Offset(0, 4),
               ),
@@ -419,7 +424,7 @@ class _LoginScreenState extends State<LoginScreen>
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.indigo.shade600.withOpacity(0.3),
+            color: Colors.indigo.shade600.withValues(alpha: 0.3),
             blurRadius: 12,
             offset: const Offset(0, 6),
           ),
@@ -469,7 +474,7 @@ class _LoginScreenState extends State<LoginScreen>
         border: Border.all(color: Colors.grey[300]!),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -514,7 +519,7 @@ class _LoginScreenState extends State<LoginScreen>
 
     if (success) {
       if (loginprovider.user != null) {
-        await saveUserName(loginprovider.user!.name ?? 'User'); // Save username locally
+        await userRepository.saveUserName(loginprovider.user!.name ?? 'User'); 
       }
 
       Navigator.pushReplacement(
@@ -532,4 +537,3 @@ class _LoginScreenState extends State<LoginScreen>
 
 
 
-//  mvvm
