@@ -2,8 +2,10 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/model/auth/login_response.dart';
+import 'package:lms_mobile/model/carousel_model.dart';
 import 'package:lms_mobile/model/category_model.dart';
 import 'package:lms_mobile/model/course_model.dart';
+import 'package:lms_mobile/model/user_profile_model.dart';
 import 'package:lms_mobile/repository/api_repositry.dart';
 import 'package:lms_mobile/view/all_courses_screens/all%20categories%20sceen.dart';
 import 'package:lms_mobile/view/all_courses_screens/all_courses_screen.dart';
@@ -15,47 +17,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:io';
 import 'dart:convert';
 
-class UserProfile {
-  final String name;
-  final String? avatar;
-  final String? email;
-
-  UserProfile({required this.name, this.avatar, this.email});
-
-  factory UserProfile.fromJson(Map<String, dynamic> json) {
-    return UserProfile(
-      name: json['name'],
-      avatar: json['avatar'],
-      email: json['email'],
-    );
-  }
-}
-
-class CarouselItem {
-  final String image;
-  final String? title;
-  final String? description;
-  final String? actionUrl;
-
-  CarouselItem({
-    required this.image,
-    this.title,
-    this.description,
-    this.actionUrl,
-  });
-
-  factory CarouselItem.fromJson(Map<String, dynamic> json) {
-    return CarouselItem(
-      image: json['image'],
-      title: json['title'],
-      description: json['description'],
-      actionUrl: json['actionUrl'],
-    );
-  }
-}
-
 // Services
-
 
 Future<void> saveUserName(String name) async {
   final prefs = await SharedPreferences.getInstance();
@@ -120,7 +82,7 @@ class _HomeScreenState extends State<HomeScreen> {
       final data = await ApiService.fetchCategories();
       if (mounted) {
         setState(() {
-         // categories = data;
+          // categories = data;
           isLoadingCategories = false;
         });
       }
@@ -352,12 +314,8 @@ class _HomeScreenState extends State<HomeScreen> {
               backgroundColor: Colors.black,
               backgroundImage:
                   userProfile?.avatar != null && userProfile!.avatar!.isNotEmpty
-                      ? AssetImage(
-                        userProfile!.avatar!,
-                      )
-                      : AssetImage(
-                        "assets/profile.png",
-                      ),
+                      ? AssetImage(userProfile!.avatar!)
+                      : AssetImage("assets/profile.png"),
               child: null,
             ),
           const SizedBox(width: 10),
@@ -515,7 +473,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     padding: EdgeInsets.symmetric(horizontal: 8),
                     itemBuilder: (context, index) {
                       final category = categories[index];
-                      //return _buildCategoryCard();
+                      // return _buildCategoryCard();
                     },
                   ),
         ),

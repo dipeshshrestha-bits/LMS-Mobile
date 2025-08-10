@@ -1,32 +1,32 @@
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/view/cart_screen.dart';
 import 'package:lms_mobile/view_model/course_provider.dart';
-import 'package:lms_mobile/model/cartt_model.dart';
+import 'package:lms_mobile/model/cart_model.dart';
 import 'package:provider/provider.dart';
 
 class CourseScreen extends StatelessWidget {
   CourseScreen({super.key});
 
-  final List<CourseModel> courses = [
-    CourseModel(
+  final List<CartModel> courses = [
+    CartModel(
       image: 'assets/demo1.jpg',
       title: 'Flutter Basics',
       subtitle: 'Learn Flutter from scratch',
       price: 29.99,
     ),
-    CourseModel(
+    CartModel(
       image: 'assets/demo2.jpg',
       title: 'Dart Programming',
       subtitle: 'Master Dart for Flutter',
       price: 19.99,
     ),
-    CourseModel(
+    CartModel(
       image: 'assets/demo3.jpg',
       title: 'Advanced Flutter',
       subtitle: 'Build complex apps',
       price: 49.99,
     ), 
-    CourseModel(
+    CartModel(
       image: 'assets/demo4.jpg',
       title: 'Advanced Flutter',
       subtitle: 'Build complex apps',

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:lms_mobile/model/cartt_model.dart';
+import 'package:lms_mobile/model/cart_model.dart';
 
 class CourseProvider extends ChangeNotifier{ 
-  List<CourseModel> _cart=[]; 
-  List<CourseModel> get cart => _cart;  
+  List<CartModel> _cart=[]; 
+  List<CartModel> get cart => _cart;  
   
-  bool addTocart(CourseModel course){ 
+  bool addTocart(CartModel course){ 
   if(course == null || course.price<0){ 
     return false;
   } 
@@ -16,7 +16,7 @@ class CourseProvider extends ChangeNotifier{
   } 
   return false;
   } 
-  void removeFromcart(CourseModel course){ 
+  void removeFromcart(CartModel course){ 
     if(_cart.remove(course)){ 
       notifyListeners();
     }

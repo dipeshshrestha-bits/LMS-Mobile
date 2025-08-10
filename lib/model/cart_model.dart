@@ -1,10 +1,10 @@
-class CourseModel {
+class CartModel {
   final String image;
   final String title;
   final String subtitle;
   final double price;
 
-  CourseModel({
+  CartModel({
     required this.image,
     required this.title,
     required this.subtitle,
@@ -12,8 +12,8 @@ class CourseModel {
   });
 
   // Factory constructor to create object from JSON map
-  factory CourseModel.fromJson(Map<String, dynamic> json) {
-    return CourseModel(
+  factory CartModel.fromJson(Map<String, dynamic> json) {
+    return CartModel(
       image: json['image'] as String,
       title: json['title'] as String,
       subtitle: json['subtitle'] as String,
