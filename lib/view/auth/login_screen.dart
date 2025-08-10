@@ -2,7 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/view_model/login_provider.dart';
 import 'package:lms_mobile/view/dashboard/curved_dashboard_screen.dart';
-import 'package:lms_mobile/view/home_screen.dart';
+import 'package:lms_mobile/view/home/home_screen.dart';
 import 'package:lms_mobile/view/auth/forget_screen.dart';
 import 'package:lms_mobile/view/auth/signup_screen.dart';
 import 'package:provider/provider.dart';

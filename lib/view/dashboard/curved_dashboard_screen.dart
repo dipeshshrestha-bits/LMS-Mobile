@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/view/cart_screen.dart';
-import 'package:lms_mobile/view/home_screen.dart';
+import 'package:lms_mobile/view/home/home_screen.dart';
 import 'package:lms_mobile/view/library_screen.dart';
 import 'package:lms_mobile/view/quiz_game.dart';
 import 'package:lms_mobile/view/profile/profile_screen.dart';

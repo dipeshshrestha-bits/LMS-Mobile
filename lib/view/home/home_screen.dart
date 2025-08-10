@@ -1,8 +1,11 @@
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/model/auth/login_response.dart';
+import 'package:lms_mobile/model/category_model.dart';
+import 'package:lms_mobile/model/course_model.dart';
+import 'package:lms_mobile/repository/api_repositry.dart';
 import 'package:lms_mobile/view/all_courses_screens/all%20categories%20sceen.dart';
-// import 'package:lms_mobile/screens/all_courses_screens/all_categories_sceen.dart';
 import 'package:lms_mobile/view/all_courses_screens/all_courses_screen.dart';
 import 'package:lms_mobile/view/welcome_name.dart';
 import 'package:lms_mobile/view/demand/demand_courses_screen.dart';
@@ -12,71 +15,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:io';
 import 'dart:convert';
 
-// Models
-class Category {
-  final int id;
-  final String title;
-  final Color color;
-  final String subtitle;
-  final String? imageUrl;
-
-  Category({
-    required this.id,
-    required this.title,
-    required this.color,
-    required this.subtitle,
-    this.imageUrl,
-  });
-
-  factory Category.fromJson(Map<String, dynamic> json) {
-    return Category(
-      id: json['id'],
-      title: json['title'],
-      color: Color(json['color'] ?? 0xFF000000),
-      subtitle: json['subtitle'],
-      imageUrl: json['imageUrl'],
-    );
-  }
-}
-
-class Course {
-  final int id;
-  final String title;
-  final String subtitle;
-  final String payment;
-  final String image;
-  final String? instructor;
-  final double? rating;
-  final int? studentsCount;
-  final bool isFree;
-
-  Course({
-    required this.id,
-    required this.title,
-    required this.subtitle,
-    required this.payment,
-    required this.image,
-    this.instructor,
-    this.rating,
-    this.studentsCount,
-    required this.isFree,
-  });
-
-  factory Course.fromJson(Map<String, dynamic> json) {
-    return Course(
-      id: json['id'],
-      title: json['title'],
-      subtitle: json['subtitle'],
-      payment: json['payment'],
-      image: json['image'],
-      instructor: json['instructor'],
-      rating: json['rating']?.toDouble(),
-      studentsCount: json['studentsCount'],
-      isFree: json['isFree'] ?? false,
-    );
-  }
-}
-//user profile
 class UserProfile {
   final String name;
   final String? avatar;
@@ -117,181 +55,7 @@ class CarouselItem {
 }
 
 // Services
-class ApiService {
-  // Simulate API calls with Future.delayed
-  static Future<List<Category>> fetchCategories() async {
-    await Future.delayed(Duration(seconds: 1));
-    return [
-      Category(
-        id: 1,
-        title: "Technology",
-        color: Colors.blue,
-        subtitle: "12 courses",
-      ),
-      Category(
-        id: 2,
-        title: "Science",
-        color: Colors.green,
-        subtitle: "10 courses",
-      ),
-      Category(
-        id: 3,
-        title: "Art",
-        color: Colors.purple,
-        subtitle: "8 courses",
-      ),
-      Category(
-        id: 4,
-        title: "Business",
-        color: Colors.orange,
-        subtitle: "15 courses",
-      ),
-      Category(
-        id: 5,
-        title: "Languages",
-        color: Colors.red,
-        subtitle: "6 courses",
-      ),
-    ];
-  }
 
-  static Future<List<Course>> fetchDemandCourses() async {
-    await Future.delayed(Duration(seconds: 1));
-    return [
-      Course(
-        id: 1,
-        title: "App development demo classes-Zoom course 2083",
-        subtitle: "Bibek Acharya",
-        payment: "Free",
-        image: "assets/books.png",
-        instructor: "Bibek Acharya",
-        rating: 4.5,
-        studentsCount: 1200,
-        isFree: true,
-      ),
-      Course(
-        id: 2,
-        title: "Graphic Designing classes-(Basic to Advanced)",
-        subtitle: "Dipesh Shrestha",
-        payment: "\$300",
-        image: "assets/career.png",
-        instructor: "Dipesh Shrestha",
-        rating: 4.8,
-        studentsCount: 850,
-        isFree: false,
-      ),
-      Course(
-        id: 3,
-        title: "Django classes-Zoom course 2083",
-        subtitle: "Bibek Acharya",
-        payment: "Free",
-        image: "assets/career.png",
-        instructor: "Bibek Acharya",
-        rating: 4.3,
-        studentsCount: 950,
-        isFree: true,
-      ),
-    ];
-  }
-
-  static Future<List<Course>> fetchRecentCourses() async {
-    await Future.delayed(Duration(seconds: 1));
-    return [
-      Course(
-        id: 4,
-        title: "Frontend Development with Python",
-        subtitle: "Learning with best developer from Pokhara",
-        payment: "\$250",
-        image: "assets/books.png",
-        rating: 4.6,
-        studentsCount: 600,
-        isFree: false,
-      ),
-      Course(
-        id: 5,
-        title: "Backend Development with Python",
-        subtitle: "Learning with best developer from Pokhara",
-        payment: "\$350",
-        image: "assets/career.png",
-        rating: 4.7,
-        studentsCount: 750,
-        isFree: false,
-      ),
-      Course(
-        id: 6,
-        title: "Cyber Security Courses",
-        subtitle: "Learning with best developer from Pokhara",
-        payment: "\$400",
-        image: "assets/login.png",
-        rating: 4.9,
-        studentsCount: 400,
-        isFree: false,
-      ),
-      Course(
-        id: 7,
-        title: "MERN Stack Development",
-        subtitle: "Learning with best developer from Pokhara",
-        payment: "\$500",
-        image: "assets/google.png",
-        rating: 4.8,
-        studentsCount: 1100,
-        isFree: false,
-      ),
-    ];
-  }
-
-  static Future<List<CarouselItem>> fetchCarouselItems() async {
-    await Future.delayed(Duration(milliseconds: 500));
-    return [
-      CarouselItem(
-        image: "assets/books.png",
-        title: "New Course Alert",
-        description: "Discover amazing courses",
-      ),
-      CarouselItem(
-        image: "assets/career.png",
-        title: "Career Boost",
-        description: "Advance your career",
-      ),
-      CarouselItem(
-        image: "assets/login.png",
-        title: "Special Offer",
-        description: "Limited time discount",
-      ),
-      CarouselItem(
-        image: "assets/liveclasses.png",
-        title: "Live Classes",
-        description: "Join live sessions",
-      ),
-      CarouselItem(
-        image: "assets/neplearn.png",
-        title: "NepLearn",
-        description: "Your learning partner",
-      ),
-    ];
-  }
-
-  static Future<UserProfile?> fetchUserProfile() async {
-    // Simulate delay
-    await Future.delayed(Duration(milliseconds: 300));
-
-    // Try to get user JSON from SharedPreferences
-    final prefs = await SharedPreferences.getInstance();
-    final userString = prefs.getString('user');
-    if (userString != null) {
-      try {
-        final Map<String, dynamic> userMap = jsonDecode(userString);
-        return UserProfile.fromJson(userMap);
-      } catch (e) {
-        // parsing error
-        return null;
-      }
-    }
-
-    // Return null or default if no user found
-    return null;
-  }
-}
 
 Future<void> saveUserName(String name) async {
   final prefs = await SharedPreferences.getInstance();
@@ -356,7 +120,7 @@ class _HomeScreenState extends State<HomeScreen> {
       final data = await ApiService.fetchCategories();
       if (mounted) {
         setState(() {
-          categories = data;
+         // categories = data;
           isLoadingCategories = false;
         });
       }
@@ -751,7 +515,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     padding: EdgeInsets.symmetric(horizontal: 8),
                     itemBuilder: (context, index) {
                       final category = categories[index];
-                      return _buildCategoryCard(category);
+                      //return _buildCategoryCard();
                     },
                   ),
         ),
@@ -759,7 +523,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildCategoryCard(Category category) {
+  Widget _buildCategoryCard(CategoryModel category) {
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: InkWell(

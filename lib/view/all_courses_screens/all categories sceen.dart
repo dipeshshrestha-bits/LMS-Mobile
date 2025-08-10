@@ -1,27 +1,7 @@
 import 'package:flutter/material.dart';
 
 // Category data model
-class Category {
-  final int id;
-  final String title;
-  final String subtitle;
-  final int courseCount;
-  final CategoryType type;
-  final IconData icon;
-  final Color color;
-  final String description;
 
-  Category({
-    required this.id,
-    required this.title,
-    required this.subtitle,
-    required this.courseCount,
-    required this.type,
-    required this.icon,
-    required this.color,
-    required this.description,
-  });
-}
 
 enum CategoryType {
   technology,
