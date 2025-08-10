@@ -137,29 +137,7 @@ class _SettingScreenState extends State<SettingScreen>
                     ),
                   ),
                   SizedBox(width: 12),
-                  // Expanded(
-                  //   child: ElevatedButton(
-                  //     onPressed: () {
-                  //       Navigator.of(context).pop();
-                  //       _showDeleteSuccessSnackBar();
-                  //     },
-                  //     style: ElevatedButton.styleFrom(
-                  //       backgroundColor: Colors.red[400],
-                  //       padding: EdgeInsets.symmetric(vertical: 12),
-                  //       shape: RoundedRectangleBorder(
-                  //         borderRadius: BorderRadius.circular(12),
-                  //       ),
-                  //       elevation: 0,
-                  //     ),
-                  //     child: Text(
-                  //       "Delete",
-                  //       style: TextStyle(
-                  //         color: Colors.white,
-                  //         fontWeight: FontWeight.w600,
-                  //       ),
-                  //     ),
-                  //   ),
-                  // ),
+            
                 ],
               ),
             ],
@@ -169,29 +147,6 @@ class _SettingScreenState extends State<SettingScreen>
     );
   }
 
-  // void _showDeleteSuccessSnackBar() {
-  //   ScaffoldMessenger.of(context).showSnackBar(
-  //     SnackBar(
-  //       content: Row(
-  //         children: [
-  //           Icon(Icons.check_circle, color: Colors.white),
-  //           SizedBox(width: 12),
-  //           Text(
-  //             'Account deletion initiated',
-  //             style: TextStyle(fontWeight: FontWeight.w500),
-  //           ),
-  //         ],
-  //       ),
-  //       backgroundColor: Colors.red[400],
-  //       behavior: SnackBarBehavior.floating,
-  //       shape: RoundedRectangleBorder(
-  //         borderRadius: BorderRadius.circular(12),
-  //       ),
-  //       margin: EdgeInsets.all(16),
-  //       duration: Duration(seconds: 3),
-  //     ),
-  //   );
-  // }
 
   @override
   Widget build(BuildContext context) {

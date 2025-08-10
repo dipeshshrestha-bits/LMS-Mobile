@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/view/all_courses_screens/all_courses_screen.dart';
 
-import 'package:lms_mobile/view/all_courses_screens/courses_chapter.dart';
+import 'package:lms_mobile/view/all_courses_screens/courses_chapter_screen.dart';
 
 
 class LibraryScreen extends StatelessWidget {

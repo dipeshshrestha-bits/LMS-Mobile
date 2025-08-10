@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/view/dashboard/curved_dashboard_screen.dart';
-import 'package:lms_mobile/view/mockTest_Screens/model/mock_test_model.dart';
-import 'package:lms_mobile/view/mockTest_Screens/provider/mock_test_provider.dart';
-import 'package:lms_mobile/view/mockTest_Screens/review_screen.dart';
+import 'package:lms_mobile/model/mock_test_model.dart';
+import 'package:lms_mobile/repository/mock_test_respostory.dart';
+import 'package:lms_mobile/view/mock_test_screen/review_screen.dart';
 import 'package:provider/provider.dart';
 
 class MockTestScreen extends StatefulWidget {
