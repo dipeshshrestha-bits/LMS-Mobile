@@ -35,7 +35,7 @@ class _HomeScreenState extends State<HomeScreen> {
   final String nepTechUrl = "https://www.neptechpal.com.np/";
 
   // State variables
-  List<Category> categories = [];
+  List<CategoryModel> categories = [];
   List<Course> demandCourses = [];
   List<Course> recentCourses = [];
   List<CarouselItem> carouselItems = [];
@@ -469,7 +469,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     padding: EdgeInsets.symmetric(horizontal: 8),
                     itemBuilder: (context, index) {
                       final category = categories[index];
-                      // return _buildCategoryCard();
+                      return _buildCategoryCard(category);
                     },
                   ),
         ),
