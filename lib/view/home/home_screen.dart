@@ -1,7 +1,8 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:lms_mobile/model/carousel_model.dart';
+import 'package:lms_mobile/model/auth/login_response.dart';
+import 'package:lms_mobile/model/carousel.dart';
 import 'package:lms_mobile/model/category_model.dart';
 import 'package:lms_mobile/model/course_model.dart';
 import 'package:lms_mobile/model/user_profile_model.dart';
@@ -13,6 +14,8 @@ import 'package:lms_mobile/view/demand/demand_courses_screen.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'dart:io';
+import 'dart:convert';
 
 // Services
 
@@ -132,7 +135,7 @@ class _HomeScreenState extends State<HomeScreen> {
       final data = await ApiService.fetchCarouselItems();
       if (mounted) {
         setState(() {
-          // carouselItems = data;
+          carouselItems = data;
           isLoadingCarousel = false;
         });
       }
@@ -403,7 +406,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              if (item.title != null)
+                              if (item?.title != null)
                                 Text(
                                   item.title!,
                                   style: TextStyle(
@@ -466,7 +469,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     padding: EdgeInsets.symmetric(horizontal: 8),
                     itemBuilder: (context, index) {
                       final category = categories[index];
-                      // return _buildCategoryCard(category as CategoryModel);
+                      // return _buildCategoryCard();
                     },
                   ),
         ),
