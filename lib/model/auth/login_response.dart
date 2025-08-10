@@ -1,4 +1,4 @@
-class LoginResponseModel {
+class LoginResponseMggodel {
   LoginResponseModel({
     required this.status,
     required this.data,

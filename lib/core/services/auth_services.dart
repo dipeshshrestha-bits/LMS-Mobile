@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import 'package:lms_mobile/model/auth/login_response.dart';
+import 'package:lms_mobile/view/auth/login_response.dart';
 
 class AuthServices {
   final String baseUrl = "https://lms.neptechpal.com.np/api";

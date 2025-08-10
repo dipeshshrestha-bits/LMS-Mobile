@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
-import 'package:lms_mobile/model/auth/login_response.dart';
+import 'package:lms_mobile/view/auth/login_response.dart';
 import 'package:lms_mobile/model/user_model.dart' hide UserModel;
 import 'package:lms_mobile/core/utils/auth_utils.dart';
 import 'package:shared_preferences/shared_preferences.dart';
