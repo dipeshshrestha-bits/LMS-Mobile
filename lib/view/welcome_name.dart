@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/model/user_profile_model.dart';
+import 'package:lms_mobile/view/home/home_screen.dart';
 
 class WelcomeSection extends StatelessWidget {
   final bool isLoadingProfile;

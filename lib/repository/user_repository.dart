@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:lms_mobile/model/api%20response/api_response.dart';
 import 'package:lms_mobile/model/user_model.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class UserRepository {
   String baseUrl = 'https://lms.neptechpal.com.np';
@@ -85,5 +86,10 @@ class UserRepository {
         message: 'Network error: ${e.toString()}',
       );
     }
+  }
+
+    Future<void> saveUserName(String name) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('username', name);
   }
 }
