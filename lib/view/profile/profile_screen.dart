@@ -74,7 +74,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
   @override
   Widget build(BuildContext context) { 
-    final userProvider = Provider.of<UserProvider>(context);
+    final userProvider = Provider.of<AuthProvider>(context);
     final userName = userProvider.user?.name;
     return Scaffold(
       body: Container(

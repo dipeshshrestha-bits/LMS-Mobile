@@ -34,7 +34,7 @@ class _SignupScreenState extends State<SignupScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final userProvider = Provider.of<UserProvider>(context);
+    final userProvider = Provider.of<AuthProvider>(context);
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.indigo,
@@ -55,7 +55,7 @@ class _SignupScreenState extends State<SignupScreen> {
           child: Column(
             children: [
               // Error Message
-              if (userProvider.error != null)
+              // if (userProvider.error != null)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 16),
                   child: Text(
@@ -255,7 +255,7 @@ class _SignupScreenState extends State<SignupScreen> {
                                 );
 
                                 if (userProvider.user != null && mounted) {
-                                  await userRepository.saveUserName(userProvider.user!.name);
+                                  await userRepository.saveUserName(userProvider.user!.name ?? 'User');
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     const SnackBar(
                                       content: Text(

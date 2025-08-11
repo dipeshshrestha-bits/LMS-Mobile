@@ -9,17 +9,15 @@ import 'package:lms_mobile/view/mock_test_screen/quiz_game_screen.dart';
 import 'package:lms_mobile/view/onboarding/onboarding_screen.dart';
 import 'package:lms_mobile/view/profile/profile_screen.dart';
 import 'package:lms_mobile/view_model/auth_view_model.dart';
-
 late GoRouter router;
 final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>();
-
-void configureRouter(UserProvider userprovider) {
+void configureRouter(AuthProvider authProvider) {
   router = GoRouter(
     navigatorKey: rootNavigatorKey,
     initialLocation: '/dashboard', // Home screen after login
-    refreshListenable: userprovider,
+    refreshListenable: authProvider,
     redirect: (context, state) async {
-      final isLoggedIn = userprovider.user != null && !userprovider.isLoading;
+      final isLoggedIn = authProvider.user != null && !authProvider.isLoading;
       print(isLoggedIn);
       final currentPath = state.uri.path;
 
@@ -56,7 +54,7 @@ void configureRouter(UserProvider userprovider) {
         }
       }
 
-      // Otherwise, no redirect
+      
       return null;
     },
     errorBuilder: (context, state) {

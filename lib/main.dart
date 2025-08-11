@@ -17,8 +17,8 @@ void main() async {
 
   bool showOnboarding = !(await SharedPreferenceServices.isOnboardingSeen());
 
-  final loginProvider = LoginProvider(); 
-  final userProvider = UserProvider(userRepository: UserRepository(baseUrl: 'https://lms.neptechpal.com.np'));
+  final loginProvider = AuthProvider(); 
+  final userProvider = AuthProvider();
   await loginProvider.loadUserFromPrefs(); 
 
   configureRouter(userProvider);
@@ -27,7 +27,7 @@ void main() async {
 
 class MyApp extends StatelessWidget {
   final bool showOnboarding;
-  final LoginProvider loginProvider;
+  final AuthProvider loginProvider;
 
   const MyApp({
     super.key,
@@ -39,15 +39,12 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider<LoginProvider>.value(value: loginProvider),
+        ChangeNotifierProvider<AuthProvider>.value(value: loginProvider),
         ChangeNotifierProvider(create: (_) => CourseProvider()),
         ChangeNotifierProvider(create: (_) => QuizProvider()),
         ChangeNotifierProvider(
           create:
-              (_) => UserProvider(
-                userRepository: UserRepository(
-                  baseUrl: 'https://lms.neptechpal.com.np',
-                ),
+              (_) => AuthProvider(
               ),
         ),
       ],

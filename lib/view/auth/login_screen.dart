@@ -67,7 +67,7 @@ class _LoginScreenState extends State<LoginScreen>
 
   @override
   Widget build(BuildContext context) {
-    final loginprovider = Provider.of<LoginProvider>(context);
+    final loginprovider = Provider.of<AuthProvider>(context);
 
     return Scaffold(
       body: Container(
@@ -505,7 +505,7 @@ class _LoginScreenState extends State<LoginScreen>
   }
 
   void _handleLogin() async {
-    final loginprovider = Provider.of<LoginProvider>(context, listen: false);
+    final loginprovider = Provider.of<AuthProvider>(context, listen: false);
 
     setState(() {
       // No need for _isLoading here, provider handles loading state
