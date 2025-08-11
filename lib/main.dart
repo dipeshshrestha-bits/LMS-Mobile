@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lms_mobile/core/router/router_config.dart';
 import 'package:lms_mobile/core/services/shared_preference_services.dart';
 import 'package:lms_mobile/repository/user_repository.dart';
 import 'package:lms_mobile/view_model/auth_view_model.dart';
@@ -16,9 +17,11 @@ void main() async {
 
   bool showOnboarding = !(await SharedPreferenceServices.isOnboardingSeen());
 
-  final loginProvider = LoginProvider();
-  await loginProvider.loadUserFromPrefs();
+  final loginProvider = LoginProvider(); 
+  final userProvider = UserProvider(userRepository: UserRepository(baseUrl: 'https://lms.neptechpal.com.np'));
+  await loginProvider.loadUserFromPrefs(); 
 
+  configureRouter(userProvider);
   runApp(MyApp(showOnboarding: showOnboarding, loginProvider: loginProvider));
 }
 
@@ -48,19 +51,14 @@ class MyApp extends StatelessWidget {
               ),
         ),
       ],
-      child: MaterialApp(
+      child: MaterialApp.router(
         title: 'LMS App',
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         ),
-        home:
-            showOnboarding ? const OnboardingScreen() : const AuthDeterminer(),
-        routes: {
-          '/onboarding': (context) => const OnboardingScreen(),
-          '/login': (context) => LoginScreen(),
-          '/dashboard': (context) => CurvedDashboardScreen(),
-        },
+        
+        routerConfig: router,
       ),
     );
   }

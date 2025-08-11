@@ -3,14 +3,12 @@ class CartModel {
   final String title;
   final String subtitle;
   final double price;
-
   CartModel({
     required this.image,
     required this.title,
     required this.subtitle,
     required this.price,
   });
-
   // Factory constructor to create object from JSON map
   factory CartModel.fromJson(Map<String, dynamic> json) {
     return CartModel(
@@ -20,7 +18,6 @@ class CartModel {
       price: (json['price'] as num).toDouble(), // Ensures it's always a double
     );
   }
-
   // Method to convert object to JSON map
   Map<String, dynamic> toJson() {
     return {
