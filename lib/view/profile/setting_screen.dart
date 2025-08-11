@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:lms_mobile/view/dashboard/curved_dashboard_screen.dart';
+import 'package:lms_mobile/view/dashboard/dashboard.dart';
 import 'package:lms_mobile/core/utils/auth_utils.dart';
 import 'package:lms_mobile/view/profile/blocked_screen.dart';
 import 'package:lms_mobile/view/profile/change_password_screen.dart';

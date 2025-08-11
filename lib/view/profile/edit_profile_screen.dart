@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:lms_mobile/view/home/home_screen.dart';
 import 'package:lms_mobile/view/profile/widget/edit_profile_widget.dart';
 
 class EditProfileScreen extends StatefulWidget {

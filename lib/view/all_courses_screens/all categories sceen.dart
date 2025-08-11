@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-// Category data model
-
 
 enum CategoryType {
   technology,
@@ -12,8 +10,6 @@ enum CategoryType {
   courses,
 }
 
-
-// Enhanced AllCategoriesScreen with dynamic course data
 class CategoryItem {
   final String id;
   final String title;
