@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/core/static/mock_test_questions.dart';
-import 'package:lms_mobile/view/dashboard/dashboard.dart';
 import 'package:lms_mobile/view/mock_test_screen/quiz_game_screen.dart';
 
 class ReviewScreen extends StatelessWidget {
