@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:lms_mobile/view/dashboard/dashboard.dart';
-import 'package:lms_mobile/view/auth/login_screen.dart';
 
 class AuthDeterminer extends StatefulWidget {
   const AuthDeterminer({Key? key}) : super(key: key);
