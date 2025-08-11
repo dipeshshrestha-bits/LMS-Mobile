@@ -6,9 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:lms_mobile/core/services/auth_services.dart';
 import 'package:lms_mobile/view/auth/login_response.dart';
-
 import 'package:shared_preferences/shared_preferences.dart';
-
 class UserProvider with ChangeNotifier {
   final UserRepository _userRepository;
   User? _user;

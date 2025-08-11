@@ -29,7 +29,6 @@ void configureRouter(UserProvider userprovider) {
       print(
         'Redirect check -> currentPath: $currentPath, loggedIn: $isLoggedIn, seenOnboarding: $hasSeenOnboarding',
       );
-
       // 1. If user hasn't seen onboarding, always send to onboarding unless already there
       if (!hasSeenOnboarding) {
         if (currentPath != '/onboarding') {
@@ -38,7 +37,6 @@ void configureRouter(UserProvider userprovider) {
         }
         return null;
       }
-
       // 2. If user is NOT logged in, redirect to login unless already there or onboarding
       if (!isLoggedIn) {
         if (currentPath != '/login' && currentPath != '/onboarding') {
