@@ -27,9 +27,9 @@ class AuthServices {
 } 
  
 
-class AuthUtils { 
+class AuthUtils {
 
-  static Future<void> LogOut() async{ 
+  static Future<void> logOut() async{ 
     SharedPreferences prefs=await SharedPreferences.getInstance(); 
     await prefs.clear();
   } 
