@@ -1,5 +1,6 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lms_mobile/repository/user_repository.dart';
 import 'package:lms_mobile/view/dashboard/dashboard.dart';
 import 'package:lms_mobile/view/auth/forget_screen.dart';
@@ -520,10 +521,7 @@ class _LoginScreenState extends State<LoginScreen>
         await userRepository.saveUserName(loginprovider.user!.name ?? 'User'); 
       }
 
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (_) => CurvedDashboardScreen()),
-      );
+    context.push('/dashboardscreen');
     } else {
       final error = loginprovider.errorMessage ?? "Login failed";
       ScaffoldMessenger.of(
