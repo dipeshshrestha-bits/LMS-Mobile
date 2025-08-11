@@ -6,7 +6,7 @@ import 'package:lms_mobile/model/category_model.dart';
 import 'package:lms_mobile/model/course_model.dart';
 import 'package:lms_mobile/model/user_model.dart';
 
-import 'package:lms_mobile/repository/api_repositry.dart';
+import 'package:lms_mobile/repository/api_repository.dart';
 import 'package:lms_mobile/view/all_courses_screens/all%20categories%20sceen.dart';
 import 'package:lms_mobile/view/all_courses_screens/all_courses_screen.dart';
 import 'package:lms_mobile/view/welcome_name.dart';

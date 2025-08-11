@@ -409,7 +409,7 @@ class _SettingScreenState extends State<SettingScreen>
                   TextButton(
                     onPressed: () async {
                       Navigator.of(context).pop(); // Close dialog
-                      await AuthUtils.LogOut(); // Clear token
+                      await AuthUtils.logOut(); // Clear token
                       Navigator.pushReplacementNamed(context, '/login'); // Redirect
                     },
                     child: Text(

@@ -19,7 +19,6 @@ class _CurvedDashboardScreenState extends State<CurvedDashboardScreen> {
     HomeScreen(),
     LibraryScreen(),
     CartScreen(),
-    // MockTestScreen(),
     QuizGame(),
     ProfileScreen(),
   ];

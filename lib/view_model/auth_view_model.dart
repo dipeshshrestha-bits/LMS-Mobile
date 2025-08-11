@@ -17,7 +17,7 @@ class UserProvider with ChangeNotifier {
   String? _successMessage;
 
   UserProvider({required UserRepository userRepository}) 
-      : _userRepository = userRepository;
+      : _userRepository = userRepository; 
 
   User? get user => _user;
   bool get isLoading => _isLoading;
@@ -159,7 +159,7 @@ class LoginProvider with ChangeNotifier {
   }
 
   void LogOut(BuildContext context) async {
-    await AuthUtils.LogOut();
+    await AuthUtils.logOut();
     Navigator.pushReplacementNamed(context, '/login');
   }
 }
