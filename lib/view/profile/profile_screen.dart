@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/model/user_model.dart';
-import 'package:lms_mobile/view_model/user_provider.dart';
 import 'package:lms_mobile/view/profile/edit_profile_screen.dart';
 import 'package:lms_mobile/view/profile/setting_screen.dart';
+import 'package:lms_mobile/view_model/auth_view_model.dart';
 import 'package:provider/provider.dart';
 
 
