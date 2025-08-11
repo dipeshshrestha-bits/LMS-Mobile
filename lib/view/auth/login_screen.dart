@@ -1,7 +1,7 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/repository/user_repository.dart';
-import 'package:lms_mobile/view_model/login_view_model.dart';
+import 'package:lms_mobile/view_model/login_provider.dart';
 import 'package:lms_mobile/view/dashboard/dashboard.dart';
 import 'package:lms_mobile/view/auth/forget_screen.dart';
 import 'package:lms_mobile/view/auth/signup_screen.dart';

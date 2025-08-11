@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:lms_mobile/core/services/onboarding_services.dart';
+import 'package:lms_mobile/core/services/shared_preference_services.dart';
 
 
 class OnboardingScreen extends StatefulWidget {

@@ -3,7 +3,8 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/model/carousel.dart';
 import 'package:lms_mobile/model/course_model.dart';
-import 'package:lms_mobile/model/user_profile_model.dart';
+import 'package:lms_mobile/model/user_model.dart';
+
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:lms_mobile/model/category_model.dart';
 
