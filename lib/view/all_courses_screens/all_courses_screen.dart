@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/view/all_courses_screens/all_courses_widget.dart';
 import 'package:lms_mobile/view/all_courses_screens/courses_chapter_screen.dart';
-import 'package:lms_mobile/view/dashboard/curved_dashboard_screen.dart';
+import 'package:lms_mobile/view/dashboard/dashboard.dart';
 
 class AllCoursesScreen extends StatelessWidget {
   const AllCoursesScreen({super.key});
