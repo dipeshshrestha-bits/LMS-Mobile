@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lms_mobile/core/services/auth_services.dart';
 import 'package:lms_mobile/view/dashboard/dashboard.dart';
 import 'package:lms_mobile/view/profile/blocked_screen.dart';
@@ -410,7 +411,7 @@ class _SettingScreenState extends State<SettingScreen>
                     onPressed: () async {
                       Navigator.of(context).pop(); // Close dialog
                       await AuthUtils.logOut(); // Clear token
-                      Navigator.pushReplacementNamed(context, '/login'); // Redirect
+                      context.push('/login'); // Redirect
                     },
                     child: Text(
                       "Logout",

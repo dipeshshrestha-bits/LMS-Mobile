@@ -19,6 +19,7 @@ class UserProvider with ChangeNotifier {
   UserProvider({required UserRepository userRepository}) 
       : _userRepository = userRepository; 
 
+
   User? get user => _user;
   bool get isLoading => _isLoading;
   String? get error => _error;

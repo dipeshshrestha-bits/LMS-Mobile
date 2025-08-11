@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lms_mobile/core/services/shared_preference_services.dart';
-
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -8,7 +8,6 @@ class OnboardingScreen extends StatefulWidget {
   @override
   State<OnboardingScreen> createState() => _OnboardingScreenState();
 }
-
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
   final PageController _controller = PageController();
@@ -40,27 +39,34 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   get sharedpreference => null;
 
   void nextPage() async {
+    if (!mounted) return; // <-- check if widget is still mounted
+
     if (_controller.page!.round() < Data.length - 1) {
       _controller.nextPage(
         duration: Duration(milliseconds: 200),
         curve: Curves.easeInOut,
       );
+      if (!mounted) return; // double-check after async calls
       setState(() {
         index += 1;
       });
     } else {
       await SharedPreferenceServices.setOnboardingSeen();
 
-     Navigator.pushReplacementNamed(context, '/login');
+      if (!mounted) return;
+      context.push('/login');
     }
   }
 
   void skipToLastPage() {
+    if (!mounted) return;
+
     _controller.animateToPage(
       Data.length - 1,
       duration: Duration(milliseconds: 200),
       curve: Curves.bounceInOut,
     );
+    if (!mounted) return;
     setState(() {
       index = Data.length - 1;
     });
@@ -147,7 +153,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ),
             ),
           ),
-
+          
           Padding(
             padding: const EdgeInsets.only(bottom: 50),
             child: Container(
@@ -160,7 +166,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     onTap: () {
                       skipToLastPage();
                     },
-                    child: SizedBox (
+                    child: SizedBox(
                       height: 28,
                       width: 111,
                       child: Text(
