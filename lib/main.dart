@@ -1,16 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/core/router/router_config.dart';
 import 'package:lms_mobile/core/services/shared_preference_services.dart';
-import 'package:lms_mobile/repository/user_repository.dart';
 import 'package:lms_mobile/view_model/auth_view_model.dart';
-
-import 'package:lms_mobile/view/dashboard/dashboard.dart';
-import 'package:lms_mobile/view/auth/login_screen.dart';
 import 'package:provider/provider.dart';
 import 'package:lms_mobile/view_model/course_view_model.dart';
 import 'package:lms_mobile/repository/mock_test_respostory.dart';
-import 'package:lms_mobile/view/auth/auth_determiner.dart';
-import 'package:lms_mobile/view/onboarding/onboarding_screen.dart';
+
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

@@ -2,7 +2,6 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lms_mobile/repository/user_repository.dart';
-import 'package:lms_mobile/view/dashboard/dashboard.dart';
 import 'package:lms_mobile/view/auth/forget_screen.dart';
 import 'package:lms_mobile/view/auth/signup_screen.dart';
 import 'package:lms_mobile/view_model/auth_view_model.dart';
@@ -521,7 +520,7 @@ class _LoginScreenState extends State<LoginScreen>
         await userRepository.saveUserName(loginprovider.user!.name ?? 'User'); 
       }
 
-    context.push('/dashboardscreen');
+    context.push('/curveddashboardscreen');
     } else {
       final error = loginprovider.errorMessage ?? "Login failed";
       ScaffoldMessenger.of(
@@ -530,6 +529,5 @@ class _LoginScreenState extends State<LoginScreen>
     }
   }
 }
-
 
 
