@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
-
-
+import 'package:go_router/go_router.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key, required this.showOnboarding});
-  
+
   final bool showOnboarding;
 
   @override
@@ -17,23 +16,17 @@ class _SplashScreenState extends State<SplashScreen> {
     super.initState();
     Future.delayed(const Duration(seconds: 2), () {
       if (widget.showOnboarding) {
-        Navigator.pushReplacementNamed(context, '/onboarding');
+        context.goNamed('/onboarding');
       } else {
-        Navigator.pushReplacementNamed(context, '/login');
+        context.goNamed('/login');
       }
     });
   }
+
   @override
   Widget build(BuildContext context) {
-    // Future.delayed(Duration(seconds: 3),(){
-    //   Navigator.pushReplacement(context, MaterialPageRoute(builder: (_)=>LoginScreen()));
-    // });
     return Scaffold(
-      body: Center(
-
-        child: Image.asset("assets/neplearnlogo.png"),
-
-      ),
+      body: Center(child: Image.asset("assets/neplearnlogo.png")),
     );
   }
 }
