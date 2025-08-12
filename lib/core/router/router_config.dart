@@ -5,79 +5,137 @@ import 'package:lms_mobile/view/auth/login_screen.dart';
 import 'package:lms_mobile/view/auth/signup_screen.dart';
 import 'package:lms_mobile/view/cart/cart_screen.dart';
 import 'package:lms_mobile/view/dashboard/dashboard.dart';
+import 'package:lms_mobile/view/home/home_screen.dart';
 import 'package:lms_mobile/view/library_screen.dart';
 import 'package:lms_mobile/view/mock_test_screen/quiz_game_screen.dart';
 import 'package:lms_mobile/view/onboarding/onboarding_screen.dart';
 import 'package:lms_mobile/view/onboarding/splash_screen.dart';
 import 'package:lms_mobile/view/profile/profile_screen.dart';
-
 import 'package:lms_mobile/view_model/auth_view_model.dart';
 
-late GoRouter router;
-final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>();
+class AppRouter {
+  static late final GoRouter router;
+  static final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>();
 
-void configureRouter(AuthProvider authProvider) {
-  router = GoRouter(
-    navigatorKey: rootNavigatorKey,
-    initialLocation: '/',
-    refreshListenable: authProvider,
-    redirect: (context, state) async {
-      final isLoggedIn = authProvider.user != null && !authProvider.isLoading;
-      final currentPath = state.uri.path;
+  static void configure(AuthProvider authProvider) {
+    router = GoRouter(
+      navigatorKey: rootNavigatorKey,
+      initialLocation: '/splash',
+      debugLogDiagnostics: true,
+      refreshListenable: authProvider,
+      redirect: (BuildContext context, GoRouterState state) async {
+        final isLoggedIn = authProvider.user != null;
+        final isOnboardingSeen = await SharedPreferenceServices.isOnboardingSeen();
+        final currentPath = state.uri.path;
 
-      final hasSeenOnboarding =
-          await SharedPreferenceServices.isOnboardingSeen();
+        debugPrint('''
+Router Debug:
+- Current path: $currentPath
+- Logged in: $isLoggedIn
+- Onboarding seen: $isOnboardingSeen
+''');
 
-      print(
-        'Redirect check -> path: $currentPath, loggedIn: $isLoggedIn, seenOnboarding: $hasSeenOnboarding',
-      );
+        // Handle splash screen redirection
+        if (currentPath == '/splash') {
+          if (!isOnboardingSeen) return '/onboarding';
+          return isLoggedIn ? '/dashboard' : '/login';
+        }
 
-      // 1. Onboarding not seen → always go there first
-      if (!hasSeenOnboarding && currentPath != '/onboarding') {
-        return '/onboarding';
-      }
+        // Handle onboarding
+        if (!isOnboardingSeen && currentPath != '/onboarding') {
+          return '/onboarding';
+        }
 
-      // 2. Not logged in → only allow login, signup, onboarding, splash
-      if (!isLoggedIn &&
-          ![
-            '/login',
-            '/signup',
-            '/onboarding',
-            '/splash',
-          ].contains(currentPath)) {
-        return '/login';
-      }
+        // Handle authentication
+        if (!isLoggedIn) {
+          if (!['/login', '/signup', '/onboarding'].contains(currentPath)) {
+            return '/login';
+          }
+        } else {
+          if (['/login', '/signup', '/onboarding'].contains(currentPath)) {
+            return '/dashboard';
+          }
+        }
 
-      // 3. Logged in → block access to login, signup, onboarding
-      if (isLoggedIn &&
-          ['/login', '/signup', '/onboarding'].contains(currentPath)) {
-        return '/dashboard';
-      }
+        return null;
+      },
+      routes: [
+        // Public routes
+        GoRoute(
+          path: '/splash',
+          name: 'splash',
+          builder: (context, state) => SplashScreen(showOnboarding: true),
+        ),
+        GoRoute(
+          path: '/onboarding',
+          name: 'onboarding',
+          builder: (context, state) => const OnboardingScreen(),
+        ),
+        GoRoute(
+          path: '/login',
+          name: 'login',
+          builder: (context, state) => const LoginScreen(),
+        ),
+        GoRoute(
+          path: '/signup',
+          name: 'signup',
+          builder: (context, state) => const SignupScreen(),
+        ),
 
-      return null; // no redirect needed
-    },
-    errorBuilder: (context, state) {
-      return Scaffold(body: Center(child: Text("Error: ${state.error}")));
-    },
-    routes: [
-      GoRoute(
-        path: '/onboarding',
-        builder: (context, state) => const OnboardingScreen(),
+        // Protected routes
+        GoRoute(
+          path: '/dashboard',
+          name: 'dashboard',
+          builder: (context, state) => CurvedDashboardScreen(),
+          routes: [
+             GoRoute(
+              path: 'home',
+              name: 'home',
+              builder: (context, state) => const HomeScreen(),
+            ),
+            GoRoute(
+              path: 'library',
+              name: 'library',
+              builder: (context, state) => const LibraryScreen(),
+            ),
+            GoRoute(
+              path: 'cart',
+              name: 'cart',
+              builder: (context, state) =>  CartScreen(),
+            ),
+            GoRoute(
+              path: 'quizgame',
+              name: 'quizgame',
+              builder: (context, state) => const QuizGame(),
+            ),
+            GoRoute(
+              path: 'profile',
+              name: 'profile',
+              builder: (context, state) => const ProfileScreen(),
+            ),
+          ],
+        ),
+      ],
+      errorBuilder: (context, state) => Scaffold(
+        body: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Icon(Icons.error_outline, size: 64, color: Colors.red),
+              const SizedBox(height: 16),
+              Text(
+                'Route not found: ${state.uri.path}',
+                style: const TextStyle(fontSize: 18),
+              ),
+              const SizedBox(height: 16),
+              ElevatedButton(
+                onPressed: () => context.go('/login'),
+                child: const Text('Go to login'),
+              ),
+            ],
+          ),
+        ),
       ),
-      GoRoute(
-        path: '/splash',
-        builder: (context, state) => SplashScreen(showOnboarding: true),
-      ),
-      GoRoute(path: '/login', builder: (context, state) => LoginScreen()),
-      GoRoute(path: '/signup', builder: (context, state) => SignupScreen()),
-      GoRoute(
-        path: '/dashboard',
-        builder: (context, state) => CurvedDashboardScreen(),
-      ),
-      GoRoute(path: '/library', builder: (context, state) => LibraryScreen()),
-      GoRoute(path: '/cart', builder: (context, state) => CartScreen()),
-      GoRoute(path: '/quizgame', builder: (context, state) => QuizGame()),
-      GoRoute(path: '/profile', builder: (context, state) => ProfileScreen()),
-    ],
-  );
+    );
+  }
 }

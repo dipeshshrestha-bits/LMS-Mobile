@@ -520,7 +520,7 @@ class _LoginScreenState extends State<LoginScreen>
         await userRepository.saveUserName(loginprovider.user!.name ?? 'User'); 
       }
 
-    context.push('/curveddashboardscreen');
+    context.push('/dashboard');
     } else {
       final error = loginprovider.errorMessage ?? "Login failed";
       ScaffoldMessenger.of(

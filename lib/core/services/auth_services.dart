@@ -6,6 +6,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 class AuthServices {
   final String baseUrl = "https://lms.neptechpal.com.np/api";
 
+  
+
   Future<LoginResponseModel> login(String email, String password) async {
     final response = await http.post(
       Uri.parse('$baseUrl/auth/login'),
@@ -23,6 +25,11 @@ class AuthServices {
     } else {
       throw Exception(json['message'] ?? 'Login failed');
     }
+  }
+
+  Future<void> logOut() async {
+    SharedPreferences prefs  = await SharedPreferences.getInstance();
+    await prefs.clear();
   }
 } 
  

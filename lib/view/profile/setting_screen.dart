@@ -6,7 +6,6 @@ import 'package:lms_mobile/view/profile/blocked_screen.dart';
 import 'package:lms_mobile/view/profile/change_password_screen.dart';
 import 'package:lms_mobile/view/profile/widget/setting_listtile_widget.dart';
 
-
 class SettingScreen extends StatefulWidget {
   const SettingScreen({super.key});
 
@@ -25,11 +24,11 @@ class _SettingScreenState extends State<SettingScreen>
   void initState() {
     super.initState();
     _slideController = AnimationController(
-      duration: Duration(milliseconds: 800),
+      duration: const Duration(milliseconds: 800),
       vsync: this,
     );
     _slideAnimation = Tween<Offset>(
-      begin: Offset(0, 0.3),
+      begin: const Offset(0, 0.3),
       end: Offset.zero,
     ).animate(
       CurvedAnimation(parent: _slideController, curve: Curves.easeOutCubic),
@@ -53,13 +52,42 @@ class _SettingScreenState extends State<SettingScreen>
   }
 
   void _startAnimations() async {
-    await Future.delayed(Duration(milliseconds: 200));
+    await Future.delayed(const Duration(milliseconds: 200));
     _slideController.forward();
     
     for (int i = 0; i < _itemControllers.length; i++) {
-      await Future.delayed(Duration(milliseconds: 100));
+      await Future.delayed(const Duration(milliseconds: 100));
       _itemControllers[i].forward();
     }
+  }
+
+  Future<void> _handleLogout() async {
+    final shouldLogout = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text("Logout"),
+        content: const Text("Are you sure you want to logout?"),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text("Cancel"),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text(
+              "Logout",
+              style: TextStyle(color: Colors.red),
+            ),
+          ),
+        ],
+      ),
+    ) ?? false;
+
+   if (shouldLogout && mounted) {
+    final authServices = AuthServices(); // Create instance of AuthServices
+    await authServices.logOut(); // Use the logout method from AuthServices
+    context.go('/login');
+  }
   }
 
   @override
@@ -71,92 +99,13 @@ class _SettingScreenState extends State<SettingScreen>
     super.dispose();
   }
 
-  void _showDeleteDialog() {
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
-          ),
-          contentPadding: EdgeInsets.all(24),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                padding: EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: Colors.red.withOpacity(0.1),
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  Icons.warning_amber_rounded,
-                  color: Colors.red[400],
-                  size: 32,
-                ),
-              ),
-              SizedBox(height: 20),
-              Text(
-                "Logout Account",
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.grey[800],
-                ),
-              ),
-              SizedBox(height: 12),
-              Text(
-                "Are you sure you want to logout your account? ",
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: Colors.grey[600],
-                  fontSize: 14,
-                  height: 1.4,
-                ),
-              ),
-              SizedBox(height: 24),
-              Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: () => Navigator.of(context).pop(),
-                      style: OutlinedButton.styleFrom(
-                        padding: EdgeInsets.symmetric(vertical: 12),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        side: BorderSide(color: Colors.grey[300]!),
-                      ),
-                      child: Text(
-                        "Cancel",
-                        style: TextStyle(
-                          color: Colors.grey[700],
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ),
-                  SizedBox(width: 12),
-            
-                ],
-              ),
-            ],
-          ),
-        );
-      },
-    );
-  }
-
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.grey[50],
       body: CustomScrollView(
-        physics: BouncingScrollPhysics(),
+        physics: const BouncingScrollPhysics(),
         slivers: [
-          // Modern App Bar
           SliverAppBar(
             expandedHeight: 120,
             floating: false,
@@ -176,7 +125,7 @@ class _SettingScreenState extends State<SettingScreen>
                   ),
                 ),
               ),
-              title: Text(
+              title: const Text(
                 "Settings",
                 style: TextStyle(
                   color: Colors.white,
@@ -187,24 +136,24 @@ class _SettingScreenState extends State<SettingScreen>
               centerTitle: true,
             ),
             leading: Container(
-              margin: EdgeInsets.all(8),
+              margin: const EdgeInsets.all(8),
               decoration: BoxDecoration(
                 color: Colors.white.withOpacity(0.2),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: Colors.white.withOpacity(0.3)),
               ),
               child: IconButton(
-                icon: Icon(Icons.arrow_back_ios_new, color: Colors.white, size: 18),
+                icon: const Icon(Icons.arrow_back_ios_new, color: Colors.white, size: 18),
                 onPressed: () {
                   Navigator.pushReplacement(
                     context,
                     PageRouteBuilder(
                       pageBuilder: (context, animation, secondaryAnimation) =>
-                          CurvedDashboardScreen(),
+                           CurvedDashboardScreen(),
                       transitionsBuilder: (context, animation, secondaryAnimation, child) {
                         return SlideTransition(
                           position: Tween<Offset>(
-                            begin: Offset(-1.0, 0.0),
+                            begin: const Offset(-1.0, 0.0),
                             end: Offset.zero,
                           ).animate(animation),
                           child: child,
@@ -217,18 +166,17 @@ class _SettingScreenState extends State<SettingScreen>
             ),
           ),
 
-          // Settings Content
           SliverToBoxAdapter(
             child: SlideTransition(
               position: _slideAnimation,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(height: 20),
+                  const SizedBox(height: 20),
                   
                   // Account Section
                   Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
                     child: Text(
                       "Account Settings",
                       style: TextStyle(
@@ -240,7 +188,7 @@ class _SettingScreenState extends State<SettingScreen>
                     ),
                   ),
 
-                  AnimationBuilder(
+                  AnimatedBuilder(
                     animation: _itemAnimations[0],
                     builder: (context, child) {
                       final clampedValue = _itemAnimations[0].value.clamp(0.0, 1.0);
@@ -254,11 +202,11 @@ class _SettingScreenState extends State<SettingScreen>
                                 context,
                                 PageRouteBuilder(
                                   pageBuilder: (context, animation, secondaryAnimation) =>
-                                      ChangePasswordScreen(),
+                                      const ChangePasswordScreen(),
                                   transitionsBuilder: (context, animation, secondaryAnimation, child) {
                                     return SlideTransition(
                                       position: Tween<Offset>(
-                                        begin: Offset(1.0, 0.0),
+                                        begin: const Offset(1.0, 0.0),
                                         end: Offset.zero,
                                       ).animate(animation),
                                       child: child,
@@ -277,7 +225,7 @@ class _SettingScreenState extends State<SettingScreen>
                     },
                   ),
 
-                  AnimationBuilder(
+                  AnimatedBuilder(
                     animation: _itemAnimations[1],
                     builder: (context, child) {
                       final clampedValue = _itemAnimations[1].value.clamp(0.0, 1.0);
@@ -291,7 +239,7 @@ class _SettingScreenState extends State<SettingScreen>
                                 context,
                                 PageRouteBuilder(
                                   pageBuilder: (context, animation, secondaryAnimation) =>
-                                      BlockedScreen(),
+                                      const BlockedScreen(),
                                   transitionsBuilder: (context, animation, secondaryAnimation, child) {
                                     return FadeTransition(opacity: animation, child: child);
                                   },
@@ -308,11 +256,11 @@ class _SettingScreenState extends State<SettingScreen>
                     },
                   ),
 
-                  SizedBox(height: 20),
+                  const SizedBox(height: 20),
 
                   // Legal Section
                   Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
                     child: Text(
                       "Legal & Privacy",
                       style: TextStyle(
@@ -324,7 +272,7 @@ class _SettingScreenState extends State<SettingScreen>
                     ),
                   ),
 
-                  AnimationBuilder(
+                  AnimatedBuilder(
                     animation: _itemAnimations[2],
                     builder: (context, child) {
                       final clampedValue = _itemAnimations[2].value.clamp(0.0, 1.0);
@@ -346,7 +294,7 @@ class _SettingScreenState extends State<SettingScreen>
                     },
                   ),
 
-                  AnimationBuilder(
+                  AnimatedBuilder(
                     animation: _itemAnimations[3],
                     builder: (context, child) {
                       final clampedValue = _itemAnimations[3].value.clamp(0.0, 1.0);
@@ -368,11 +316,11 @@ class _SettingScreenState extends State<SettingScreen>
                     },
                   ),
 
-                  SizedBox(height: 20),
+                  const SizedBox(height: 20),
 
                   // Danger Zone
                   Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
                     child: Text(
                       "Logout Zone",
                       style: TextStyle(
@@ -384,83 +332,34 @@ class _SettingScreenState extends State<SettingScreen>
                     ),
                   ),
                  
-                 
-                 AnimationBuilder(
-  animation: _itemAnimations[4],
-  builder: (context, child) {
-    final clampedValue = _itemAnimations[4].value.clamp(0.0, 1.0);
-    return Transform.translate(
-      offset: Offset(0, (1 - clampedValue) * 50),
-      child: Opacity(
-        opacity: clampedValue,
-        child: SettingListtileWidget(
-          onPress: () {
-            showDialog(
-              context: context,
-              builder: (context) => AlertDialog(
-                title: Text("Logout"),
-                content: Text("Are you sure you want to logout?"),
-                actions: [
-                  TextButton(
-                    onPressed: () {
-                      Navigator.of(context).pop(); // Close dialog
+                  AnimatedBuilder(
+                    animation: _itemAnimations[4],
+                    builder: (context, child) {
+                      final clampedValue = _itemAnimations[4].value.clamp(0.0, 1.0);
+                      return Transform.translate(
+                        offset: Offset(0, (1 - clampedValue) * 50),
+                        child: Opacity(
+                          opacity: clampedValue,
+                          child: SettingListtileWidget(
+                            onPress: _handleLogout,
+                            title: "Log Out",
+                            subtitle: "Sign out of your account",
+                            icon: Icons.logout,
+                            iconColor: Colors.red,
+                            isDangerous: true,
+                          ),
+                        ),
+                      );
                     },
-                    child: Text("Cancel"),
                   ),
-                  TextButton(
-                    onPressed: () async {
-                      Navigator.of(context).pop(); // Close dialog
-                      await AuthUtils.logOut(); // Clear token
-                      context.push('/login'); // Redirect
-                    },
-                    child: Text(
-                      "Logout",
-                      style: TextStyle(color: Colors.red),
-                    ),
-                  ),
-                ],
-              ),
-            );
-          },
-          title: "LogOut Account",
-          subtitle: "Your account has been logouted",
-          icon: Icons.delete_outline,
-          iconColor: Colors.red,
-          isDangerous: true,
-        ),
-      ),
-    );
-  },
-),
 
-
-                  SizedBox(height: 40),
+                  const SizedBox(height: 40),
                 ],
               ),
             ),
           ),
         ],
       ),
-    );
-  }
-}
-
-// Helper widget for animations
-class AnimationBuilder extends StatelessWidget {
-  final Animation<double> animation;
-  final Widget Function(BuildContext, Widget?) builder;
-
-  const AnimationBuilder({
-    Key? key,
-    required this.animation,
-    required this.builder,
-  }) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: animation,
-      builder: builder,
     );
   }
 }

@@ -4,6 +4,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 class SharedPreferenceServices {
   static const String onboardingKey = 'onboarding_completed';
 
+   static Future<void> init() async {
+    final _prefs = await SharedPreferences.getInstance();
+  }
+
   // Set onboarding as completed
   static Future<void> setOnboardingSeen() async {
     final prefs = await SharedPreferences.getInstance();

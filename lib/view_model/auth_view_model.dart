@@ -48,7 +48,8 @@ class AuthProvider with ChangeNotifier {
         final prefs = await SharedPreferences.getInstance();
 
         if (_token != null) await prefs.setString('token', _token!);
-        if (_user != null) await prefs.setString('user', jsonEncode(_user!.toJson()));
+        if (_user != null)
+          await prefs.setString('user', jsonEncode(_user!.toJson()));
 
         _isLoading = false;
         notifyListeners();
@@ -89,6 +90,63 @@ class AuthProvider with ChangeNotifier {
     await prefs.remove('user');
     notifyListeners();
   }
+  Future<void> registerUser({
+    required String fullName,
+    required String email,
+    required String password,
+    required String phoneNumber,
+    required String confirmPassword
+  }) async {
+    _isLoading = true;
+    _errorMessage = null;
+    notifyListeners();
 
-  Future<void> registerUser({required String fullName, required String email, required String password, required String phoneNumber}) async {}
+    try {
+      final response = await http.post(
+        Uri.parse("$_baseUrl/register"),
+        headers: {
+          "Accept": "application/json",
+          "Content-Type": "application/json",
+        },
+        body: jsonEncode({
+          "name": fullName,
+          "email": email,
+          "password": password,
+          "cPassword":confirmPassword,
+          "phone": phoneNumber,
+        }),
+      );
+
+      final data = jsonDecode(response.body);
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        if (data['status'] == true) {
+          // Handle successful registration
+          final loginResponse = LoginResponseModel.fromJson(data);
+          
+          _user = loginResponse.data?.user;
+          _token = loginResponse.data?.token;
+
+          final prefs = await SharedPreferences.getInstance();
+          if (_token != null) await prefs.setString('token', _token!);
+          if (_user != null) await prefs.setString('user', jsonEncode(_user!.toJson()));
+
+          _isLoading = false;
+          notifyListeners();
+        } else {
+          _errorMessage = data["message"] ?? "Registration failed";
+          _isLoading = false;
+          notifyListeners();
+        }
+      } else {
+        _errorMessage = data["message"] ?? "Registration failed";
+        _isLoading = false;
+        notifyListeners();
+      }
+    } catch (e) {
+      _errorMessage = "An error occurred: ${e.toString()}";
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
 }

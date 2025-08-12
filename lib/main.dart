@@ -6,41 +6,34 @@ import 'package:provider/provider.dart';
 import 'package:lms_mobile/view_model/course_view_model.dart';
 import 'package:lms_mobile/repository/mock_test_respostory.dart';
 
-
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  
+  // Initialize services
+  await SharedPreferenceServices.init();
+  
+  final authProvider = AuthProvider();
+  await authProvider.loadUserFromPrefs();
 
-  bool showOnboarding = !(await SharedPreferenceServices.isOnboardingSeen());
+  // Configure router
+  AppRouter.configure(authProvider);
 
-  final loginProvider = AuthProvider(); 
-  final userProvider = AuthProvider();
-  await loginProvider.loadUserFromPrefs(); 
-
-  configureRouter(userProvider);
-  runApp(MyApp(showOnboarding: showOnboarding, loginProvider: loginProvider));
+  runApp(MyApp(authProvider: authProvider));
 }
 
 class MyApp extends StatelessWidget {
-  final bool showOnboarding;
-  final AuthProvider loginProvider;
+  final AuthProvider authProvider;
 
-  const MyApp({
-    super.key,
-    required this.showOnboarding,
-    required this.loginProvider,
-  });
+  const MyApp({super.key, required this.authProvider});
 
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider<AuthProvider>.value(value: loginProvider),
+        ChangeNotifierProvider.value(value: authProvider),
         ChangeNotifierProvider(create: (_) => CourseProvider()),
-        ChangeNotifierProvider(create: (_) => QuizProvider()),
         ChangeNotifierProvider(
-          create:
-              (_) => AuthProvider(
-              ),
+          create: (_) => QuizProvider(),
         ),
       ],
       child: MaterialApp.router(
@@ -48,9 +41,9 @@ class MyApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+          useMaterial3: true,
         ),
-        
-        routerConfig: router,
+        routerConfig: AppRouter.router,
       ),
     );
   }
