@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:lms_mobile/view/profile/widget/edit_profile_widget.dart';
+import 'package:lms_mobile/view_model/auth_view_model.dart';
+import 'package:provider/provider.dart';
 
 class EditProfileScreen extends StatefulWidget {
   const EditProfileScreen({super.key});
@@ -50,8 +52,10 @@ class _EditProfileScreenState extends State<EditProfileScreen>
 
     // Initialize with current data
     // _nameController.text = ${userProfile?.name ?? 'User'}'.toUpperCase(), 
-      _nameController.text="SamirBhadurThapa";  
-    _emailController.text = "bahadurthapaSamir@gmail.com";
+      _nameController.text="";  
+    _emailController.text = ""; 
+    _phoneController.text=""; 
+  
 
     _startAnimations();
   }
@@ -157,7 +161,10 @@ class _EditProfileScreenState extends State<EditProfileScreen>
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) { 
+      final userProvider = Provider.of<AuthProvider>(context);
+    final userName = userProvider.user?.name;
+    final email = userProvider.user?.email;
     return Scaffold(
       backgroundColor: Colors.grey[50],
       body: CustomScrollView(
@@ -341,69 +348,81 @@ class _EditProfileScreenState extends State<EditProfileScreen>
                       ),
                       SizedBox(height: 10),
 
-                      EditProfileWidget(
-                        label: "Full Name",
-                        hintText: "Enter your full name",
-                        keyboardType: TextInputType.text,
-                        prefixIcon: Icons.person_outline,
-                        controller: _nameController,
-                        isRequired: true,
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'Please enter your name';
-                          }
-                          return null;
-                        },
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: EditProfileWidget(
+                          label: "Full Name",
+                        hintText:  '${userName != null && userName.isNotEmpty ? userName : 'User'}',
+                          keyboardType: TextInputType.text,
+                          prefixIcon: Icons.person_outline,
+                          controller: _nameController,
+                          isRequired: true,
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return 'Please enter your name';
+                            }
+                            return null;
+                          },
+                        ),
                       ),
 
-                      EditProfileWidget(
-                        label: "Email Address",
-                        hintText: "Enter your email address",
-                        keyboardType: TextInputType.emailAddress,
-                        prefixIcon: Icons.email_outlined,
-                        controller: _emailController,
-                        isRequired: true,
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'Please enter your email';
-                          }
-                          if (!RegExp(
-                            r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
-                          ).hasMatch(value)) {
-                            return 'Please enter a valid email';
-                          }
-                          return null;
-                        },
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: EditProfileWidget(
+                          label: "Email Address",
+                          hintText:  '${email != null && email.isNotEmpty ? email : 'User'}',
+                          keyboardType: TextInputType.emailAddress,
+                          prefixIcon: Icons.email_outlined,
+                          controller: _emailController,
+                          isRequired: true,
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return 'Please enter your email';
+                            }
+                            if (!RegExp(
+                              r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
+                            ).hasMatch(value)) {
+                              return 'Please enter a valid email';
+                            }
+                            return null;
+                          },
+                        ),
                       ),
 
-                      EditProfileWidget(
-                        label: "Phone Number",
-                        hintText: "Enter your phone number",
-                        keyboardType: TextInputType.phone,
-                        prefixIcon: Icons.phone_outlined,
-                        controller: _phoneController,
-                        isRequired: true,
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'Please enter your phone number';
-                          }
-                          return null;
-                        },
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: EditProfileWidget(
+                          label: "Phone Number",
+                          hintText: 'Enter Your Phone Number',
+                          keyboardType: TextInputType.phone,
+                          prefixIcon: Icons.phone_outlined,
+                          controller: _phoneController,
+                          isRequired: true,
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return 'Please enter your phone number';
+                            }
+                            return null;
+                          },
+                        ),
                       ),
 
-                      EditProfileWidget(
-                        label: "Province",
-                        hintText: "Enter your province",
-                        keyboardType: TextInputType.text,
-                        prefixIcon: Icons.location_on_outlined,
-                        controller: _provinceController,
-                        isRequired: true,
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'Please enter your province';
-                          }
-                          return null;
-                        },
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: EditProfileWidget(
+                          label: "Province",
+                          hintText: "Enter your province",
+                          keyboardType: TextInputType.text,
+                          prefixIcon: Icons.location_on_outlined,
+                          controller: _provinceController,
+                          isRequired: true,
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return 'Please enter your province';
+                            }
+                            return null;
+                          },
+                        ),
                       ),
 
                       SizedBox(height: 40),

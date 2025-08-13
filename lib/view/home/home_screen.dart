@@ -72,7 +72,7 @@ class _HomeScreenState extends State<HomeScreen> {
       final data = await ApiService.fetchCategories();
       if (mounted) {
         setState(() {
-          // categories = data;
+          categories = data; // FIXED: Uncommented this line
           isLoadingCategories = false;
         });
       }
