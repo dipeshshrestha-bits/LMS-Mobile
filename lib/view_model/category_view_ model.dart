@@ -2,41 +2,86 @@
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/model/course_category.dart';
 
-
 class CategoryViewModel extends ChangeNotifier {
   bool _isLoading = true;
-  late CategoryConfig _config;
+  CategoryConfig? _config;
   List<CategoryItem> _allItems = [];
   List<CategoryItem> _popularItems = [];
   List<CategoryItem> _newItems = [];
+  bool _disposed = false; // Add disposal flag
 
   bool get isLoading => _isLoading;
-  CategoryConfig get config => _config;
+  CategoryConfig get config => _config ?? _getDefaultConfig();
   List<CategoryItem> get allItems => _allItems;
   List<CategoryItem> get popularItems => _popularItems;
   List<CategoryItem> get newItems => _newItems;
 
   void initialize(CategoryType categoryType) {
+    if (_disposed) return; // Check disposal
+    
     _config = _getCategoryConfig(categoryType);
+    
+    // Set initial state immediately
+    _isLoading = true;
+    _safeNotifyListeners();
+    
+    // Then load data asynchronously
     loadItems(categoryType);
   }
 
   Future<void> loadItems(CategoryType categoryType) async {
+    if (_disposed) return; // Check disposal
+    
     _isLoading = true;
-    notifyListeners();
+    _safeNotifyListeners(); // Safe notification
 
     await Future.delayed(const Duration(seconds: 2));
+    
+    if (_disposed) return; // Check disposal after async operation
     
     _allItems = _getCategoryData(categoryType);
     _popularItems = _allItems.where((item) => item.rating >= 4.5).toList();
     _newItems = _allItems.where((item) => item.isNew).toList();
     
     _isLoading = false;
-    notifyListeners();
+    _safeNotifyListeners(); // Safe notification
   }
 
   Future<void> onRefresh(CategoryType categoryType) async {
+    if (_disposed) return; // Check disposal
     await loadItems(categoryType);
+  }
+
+  // Add method to change category
+  Future<void> changeCategory(CategoryType newCategoryType) async {
+    if (_disposed) return;
+    _config = _getCategoryConfig(newCategoryType);
+    await loadItems(newCategoryType);
+  }
+
+  // Safe notifyListeners method
+  void _safeNotifyListeners() {
+    if (!_disposed && hasListeners) {
+      notifyListeners();
+    }
+  }
+
+  // Add default config method
+  CategoryConfig _getDefaultConfig() {
+    return CategoryConfig(
+      name: 'Courses',
+      countLabel: 'students',
+      defaultIcon: Icons.school,
+      primaryColor: const Color(0xFF2196F3),
+      emptyStateMessage: 'No courses found',
+      loadingMessage: 'Loading courses...',
+    );
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
   }
 
   CategoryConfig _getCategoryConfig(CategoryType type) {
