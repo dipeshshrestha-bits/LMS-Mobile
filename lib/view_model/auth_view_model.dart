@@ -134,7 +134,7 @@ class AuthProvider with ChangeNotifier {
           "name": fullName,
           "email": email,
           "password": password,
-          "cPassword":confirmPassword,
+          "confirmpassword":confirmPassword,
           "phone": phoneNumber,
         }),
       );
