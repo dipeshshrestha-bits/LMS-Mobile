@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
+import 'package:lms_mobile/core/services/shared_preference_services.dart';
 import 'package:lms_mobile/view/auth/login_response.dart';
 // import 'package:lms_mobile/view/auth/login_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -169,5 +170,9 @@ class AuthProvider with ChangeNotifier {
       _isLoading = false;
       notifyListeners();
     }
+  }
+
+  Future <bool> get hasSeenOnboarding async {
+    return await SharedPreferenceServices.isOnboardingSeen();
   }
 }
