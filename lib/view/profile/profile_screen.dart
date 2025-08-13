@@ -5,9 +5,8 @@ import 'package:lms_mobile/view/profile/setting_screen.dart';
 import 'package:lms_mobile/view_model/auth_view_model.dart';
 import 'package:provider/provider.dart';
 
-
-class ProfileScreen extends StatefulWidget { 
- final User?user;
+class ProfileScreen extends StatefulWidget {
+  final User? user;
   const ProfileScreen({super.key, this.user});
 
   @override
@@ -73,16 +72,21 @@ class _ProfileScreenState extends State<ProfileScreen>
   }
 
   @override
-  Widget build(BuildContext context) { 
+  Widget build(BuildContext context) {
     final userProvider = Provider.of<AuthProvider>(context);
     final userName = userProvider.user?.name;
+    final email = userProvider.user?.email;
     return Scaffold(
       body: Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Colors.indigo.shade400, Colors.blue.shade500, Colors.indigo.shade600],
+            colors: [
+              Colors.indigo.shade400,
+              Colors.blue.shade500,
+              Colors.indigo.shade600,
+            ],
             stops: [0.0, 0.4, 4.0],
           ),
         ),
@@ -232,7 +236,8 @@ class _ProfileScreenState extends State<ProfileScreen>
                                 colors: [Colors.white, Colors.white70],
                               ).createShader(bounds),
                           child: Text(
-                             'Welcome, \n${userName != null && userName.isNotEmpty ? userName : 'User'}'.toUpperCase(),
+                            '${userName != null && userName.isNotEmpty ? userName : 'User'}'
+                                .toUpperCase(),
                             style: TextStyle(
                               fontWeight: FontWeight.w800,
                               fontSize: 26,
@@ -266,11 +271,10 @@ class _ProfileScreenState extends State<ProfileScreen>
                               ),
                               SizedBox(width: 8),
                               Text(
-                                "bahadurthapaSamir@gmail.com",
+                                '${email != null && email.isNotEmpty ? email : 'email'}',
                                 style: TextStyle(
-                                  color: Colors.white70,
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w500,
+                                  fontSize: 20,
+                                  color: Colors.white,
                                 ),
                               ),
                             ],
