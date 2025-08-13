@@ -33,7 +33,6 @@ class _SettingListtileWidgetState extends State<SettingListtileWidget>
     with SingleTickerProviderStateMixin {
   late AnimationController _animationController;
   late Animation<double> _scaleAnimation;
-  // ignore: unused_field
   bool _isPressed = false;
 
   @override
@@ -94,7 +93,6 @@ class _SettingListtileWidgetState extends State<SettingListtileWidget>
                 padding: const EdgeInsets.all(16),
                 child: Row(
                   children: [
-                    // Icon Container
                     Container(
                       padding: EdgeInsets.all(12),
                       decoration: BoxDecoration(
@@ -118,8 +116,6 @@ class _SettingListtileWidgetState extends State<SettingListtileWidget>
                     ),
                     
                     SizedBox(width: 16),
-                    
-                    // Title and Subtitle
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -147,8 +143,6 @@ class _SettingListtileWidgetState extends State<SettingListtileWidget>
                         ],
                       ),
                     ),
-                    
-                    // Trailing Widget
                     if (widget.customTrailing != null)
                       widget.customTrailing!
                     else if (widget.isEndIcon)

@@ -51,8 +51,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> _loadData() async {
     try {
-      // Load all data concurrently
-      // ignore: unused_local_variable
       final futures = await Future.wait([
         _loadCategories(),
         _loadDemandCourses(),
@@ -72,7 +70,7 @@ class _HomeScreenState extends State<HomeScreen> {
       final data = await ApiService.fetchCategories();
       if (mounted) {
         setState(() {
-          categories = data; // FIXED: Uncommented this line
+          categories = data; 
           isLoadingCategories = false;
         });
       }

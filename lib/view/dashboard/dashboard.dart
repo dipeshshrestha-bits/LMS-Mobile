@@ -11,10 +11,8 @@ class CurvedDashboardScreen extends StatefulWidget {
 }
 
 class _CurvedDashboardScreenState extends State<CurvedDashboardScreen> {
-  // Which tab is currently selected (0 = first tab, 1 = second tab, etc.)
   int currentIndex = 0;
 
-  // List of all screens/pages
   final List<Widget> pages = [
     HomeScreen(),
     LibraryScreen(),
@@ -23,7 +21,6 @@ class _CurvedDashboardScreenState extends State<CurvedDashboardScreen> {
     ProfileScreen(),
   ];
 
-  // List of tab names
   final List<String> tabNames = [
     'Home',
     'Library',
@@ -35,13 +32,8 @@ class _CurvedDashboardScreenState extends State<CurvedDashboardScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // Top bar with current page name
-    
-
-      // Main content - shows the current selected page
       body: pages[currentIndex],
 
-      // Bottom navigation bar
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: currentIndex,
         onTap: (index) {

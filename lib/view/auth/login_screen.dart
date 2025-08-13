@@ -507,7 +507,6 @@ class _LoginScreenState extends State<LoginScreen>
     final loginprovider = Provider.of<AuthProvider>(context, listen: false);
 
     setState(() {
-      // No need for _isLoading here, provider handles loading state
     });
 
     bool success = await loginprovider.login(

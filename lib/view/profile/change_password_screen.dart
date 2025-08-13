@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/core/services/auth_services.dart';
+
 class PasswordFormField extends StatefulWidget {
   final String label;
   final String hintText;
@@ -61,8 +62,6 @@ class _PasswordFormFieldState extends State<PasswordFormField>
     super.dispose();
   }
 
-
-
   Color _getStrengthColor(double strength) {
     if (strength <= 0.25) return Colors.red;
     if (strength <= 0.5) return Colors.orange;
@@ -81,10 +80,7 @@ class _PasswordFormFieldState extends State<PasswordFormField>
   Widget build(BuildContext context) {
     final strength =
         widget.showStrengthIndicator
-            ?
-
-            AuthUtils().getPasswordStrength(widget.controller.text)
-            //  _getPasswordStrength(widget.controller.text)
+            ? AuthUtils().getPasswordStrength(widget.controller.text)
             : 0.0;
 
     return Padding(
@@ -201,8 +197,6 @@ class _PasswordFormFieldState extends State<PasswordFormField>
                 ),
               ),
             ),
-
-            // Password Strength Indicator
             if (widget.showStrengthIndicator &&
                 widget.controller.text.isNotEmpty) ...[
               SizedBox(height: 8),
@@ -307,14 +301,12 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
         _isLoading = true;
       });
 
-      // Simulate API call
       await Future.delayed(Duration(seconds: 2));
 
       setState(() {
         _isLoading = false;
       });
 
-      // Show success dialog
       _showSuccessDialog();
     }
   }
@@ -390,9 +382,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
       body: CustomScrollView(
         physics: BouncingScrollPhysics(),
         slivers: [
-          // Modern App Bar
-          SliverAppBar( 
-            
+          SliverAppBar(
             expandedHeight: 190,
             floating: false,
             pinned: true,
@@ -490,7 +480,6 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
             ),
           ),
 
-          // Form Content
           SliverToBoxAdapter(
             child: SlideTransition(
               position: _slideAnimation,
@@ -609,8 +598,6 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
                       ),
 
                       SizedBox(height: 40),
-
-                      // Change Password Button
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 20),
                         child: Container(

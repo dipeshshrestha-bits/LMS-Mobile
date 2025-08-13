@@ -13,7 +13,6 @@ class BlockedScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
            SizedBox(height: 30,),
-            // Icon(Icons.arrow_back,color: Colors.indigo,size: 30,),
             IconButton(onPressed: (){
               Navigator.push(context, MaterialPageRoute(builder: (_)=>SettingScreen()));
             }, icon: Icon(Icons.arrow_back,color: Colors.indigo,size: 30,)),

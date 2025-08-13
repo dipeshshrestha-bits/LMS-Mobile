@@ -1,4 +1,3 @@
-// all_categories_screen.dart
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/model/course_category.dart';
 import 'package:lms_mobile/view_model/category_view_%20model.dart';
@@ -293,8 +292,6 @@ class _AllCatgoriesScreenState extends State<AllCatgoriesScreen>
                         ),
                         
                         const SizedBox(height: 8),
-                        
-                        // Instructor
                         Row(
                           children: [
                             Icon(Icons.person_outline, size: 16, color: Colors.grey[500]),
@@ -316,11 +313,8 @@ class _AllCatgoriesScreenState extends State<AllCatgoriesScreen>
               ),
               
               const SizedBox(height: 16),
-              
-              // Course details row
               Row(
                 children: [
-                  // Rating
                   Row(
                     children: [
                       const Icon(Icons.star, color: Colors.orange, size: 16),
@@ -336,8 +330,6 @@ class _AllCatgoriesScreenState extends State<AllCatgoriesScreen>
                   ),
                   
                   const SizedBox(width: 20),
-                  
-                  // Students count
                   Row(
                     children: [
                       Icon(Icons.people_outline, color: Colors.grey[500], size: 16),
@@ -353,8 +345,6 @@ class _AllCatgoriesScreenState extends State<AllCatgoriesScreen>
                   ),
                   
                   const Spacer(),
-                  
-                  // Duration and Level
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
@@ -394,8 +384,6 @@ class _AllCatgoriesScreenState extends State<AllCatgoriesScreen>
               ),
               
               const SizedBox(height: 16),
-              
-              // Action button
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
