@@ -9,7 +9,7 @@ class SharedPreferenceServices {
   }
 
   // Set onboarding as completed
-  static Future<void> setOnboardingSeen() async {
+  static Future<void> setOnboardingSeen(bool bool) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(onboardingKey, true);
   }
