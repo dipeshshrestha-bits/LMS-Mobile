@@ -58,7 +58,7 @@ class _SignupScreenState extends State<SignupScreen> {
             ),
           );
           Navigator.of(context).pushReplacement(
-            MaterialPageRoute(builder: (_) => const LoginScreen()),
+            MaterialPageRoute(builder: (_) => LoginScreen()),
           );
         }
       }
@@ -174,7 +174,7 @@ class _SignupScreenState extends State<SignupScreen> {
               ),
               const SizedBox(height: 16),
 
-              // Password
+              // // Password
               TextFormField(
                 controller: _passwordController,
                 decoration: InputDecoration(
@@ -247,6 +247,11 @@ class _SignupScreenState extends State<SignupScreen> {
               ),
               const SizedBox(height: 24),
 
+              Text("""By regestring , you are agreeing with our
+              Terms and Policy
+              """,style: TextStyle(color: Colors.black87,fontSize: 15,fontWeight: FontWeight.w100),),
+              SizedBox(height: 15,),
+
               // Sign Up Button
               SizedBox(
                 width: double.infinity,
@@ -269,7 +274,11 @@ class _SignupScreenState extends State<SignupScreen> {
                           ),
                 ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 0),
+
+              Text("OR",style: TextStyle(color: Colors.black,fontSize: 10,fontWeight: FontWeight.w100),),
+
+
 
               // Login Button
               TextButton(

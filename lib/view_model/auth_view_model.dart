@@ -133,7 +133,7 @@ class AuthProvider with ChangeNotifier {
           "name": fullName,
           "email": email,
           "password": password,
-          "cPassword":confirmPassword,
+          "confirmpassword":confirmPassword,
           "phone": phoneNumber,
         }),
       );
@@ -170,4 +170,6 @@ class AuthProvider with ChangeNotifier {
       notifyListeners();
     }
   }
+
+  void clearError() {}
 }
