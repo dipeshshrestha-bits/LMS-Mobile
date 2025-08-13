@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lms_mobile/core/services/auth_services.dart';
-import 'package:lms_mobile/view/dashboard/dashboard.dart';
-import 'package:lms_mobile/view/profile/blocked_screen.dart';
-import 'package:lms_mobile/view/profile/change_password_screen.dart';
 import 'package:lms_mobile/view/profile/widget/setting_listtile_widget.dart';
+import 'package:lms_mobile/view_model/auth_view_model.dart';
+import 'package:provider/provider.dart';
+
 
 class SettingScreen extends StatefulWidget {
   const SettingScreen({super.key});
@@ -23,10 +23,16 @@ class _SettingScreenState extends State<SettingScreen>
   @override
   void initState() {
     super.initState();
+    _initAnimations();
+    _startAnimations();
+  }
+
+  void _initAnimations() {
     _slideController = AnimationController(
       duration: const Duration(milliseconds: 800),
       vsync: this,
     );
+    
     _slideAnimation = Tween<Offset>(
       begin: const Offset(0, 0.3),
       end: Offset.zero,
@@ -34,7 +40,6 @@ class _SettingScreenState extends State<SettingScreen>
       CurvedAnimation(parent: _slideController, curve: Curves.easeOutCubic),
     );
 
-    // Initialize individual item animations
     _itemControllers = List.generate(5, (index) => 
       AnimationController(
         duration: Duration(milliseconds: 600 + (index * 100)),
@@ -47,8 +52,6 @@ class _SettingScreenState extends State<SettingScreen>
         CurvedAnimation(parent: controller, curve: Curves.elasticOut),
       )
     ).toList();
-
-    _startAnimations();
   }
 
   void _startAnimations() async {
@@ -83,11 +86,22 @@ class _SettingScreenState extends State<SettingScreen>
       ),
     ) ?? false;
 
-   if (shouldLogout && mounted) {
-    final authServices = AuthServices(); // Create instance of AuthServices
-    await authServices.logOut(); // Use the logout method from AuthServices
-    context.go('/login');
-  }
+    if (shouldLogout && mounted) {
+      final authProvider = Provider.of<AuthProvider>(context, listen: false);
+      try {
+        await authProvider.logout(authProvider);
+        if (mounted) {
+          // Use extra parameter to prevent redirect loops
+          context.go('/login', extra: 'fromLogout');
+        }
+      } catch (e) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('Logout failed: ${e.toString()}')),
+          );
+        }
+      }
+    }
   }
 
   @override
@@ -143,25 +157,11 @@ class _SettingScreenState extends State<SettingScreen>
                 border: Border.all(color: Colors.white.withOpacity(0.3)),
               ),
               child: IconButton(
-                icon: const Icon(Icons.arrow_back_ios_new, color: Colors.white, size: 18),
-                onPressed: () {
-                  Navigator.pushReplacement(
-                    context,
-                    PageRouteBuilder(
-                      pageBuilder: (context, animation, secondaryAnimation) =>
-                           CurvedDashboardScreen(),
-                      transitionsBuilder: (context, animation, secondaryAnimation, child) {
-                        return SlideTransition(
-                          position: Tween<Offset>(
-                            begin: const Offset(-1.0, 0.0),
-                            end: Offset.zero,
-                          ).animate(animation),
-                          child: child,
-                        );
-                      },
-                    ),
-                  );
-                },
+                icon: const Icon(Icons.arrow_back_ios_new, 
+                  color: Colors.white, 
+                  size: 18,
+                ),
+                onPressed: () => context.go('/dashboard'),
               ),
             ),
           ),
@@ -175,182 +175,57 @@ class _SettingScreenState extends State<SettingScreen>
                   const SizedBox(height: 20),
                   
                   // Account Section
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-                    child: Text(
-                      "Account Settings",
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w700,
-                        color: Colors.grey[800],
-                        letterSpacing: 0.3,
-                      ),
-                    ),
+                  _buildSectionHeader("Account Settings"),
+                  _buildAnimatedSettingItem(
+                    index: 0,
+                    title: "Change Password",
+                    subtitle: "Update your account password",
+                    icon: Icons.lock_outline,
+                    iconColor: Colors.indigo.shade400,
+                    onTap: () => context.push('/dashboard/profile/change-password'),
                   ),
-
-                  AnimatedBuilder(
-                    animation: _itemAnimations[0],
-                    builder: (context, child) {
-                      final clampedValue = _itemAnimations[0].value.clamp(0.0, 1.0);
-                      return Transform.translate(
-                        offset: Offset(0, (1 - clampedValue) * 50),
-                        child: Opacity(
-                          opacity: clampedValue,
-                          child: SettingListtileWidget(
-                            onPress: () {
-                              Navigator.push(
-                                context,
-                                PageRouteBuilder(
-                                  pageBuilder: (context, animation, secondaryAnimation) =>
-                                      const ChangePasswordScreen(),
-                                  transitionsBuilder: (context, animation, secondaryAnimation, child) {
-                                    return SlideTransition(
-                                      position: Tween<Offset>(
-                                        begin: const Offset(1.0, 0.0),
-                                        end: Offset.zero,
-                                      ).animate(animation),
-                                      child: child,
-                                    );
-                                  },
-                                ),
-                              );
-                            },
-                            title: "Change Password",
-                            subtitle: "Update your account password",
-                            icon: Icons.lock_outline,
-                            iconColor: Colors.indigo.shade400,
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-
-                  AnimatedBuilder(
-                    animation: _itemAnimations[1],
-                    builder: (context, child) {
-                      final clampedValue = _itemAnimations[1].value.clamp(0.0, 1.0);
-                      return Transform.translate(
-                        offset: Offset(0, (1 - clampedValue) * 50),
-                        child: Opacity(
-                          opacity: clampedValue,
-                          child: SettingListtileWidget(
-                            onPress: () {
-                              Navigator.push(
-                                context,
-                                PageRouteBuilder(
-                                  pageBuilder: (context, animation, secondaryAnimation) =>
-                                      const BlockedScreen(),
-                                  transitionsBuilder: (context, animation, secondaryAnimation, child) {
-                                    return FadeTransition(opacity: animation, child: child);
-                                  },
-                                ),
-                              );
-                            },
-                            title: "Blocked Accounts",
-                            subtitle: "Manage blocked users",
-                            icon: Icons.block_outlined,
-                            iconColor: Colors.blue.shade500,
-                          ),
-                        ),
-                      );
-                    },
+                  _buildAnimatedSettingItem(
+                    index: 1,
+                    title: "Blocked Accounts",
+                    subtitle: "Manage blocked users",
+                    icon: Icons.block_outlined,
+                    iconColor: Colors.blue.shade500,
+                    onTap: () => context.push('/dashboard/profile/blocked'),
                   ),
 
                   const SizedBox(height: 20),
 
                   // Legal Section
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-                    child: Text(
-                      "Legal & Privacy",
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w700,
-                        color: Colors.grey[800],
-                        letterSpacing: 0.3,
-                      ),
-                    ),
+                  _buildSectionHeader("Legal & Privacy"),
+                  _buildAnimatedSettingItem(
+                    index: 2,
+                    title: "Terms of Use",
+                    subtitle: "Read our terms and conditions",
+                    icon: Icons.description_outlined,
+                    iconColor: Colors.indigo.shade600,
+                    onTap: () {}, // Add your navigation here
                   ),
-
-                  AnimatedBuilder(
-                    animation: _itemAnimations[2],
-                    builder: (context, child) {
-                      final clampedValue = _itemAnimations[2].value.clamp(0.0, 1.0);
-                      return Transform.translate(
-                        offset: Offset(0, (1 - clampedValue) * 50),
-                        child: Opacity(
-                          opacity: clampedValue,
-                          child: SettingListtileWidget(
-                            onPress: () {
-                              // Handle Terms of Use
-                            },
-                            title: "Terms of Use",
-                            subtitle: "Read our terms and conditions",
-                            icon: Icons.description_outlined,
-                            iconColor: Colors.indigo.shade600,
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-
-                  AnimatedBuilder(
-                    animation: _itemAnimations[3],
-                    builder: (context, child) {
-                      final clampedValue = _itemAnimations[3].value.clamp(0.0, 1.0);
-                      return Transform.translate(
-                        offset: Offset(0, (1 - clampedValue) * 50),
-                        child: Opacity(
-                          opacity: clampedValue,
-                          child: SettingListtileWidget(
-                            onPress: () {
-                              // Handle Privacy Policy
-                            },
-                            title: "Privacy Policy",
-                            subtitle: "Learn how we protect your data",
-                            icon: Icons.privacy_tip_outlined,
-                            iconColor: Colors.indigo.shade400,
-                          ),
-                        ),
-                      );
-                    },
+                  _buildAnimatedSettingItem(
+                    index: 3,
+                    title: "Privacy Policy",
+                    subtitle: "Learn how we protect your data",
+                    icon: Icons.privacy_tip_outlined,
+                    iconColor: Colors.indigo.shade400,
+                    onTap: () {}, // Add your navigation here
                   ),
 
                   const SizedBox(height: 20),
 
-                  // Danger Zone
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-                    child: Text(
-                      "Logout Zone",
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w700,
-                        color: Colors.red[400],
-                        letterSpacing: 0.3,
-                      ),
-                    ),
-                  ),
-                 
-                  AnimatedBuilder(
-                    animation: _itemAnimations[4],
-                    builder: (context, child) {
-                      final clampedValue = _itemAnimations[4].value.clamp(0.0, 1.0);
-                      return Transform.translate(
-                        offset: Offset(0, (1 - clampedValue) * 50),
-                        child: Opacity(
-                          opacity: clampedValue,
-                          child: SettingListtileWidget(
-                            onPress: _handleLogout,
-                            title: "Log Out",
-                            subtitle: "Sign out of your account",
-                            icon: Icons.logout,
-                            iconColor: Colors.red,
-                            isDangerous: true,
-                          ),
-                        ),
-                      );
-                    },
+                  // Logout Zone
+                  _buildSectionHeader("Logout Zone", isDangerZone: true),
+                  _buildAnimatedSettingItem(
+                    index: 4,
+                    title: "Log Out",
+                    subtitle: "Sign out of your account",
+                    icon: Icons.logout,
+                    iconColor: Colors.red,
+                    isDangerous: true,
+                    onTap: _handleLogout,
                   ),
 
                   const SizedBox(height: 40),
@@ -360,6 +235,52 @@ class _SettingScreenState extends State<SettingScreen>
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildSectionHeader(String title, {bool isDangerZone = false}) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+      child: Text(
+        title,
+        style: TextStyle(
+          fontSize: 18,
+          fontWeight: FontWeight.w700,
+          color: isDangerZone ? Colors.red[400] : Colors.grey[800],
+          letterSpacing: 0.3,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildAnimatedSettingItem({
+    required int index,
+    required String title,
+    required String subtitle,
+    required IconData icon,
+    required Color iconColor,
+    bool isDangerous = false,
+    required VoidCallback onTap,
+  }) {
+    return AnimatedBuilder(
+      animation: _itemAnimations[index],
+      builder: (context, child) {
+        final clampedValue = _itemAnimations[index].value.clamp(0.0, 1.0);
+        return Transform.translate(
+          offset: Offset(0, (1 - clampedValue) * 50),
+          child: Opacity(
+            opacity: clampedValue,
+            child: SettingListtileWidget(
+              onPress: onTap,
+              title: title,
+              subtitle: subtitle,
+              icon: icon,
+              iconColor: iconColor,
+              isDangerous: isDangerous,
+            ),
+          ),
+        );
+      },
     );
   }
 }

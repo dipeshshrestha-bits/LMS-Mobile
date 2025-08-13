@@ -11,6 +11,7 @@ import 'package:lms_mobile/view/mock_test_screen/quiz_game_screen.dart';
 import 'package:lms_mobile/view/onboarding/onboarding_screen.dart';
 import 'package:lms_mobile/view/onboarding/splash_screen.dart';
 import 'package:lms_mobile/view/profile/profile_screen.dart';
+import 'package:lms_mobile/view/profile/setting_screen.dart';
 import 'package:lms_mobile/view_model/auth_view_model.dart';
 
 class AppRouter {
@@ -35,20 +36,34 @@ Router Debug:
 - Onboarding seen: $isOnboardingSeen
 ''');
 
-        // Handle splash screen redirection
-        if (currentPath == '/splash') {
-          if (!isOnboardingSeen) return '/onboarding';
-          return isLoggedIn ? '/dashboard' : '/login';
+        // Always start with splash screen
+        if (currentPath != '/splash' && 
+            !['/onboarding', '/login', '/signup', '/dashboard'].contains(currentPath)) {
+          return '/splash';
         }
 
-        // Handle onboarding
-        if (!isOnboardingSeen && currentPath != '/onboarding') {
-          return '/onboarding';
+        // After splash screen, handle redirection
+        if (currentPath == '/splash') {
+          if (!isOnboardingSeen) {
+            // Show onboarding for first-time users
+            await Future.delayed(const Duration(seconds: 2)); // Splash duration
+            return '/onboarding';
+          } else {
+            // For returning users, go to appropriate screen after splash
+            await Future.delayed(const Duration(seconds: 2)); // Splash duration
+            return isLoggedIn ? '/dashboard' : '/login';
+          }
+        }
+
+        // Handle onboarding completion
+        if (currentPath == '/onboarding') {
+          await SharedPreferenceServices.setOnboardingSeen(true);
+          return isLoggedIn ? '/dashboard' : '/login';
         }
 
         // Handle authentication
         if (!isLoggedIn) {
-          if (!['/login', '/signup', '/onboarding'].contains(currentPath)) {
+          if (!['/login', '/signup', '/onboarding', '/splash'].contains(currentPath)) {
             return '/login';
           }
         } else {
@@ -60,17 +75,42 @@ Router Debug:
         return null;
       },
       routes: [
-        // Public routes
+        // Splash Screen (always shown first)
         GoRoute(
           path: '/splash',
           name: 'splash',
-          builder: (context, state) => SplashScreen(showOnboarding: true),
+          pageBuilder: (context, state) => CustomTransitionPage(
+            key: state.pageKey,
+            child: SplashScreen(showOnboarding: true),
+            transitionsBuilder: (context, animation, secondaryAnimation, child) {
+              return FadeTransition(
+                opacity: animation,
+                child: child,
+              );
+            },
+          ),
         ),
+
+        // Onboarding Screen (only for first-time users)
         GoRoute(
           path: '/onboarding',
           name: 'onboarding',
-          builder: (context, state) => const OnboardingScreen(),
+          pageBuilder: (context, state) => CustomTransitionPage(
+            key: state.pageKey,
+            child: const OnboardingScreen(),
+            transitionsBuilder: (context, animation, secondaryAnimation, child) {
+              return SlideTransition(
+                position: Tween<Offset>(
+                  begin: const Offset(1, 0),
+                  end: Offset.zero,
+                ).animate(animation),
+                child: child,
+              );
+            },
+          ),
         ),
+
+        // Auth Routes
         GoRoute(
           path: '/login',
           name: 'login',
@@ -82,13 +122,13 @@ Router Debug:
           builder: (context, state) => const SignupScreen(),
         ),
 
-        // Protected routes
+        // Main App Routes
         GoRoute(
           path: '/dashboard',
           name: 'dashboard',
           builder: (context, state) => CurvedDashboardScreen(),
           routes: [
-             GoRoute(
+            GoRoute(
               path: 'home',
               name: 'home',
               builder: (context, state) => const HomeScreen(),
@@ -101,7 +141,7 @@ Router Debug:
             GoRoute(
               path: 'cart',
               name: 'cart',
-              builder: (context, state) =>  CartScreen(),
+              builder: (context, state) => CartScreen(),
             ),
             GoRoute(
               path: 'quizgame',
@@ -112,6 +152,13 @@ Router Debug:
               path: 'profile',
               name: 'profile',
               builder: (context, state) => const ProfileScreen(),
+              routes: [
+                GoRoute(
+                  path: 'settings',
+                  name: 'settings',
+                  builder: (context, state) => const SettingScreen(),
+                ),
+              ],
             ),
           ],
         ),
