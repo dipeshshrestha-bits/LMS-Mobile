@@ -13,10 +13,12 @@ import 'package:lms_mobile/view/onboarding/splash_screen.dart';
 import 'package:lms_mobile/view/profile/profile_screen.dart';
 import 'package:lms_mobile/view/profile/setting_screen.dart';
 import 'package:lms_mobile/view_model/auth_view_model.dart';
+import 'package:provider/provider.dart';
 
 class AppRouter {
   static late final GoRouter router;
-  static final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>();
+  static final GlobalKey<NavigatorState> rootNavigatorKey =
+      GlobalKey<NavigatorState>();
 
   static void configure(AuthProvider authProvider) {
     router = GoRouter(
@@ -24,90 +26,70 @@ class AppRouter {
       initialLocation: '/splash',
       debugLogDiagnostics: true,
       refreshListenable: authProvider,
-      redirect: (BuildContext context, GoRouterState state) async {
-        final isLoggedIn = authProvider.user != null;
-        final isOnboardingSeen = await SharedPreferenceServices.isOnboardingSeen();
+      redirect: (BuildContext context, GoRouterState state) {
         final currentPath = state.uri.path;
+        final isLoggedIn = authProvider.user != null;
 
-        debugPrint('''
-Router Debug:
-- Current path: $currentPath
-- Logged in: $isLoggedIn
-- Onboarding seen: $isOnboardingSeen
-''');
-
-        // Always start with splash screen
-        if (currentPath != '/splash' && 
-            !['/onboarding', '/login', '/signup', '/dashboard'].contains(currentPath)) {
+        // Always redirect root to splash
+        if (currentPath == '/') {
           return '/splash';
         }
 
-        // After splash screen, handle redirection
-        if (currentPath == '/splash') {
-          if (!isOnboardingSeen) {
-            // Show onboarding for first-time users
-            await Future.delayed(const Duration(seconds: 2)); // Splash duration
-            return '/onboarding';
-          } else {
-            // For returning users, go to appropriate screen after splash
-            await Future.delayed(const Duration(seconds: 2)); // Splash duration
-            return isLoggedIn ? '/dashboard' : '/login';
-          }
-        }
-
-        // Handle onboarding completion
-        if (currentPath == '/onboarding') {
-          await SharedPreferenceServices.setOnboardingSeen(true);
-          return isLoggedIn ? '/dashboard' : '/login';
-        }
-
-        // Handle authentication
+        // Only redirect if not on splash
         if (!isLoggedIn) {
-          if (!['/login', '/signup', '/onboarding', '/splash'].contains(currentPath)) {
+          if (![
+            '/login',
+            '/signup',
+            '/onboarding',
+            '/splash',
+          ].contains(currentPath)) {
             return '/login';
           }
-        } else {
-          if (['/login', '/signup', '/onboarding'].contains(currentPath)) {
-            return '/dashboard';
-          }
         }
-
         return null;
       },
       routes: [
-        // Splash Screen (always shown first)
         GoRoute(
           path: '/splash',
           name: 'splash',
-          pageBuilder: (context, state) => CustomTransitionPage(
-            key: state.pageKey,
-            child: SplashScreen(showOnboarding: true),
-            transitionsBuilder: (context, animation, secondaryAnimation, child) {
-              return FadeTransition(
-                opacity: animation,
-                child: child,
-              );
-            },
-          ),
+          pageBuilder: (context, state) {
+            return CustomTransitionPage(
+              key: state.pageKey,
+              child: SplashScreen(showOnboarding: true),
+              transitionsBuilder: (
+                context,
+                animation,
+                secondaryAnimation,
+                child,
+              ) {
+                return FadeTransition(opacity: animation, child: child);
+              },
+            );
+          },
         ),
 
-        // Onboarding Screen (only for first-time users)
         GoRoute(
           path: '/onboarding',
           name: 'onboarding',
-          pageBuilder: (context, state) => CustomTransitionPage(
-            key: state.pageKey,
-            child: const OnboardingScreen(),
-            transitionsBuilder: (context, animation, secondaryAnimation, child) {
-              return SlideTransition(
-                position: Tween<Offset>(
-                  begin: const Offset(1, 0),
-                  end: Offset.zero,
-                ).animate(animation),
-                child: child,
-              );
-            },
-          ),
+          pageBuilder:
+              (context, state) => CustomTransitionPage(
+                key: state.pageKey,
+                child: const OnboardingScreen(),
+                transitionsBuilder: (
+                  context,
+                  animation,
+                  secondaryAnimation,
+                  child,
+                ) {
+                  return SlideTransition(
+                    position: Tween<Offset>(
+                      begin: const Offset(1, 0),
+                      end: Offset.zero,
+                    ).animate(animation),
+                    child: child,
+                  );
+                },
+              ),
         ),
 
         // Auth Routes
@@ -163,26 +145,27 @@ Router Debug:
           ],
         ),
       ],
-      errorBuilder: (context, state) => Scaffold(
-        body: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Icon(Icons.error_outline, size: 64, color: Colors.red),
-              const SizedBox(height: 16),
-              Text(
-                'Route not found: ${state.uri.path}',
-                style: const TextStyle(fontSize: 18),
+      errorBuilder:
+          (context, state) => Scaffold(
+            body: Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(Icons.error_outline, size: 64, color: Colors.red),
+                  const SizedBox(height: 16),
+                  Text(
+                    'Route not found: ${state.uri.path}',
+                    style: const TextStyle(fontSize: 18),
+                  ),
+                  const SizedBox(height: 16),
+                  ElevatedButton(
+                    onPressed: () => context.go('/login'),
+                    child: const Text('Go to login'),
+                  ),
+                ],
               ),
-              const SizedBox(height: 16),
-              ElevatedButton(
-                onPressed: () => context.go('/login'),
-                child: const Text('Go to login'),
-              ),
-            ],
+            ),
           ),
-        ),
-      ),
     );
   }
 }
