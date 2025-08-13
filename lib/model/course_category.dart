@@ -1,24 +1,55 @@
+// models.dart
 import 'package:flutter/material.dart';
-import 'package:lms_mobile/view/all_courses_screens/all%20categories%20sceen.dart';
-// home screen -> All Categories
-class CourseCategory {
-  final int id;
-  final String title;
-  final String subtitle;
-  final int courseCount;
-  final CategoryType type;
-  final IconData icon;
-  final Color color;
-  final String description;
 
-  CourseCategory({
+enum CategoryType {
+  technology,
+  science,
+  art,
+  business,
+  languages,
+  courses,
+}
+
+class CategoryItem {
+  final String id;
+  final String title;
+  final String description;
+  final double rating;
+  final int count;
+  final bool isNew;
+  final String? imageUrl;
+  final String instructor;
+  final String duration;
+  final String level;
+
+  CategoryItem({
     required this.id,
     required this.title,
-    required this.subtitle,
-    required this.courseCount,
-    required this.type,
-    required this.icon,
-    required this.color,
     required this.description,
+    required this.rating,
+    required this.count,
+    required this.isNew,
+    this.imageUrl,
+    required this.instructor,
+    required this.duration,
+    required this.level,
+  });
+}
+
+class CategoryConfig {
+  final String name;
+  final String countLabel;
+  final IconData defaultIcon;
+  final Color primaryColor;
+  final String emptyStateMessage;
+  final String loadingMessage;
+
+  CategoryConfig({
+    required this.name,
+    required this.countLabel,
+    required this.defaultIcon,
+    required this.primaryColor,
+    required this.emptyStateMessage,
+    required this.loadingMessage,
   });
 }
