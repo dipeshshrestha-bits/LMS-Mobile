@@ -32,14 +32,10 @@ class ReviewScreen extends StatelessWidget {
 
     return WillPopScope(
       onWillPop: () async {
-        // Navigator.push(context, MaterialPageRoute(builder: (_)=>CurvedDashboardScreen()));
-        // Navigator.of(context).popUntil((route) => route.isFirst);
-        // Navigator.popUntil(context, (route) => route.settings.name == 'Mock Test');
-
         Navigator.pushAndRemoveUntil(
           context,
           MaterialPageRoute(builder: (context) => QuizGame()),
-          (route) => false, // Remove all previous routes
+          (route) => false,
         );
         return false;
       },

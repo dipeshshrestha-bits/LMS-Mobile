@@ -1,4 +1,3 @@
-// models/category_item.dart
 class CategoryItem {
   final String id;
   final String title;
@@ -24,7 +23,6 @@ class CategoryItem {
     required this.level,
   });
 
-  // Factory constructor for JSON parsing
   factory CategoryItem.fromJson(Map<String, dynamic> json) {
     return CategoryItem(
       id: json['id'] ?? '',
@@ -40,7 +38,6 @@ class CategoryItem {
     );
   }
 
-  // Convert to JSON
   Map<String, dynamic> toJson() {
     return {
       'id': id,
@@ -56,7 +53,6 @@ class CategoryItem {
     };
   }
 
-  // CopyWith method for immutability
   CategoryItem copyWith({
     String? id,
     String? title,

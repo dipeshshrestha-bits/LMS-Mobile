@@ -1,4 +1,3 @@
-// models.dart
 import 'package:flutter/material.dart';
 
 enum CategoryType {

@@ -91,7 +91,6 @@ class _SettingScreenState extends State<SettingScreen>
       try {
         await authProvider.logout(authProvider);
         if (mounted) {
-          // Use extra parameter to prevent redirect loops
           context.go('/login', extra: 'fromLogout');
         }
       } catch (e) {
@@ -174,7 +173,6 @@ class _SettingScreenState extends State<SettingScreen>
                 children: [
                   const SizedBox(height: 20),
                   
-                  // Account Section
                   _buildSectionHeader("Account Settings"),
                   _buildAnimatedSettingItem(
                     index: 0,
@@ -203,7 +201,7 @@ class _SettingScreenState extends State<SettingScreen>
                     subtitle: "Read our terms and conditions",
                     icon: Icons.description_outlined,
                     iconColor: Colors.indigo.shade600,
-                    onTap: () {}, // Add your navigation here
+                    onTap: () {}, 
                   ),
                   _buildAnimatedSettingItem(
                     index: 3,
@@ -211,12 +209,10 @@ class _SettingScreenState extends State<SettingScreen>
                     subtitle: "Learn how we protect your data",
                     icon: Icons.privacy_tip_outlined,
                     iconColor: Colors.indigo.shade400,
-                    onTap: () {}, // Add your navigation here
+                    onTap: () {}, 
                   ),
 
                   const SizedBox(height: 20),
-
-                  // Logout Zone
                   _buildSectionHeader("Logout Zone", isDangerZone: true),
                   _buildAnimatedSettingItem(
                     index: 4,

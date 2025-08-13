@@ -95,7 +95,6 @@ class _ProfileScreenState extends State<ProfileScreen>
             physics: BouncingScrollPhysics(),
             child: Column(
               children: [
-                // Custom App Bar
                 AnimatedBuilder(
                   animation: _fadeAnimation,
                   builder: (context, child) {
@@ -146,7 +145,6 @@ class _ProfileScreenState extends State<ProfileScreen>
                   },
                 ),
 
-                // Profile Header with Glassmorphism
                 ScaleTransition(
                   scale: _scaleAnimation,
                   child: Container(
@@ -169,7 +167,6 @@ class _ProfileScreenState extends State<ProfileScreen>
                     ),
                     child: Column(
                       children: [
-                        // Animated Profile Avatar
                         Hero(
                           tag: "profile_avatar",
                           child: Container(
@@ -228,8 +225,6 @@ class _ProfileScreenState extends State<ProfileScreen>
                           ),
                         ),
                         SizedBox(height: 25),
-
-                        // Name with shimmer effect
                         ShaderMask(
                           shaderCallback:
                               (bounds) => LinearGradient(
@@ -247,8 +242,6 @@ class _ProfileScreenState extends State<ProfileScreen>
                           ),
                         ),
                         SizedBox(height: 10),
-
-                        // Email with glassmorphism container
                         Container(
                           padding: EdgeInsets.symmetric(
                             horizontal: 16,
@@ -281,8 +274,6 @@ class _ProfileScreenState extends State<ProfileScreen>
                           ),
                         ),
                         SizedBox(height: 30),
-
-                        // Enhanced Edit Profile Button with multiple effects
                         GestureDetector(
                           onTap: () {
                             Navigator.push(
@@ -381,8 +372,6 @@ class _ProfileScreenState extends State<ProfileScreen>
                 ),
 
                 SizedBox(height: 30),
-
-                // Menu Items with staggered animation
                 SlideTransition(
                   position: _slideAnimation,
                   child: Container(
@@ -507,7 +496,6 @@ class _ProfileScreenState extends State<ProfileScreen>
       tween: Tween<double>(begin: 0.0, end: 1.0),
       curve: Curves.elasticOut,
       builder: (context, value, child) {
-        // Clamp the value to ensure it's always between 0.0 and 1.0
         final clampedValue = value.clamp(0.0, 1.0);
         return Transform.scale(
           scale: 0.5 + (clampedValue * 0.5),

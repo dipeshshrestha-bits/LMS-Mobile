@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lms_mobile/core/services/shared_preference_services.dart';
 import 'package:lms_mobile/view/auth/login_screen.dart';
 import 'package:lms_mobile/view/auth/signup_screen.dart';
 import 'package:lms_mobile/view/cart/cart_screen.dart';
@@ -13,7 +12,6 @@ import 'package:lms_mobile/view/onboarding/splash_screen.dart';
 import 'package:lms_mobile/view/profile/profile_screen.dart';
 import 'package:lms_mobile/view/profile/setting_screen.dart';
 import 'package:lms_mobile/view_model/auth_view_model.dart';
-import 'package:provider/provider.dart';
 
 class AppRouter {
   static late final GoRouter router;
@@ -30,12 +28,10 @@ class AppRouter {
         final currentPath = state.uri.path;
         final isLoggedIn = authProvider.user != null;
 
-        // Always redirect root to splash
         if (currentPath == '/') {
           return '/splash';
         }
 
-        // Only redirect if not on splash
         if (!isLoggedIn) {
           if (![
             '/login',
@@ -92,7 +88,6 @@ class AppRouter {
               ),
         ),
 
-        // Auth Routes
         GoRoute(
           path: '/login',
           name: 'login',
@@ -104,7 +99,6 @@ class AppRouter {
           builder: (context, state) => const SignupScreen(),
         ),
 
-        // Main App Routes
         GoRoute(
           path: '/dashboard',
           name: 'dashboard',

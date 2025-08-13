@@ -1,15 +1,12 @@
 import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/model/carousel.dart';
 import 'package:lms_mobile/model/course_model.dart';
 import 'package:lms_mobile/model/user_model.dart';
-
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:lms_mobile/model/category_model.dart';
 
 class ApiService {
-  // Simulate API calls with Future.delayed
   static Future<List<CategoryModel>> fetchCategories() async {
     await Future.delayed(Duration(seconds: 1));
     return [
@@ -163,10 +160,8 @@ class ApiService {
   }
 
   static Future<UserProfile?> fetchUserProfile() async {
-    // Simulate delay
     await Future.delayed(Duration(milliseconds: 300));
 
-    // Try to get user JSON from SharedPreferences
     final prefs = await SharedPreferences.getInstance();
     final userString = prefs.getString('user');
     if (userString != null) {
@@ -174,12 +169,9 @@ class ApiService {
         final Map<String, dynamic> userMap = jsonDecode(userString);
         return UserProfile.fromJson(userMap);
       } catch (e) {
-        // parsing error
         return null;
       }
     }
-
-    // Return null or default if no user found
     return null;
   }
 }

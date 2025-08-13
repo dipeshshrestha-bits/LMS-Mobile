@@ -50,8 +50,6 @@ class _EditProfileScreenState extends State<EditProfileScreen>
       CurvedAnimation(parent: _fadeController, curve: Curves.easeInOut),
     );
 
-    // Initialize with current data
-    // _nameController.text = ${userProfile?.name ?? 'User'}'.toUpperCase(), 
       _nameController.text="";  
     _emailController.text = ""; 
     _phoneController.text=""; 
@@ -84,14 +82,12 @@ class _EditProfileScreenState extends State<EditProfileScreen>
         _isLoading = true;
       });
 
-      // Simulate API call
       await Future.delayed(Duration(seconds: 2));
 
       setState(() {
         _isLoading = false;
       });
 
-      // Show success message
       _showSuccessDialog();
     }
   }
@@ -170,7 +166,6 @@ class _EditProfileScreenState extends State<EditProfileScreen>
       body: CustomScrollView(
         physics: BouncingScrollPhysics(),
         slivers: [
-          // Modern App Bar with gradient
           SliverAppBar(
             expandedHeight: 280,
             floating: false,
@@ -224,7 +219,6 @@ class _EditProfileScreenState extends State<EditProfileScreen>
                         ),
                       ),
                       SizedBox(height: 30),
-                      // Profile Avatar with edit button
                       FadeTransition(
                         opacity: _fadeAnimation,
                         child: Stack(
@@ -273,7 +267,6 @@ class _EditProfileScreenState extends State<EditProfileScreen>
                               right: 0,
                               child: GestureDetector(
                                 onTap: () {
-                                  // Handle image picker
                                 },
                                 child: Container(
                                   padding: EdgeInsets.all(12),
@@ -310,7 +303,6 @@ class _EditProfileScreenState extends State<EditProfileScreen>
             ),
           ),
 
-          // Form Content
           SliverToBoxAdapter(
             child: SlideTransition(
               position: _slideAnimation,
@@ -427,7 +419,6 @@ class _EditProfileScreenState extends State<EditProfileScreen>
 
                       SizedBox(height: 40),
 
-                      // Save Button
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 20),
                         child: Container(
