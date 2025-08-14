@@ -39,7 +39,7 @@ your mentors.""",
   Future<void> _completeOnboarding() async {
     await SharedPreferenceServices.setOnboardingSeen(true);
     if (mounted) {
-      context.go('/login');
+      context.go('/started');
     }
   }
 
@@ -161,7 +161,7 @@ your mentors.""",
                   onPressed: _nextPage,
                   child: Text(
                     _currentIndex == _onboardingData.length - 1
-                        ? "Get Started"
+                        ? "Skip"
                         : "Next",
                     style: const TextStyle(
                       color: Colors.white,

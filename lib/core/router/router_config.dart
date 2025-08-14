@@ -7,6 +7,7 @@ import 'package:lms_mobile/view/dashboard/dashboard.dart';
 import 'package:lms_mobile/view/home/home_screen.dart';
 import 'package:lms_mobile/view/library_screen.dart';
 import 'package:lms_mobile/view/mock_test_screen/quiz_game_screen.dart';
+import 'package:lms_mobile/view/onboarding/getstarted_screen.dart';
 import 'package:lms_mobile/view/onboarding/onboarding_screen.dart';
 import 'package:lms_mobile/view/onboarding/splash_screen.dart';
 import 'package:lms_mobile/view/profile/profile_screen.dart';
@@ -39,7 +40,7 @@ class AppRouter {
             '/onboarding',
             '/splash',
           ].contains(currentPath)) {
-            return '/login';
+            return '/started';
           }
         }
         return null;
@@ -87,6 +88,10 @@ class AppRouter {
                 },
               ),
         ),
+
+        GoRoute(path: '/started',
+        name: 'get-started',
+        builder: (context, state) => const GetStartedScreen(),),
 
         GoRoute(
           path: '/login',
