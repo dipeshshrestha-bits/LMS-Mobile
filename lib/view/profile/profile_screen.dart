@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/model/user_model.dart';
+import 'package:lms_mobile/view/home/home_screen.dart';
+import 'package:lms_mobile/view/profile/setting_screen.dart';
 import 'package:lms_mobile/view_model/auth_view_model.dart';
 import 'package:provider/provider.dart';
 
@@ -20,6 +22,7 @@ class ProfileScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Color(0xff1E3A8A),
+        iconTheme: IconThemeData(color: Colors.white),
         title: Center(
           child: Text("Profile", style: TextStyle(color: Colors.white)),
         ),
@@ -29,9 +32,21 @@ class ProfileScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            CircleAvatar(
-              radius: 55,
-              backgroundImage: AssetImage("assets/lms profile.png"),
+            Container(
+              width: 110,
+              height: 110,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: Colors.black, // Change to your desired border color
+                  width: 2, // Change to your desired border width
+                ),
+              ),
+              child: CircleAvatar(
+                radius: 50,
+                backgroundImage: AssetImage("assets/lms profile.png"),
+                backgroundColor: Colors.transparent,
+              ),
             ),
             SizedBox(height: 10),
             Column(
@@ -132,7 +147,7 @@ class ProfileScreen extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Icon(Icons.person),
+                        Icon(Icons.person_4_outlined),
                         SizedBox(width: 10),
                         Text(
                           "Profile",
@@ -149,7 +164,7 @@ class ProfileScreen extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Icon(Icons.lock_clock_outlined),
+                        Icon(Icons.lock_outline_sharp),
                         SizedBox(width: 10),
                         Text(
                           "Settings",
@@ -157,7 +172,15 @@ class ProfileScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-                    Icon(Icons.arrow_forward_ios, size: 16),
+                    InkWell(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (_) => SettingScreen()),
+                        );
+                      },
+                      child: Icon(Icons.arrow_forward_ios, size: 16),
+                    ),
                   ],
                 ),
                 SizedBox(height: 20),
@@ -166,14 +189,12 @@ class ProfileScreen extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Icon(Icons.notification_add_sharp),
+                        Icon(Icons.notifications_none),
                         SizedBox(width: 10),
                         Text("Notification"),
                       ],
                     ),
-                    InkWell(  
-                    
-                      child: Icon(Icons.arrow_forward_ios, size: 16)),
+                    InkWell(child: Icon(Icons.arrow_forward_ios, size: 16)),
                   ],
                 ),
                 SizedBox(height: 25),
@@ -187,7 +208,7 @@ class ProfileScreen extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Icon(Icons.privacy_tip_sharp),
+                        Icon(Icons.privacy_tip_outlined),
                         SizedBox(width: 10),
                         Text(
                           "Privacy Policy",
@@ -204,7 +225,7 @@ class ProfileScreen extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Icon(Icons.notification_important_outlined),
+                        Icon(Icons.help_outline_outlined),
                         SizedBox(width: 10),
                         Text(
                           "Help",
@@ -221,7 +242,7 @@ class ProfileScreen extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Icon(Icons.star_border),
+                        Icon(Icons.star_border_outlined),
                         SizedBox(width: 10),
                         Text(
                           "Rate & Review",

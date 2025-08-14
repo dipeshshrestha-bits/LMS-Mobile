@@ -1,14 +1,12 @@
 import 'package:carousel_slider/carousel_slider.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/model/carousel.dart';
 import 'package:lms_mobile/model/category_model.dart';
 import 'package:lms_mobile/model/course_model.dart';
 import 'package:lms_mobile/model/user_model.dart';
-
 import 'package:lms_mobile/repository/api_repository.dart';
-import 'package:lms_mobile/view/all_courses_screens/all%20categories%20sceen.dart';
 import 'package:lms_mobile/view/all_courses_screens/all_courses_screen.dart';
+import 'package:lms_mobile/view/profile/widget/course_widget.dart';
 import 'package:lms_mobile/view/welcome_name.dart';
 import 'package:lms_mobile/view/demand/demand_courses_screen.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -28,7 +26,6 @@ class _HomeScreenState extends State<HomeScreen> {
       "https://play.google.com/store/apps/details?id=com.neptechpal.loksewatayari";
   final String nepTechUrl = "https://www.neptechpal.com.np/";
 
-  // State variables
   List<CategoryModel> categories = [];
   List<Course> demandCourses = [];
   List<Course> recentCourses = [];
@@ -51,7 +48,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> _loadData() async {
     try {
-      final futures = await Future.wait([
+      await Future.wait([
         _loadCategories(),
         _loadDemandCourses(),
         _loadRecentCourses(),
@@ -59,9 +56,11 @@ class _HomeScreenState extends State<HomeScreen> {
         _loadUserProfile(),
       ]);
     } catch (e) {
-      setState(() {
-        errorMessage = "Failed to load data: $e";
-      });
+      if (mounted) {
+        setState(() {
+          errorMessage = "Failed to load data: $e";
+        });
+      }
     }
   }
 
@@ -70,11 +69,11 @@ class _HomeScreenState extends State<HomeScreen> {
       final data = await ApiService.fetchCategories();
       if (mounted) {
         setState(() {
-          categories = data; 
+          categories = data;
           isLoadingCategories = false;
         });
       }
-    } catch (e) {
+    } catch (_) {
       if (mounted) {
         setState(() {
           isLoadingCategories = false;
@@ -93,7 +92,7 @@ class _HomeScreenState extends State<HomeScreen> {
           isLoadingDemandCourses = false;
         });
       }
-    } catch (e) {
+    } catch (_) {
       if (mounted) {
         setState(() {
           isLoadingDemandCourses = false;
@@ -112,7 +111,7 @@ class _HomeScreenState extends State<HomeScreen> {
           isLoadingRecentCourses = false;
         });
       }
-    } catch (e) {
+    } catch (_) {
       if (mounted) {
         setState(() {
           isLoadingRecentCourses = false;
@@ -131,7 +130,7 @@ class _HomeScreenState extends State<HomeScreen> {
           isLoadingCarousel = false;
         });
       }
-    } catch (e) {
+    } catch (_) {
       if (mounted) {
         setState(() {
           isLoadingCarousel = false;
@@ -149,7 +148,7 @@ class _HomeScreenState extends State<HomeScreen> {
           isLoadingProfile = false;
         });
       }
-    } catch (e) {
+    } catch (_) {
       if (mounted) {
         setState(() {
           isLoadingProfile = false;
@@ -213,17 +212,17 @@ class _HomeScreenState extends State<HomeScreen> {
           physics: AlwaysScrollableScrollPhysics(),
           child: Column(
             children: [
-              const SizedBox(height: 20),
+              SizedBox(height: 20),
               _buildUserProfile(),
-              const SizedBox(height: 25),
+              SizedBox(height: 25),
               _buildCarousel(),
-              const SizedBox(height: 20),
-              _buildCategoriesSection(),
-              const SizedBox(height: 20),
+              SizedBox(height: 20),
+              _buildAllCoursesSection(),
+              SizedBox(height: 20),
               _buildDemandCoursesSection(),
-              const SizedBox(height: 20),
+              SizedBox(height: 20),
               _buildRecentCoursesSection(),
-              const SizedBox(height: 20),
+              SizedBox(height: 20),
             ],
           ),
         ),
@@ -306,18 +305,17 @@ class _HomeScreenState extends State<HomeScreen> {
                       : AssetImage("assets/profile.png"),
               child: null,
             ),
-          const SizedBox(width: 10),
+          SizedBox(width: 10),
           WelcomeSection(
             isLoadingProfile: isLoadingProfile,
             userProfile: userProfile,
           ),
-
           Spacer(),
           CircleAvatar(
             child: Icon(Icons.share, color: Colors.indigo),
             radius: 15,
           ),
-          const SizedBox(width: 10),
+          SizedBox(width: 10),
           CircleAvatar(
             child: Icon(Icons.notifications, color: Colors.indigo),
             radius: 15,
@@ -398,7 +396,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              if (item?.title != null)
+                              if (item.title != null)
                                 Text(
                                   item.title!,
                                   style: TextStyle(
@@ -434,12 +432,12 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildCategoriesSection() {
+  Widget _buildAllCoursesSection() {
     return Column(
       children: [
         _sectionHeader(
-          title: "All Categories",
-          icon: Icons.category,
+          title: "All Courses",
+          icon: Icons.menu_book,
           onTap: () {
             Navigator.push(
               context,
@@ -448,88 +446,26 @@ class _HomeScreenState extends State<HomeScreen> {
           },
         ),
         SizedBox(height: 10),
-        SizedBox(
-          height: 120,
-          child:
-              isLoadingCategories
-                  ? _buildLoadingList()
-                  : categories.isEmpty
-                  ? Center(child: Text("No categories available"))
-                  : ListView.builder(
-                    itemCount: categories.length,
-                    scrollDirection: Axis.horizontal,
-                    padding: EdgeInsets.symmetric(horizontal: 8),
-                    itemBuilder: (context, index) {
-                      final category = categories[index];
-                      return _buildCategoryCard(category);
-                    },
-                  ),
-        ),
+        isLoadingRecentCourses
+            ? _buildLoadingList()
+            : recentCourses.isEmpty
+            ? SizedBox(
+              height: 200,
+              child: Center(child: Text("No courses available")),
+            )
+            : SizedBox(
+              height: 200,
+              child: ListView.builder(
+                itemCount: recentCourses.length,
+                padding: EdgeInsets.symmetric(horizontal: 8),
+                physics: AlwaysScrollableScrollPhysics(),
+                itemBuilder: (context, index) {
+                  final course = recentCourses[index];
+                  return _buildCourseCard(course);
+                },
+              ),
+            ),
       ],
-    );
-  }
-
-  Widget _buildCategoryCard(CategoryModel category) {
-    return Padding(
-      padding: const EdgeInsets.all(8.0),
-      child: InkWell(
-        onTap: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder:
-                  (_) => AllCatgoriesScreen(
-                    categoryId: category.id,
-                    categoryTitle: category.title,
-                    subtitle: category.subtitle,
-                  ),
-            ),
-          );
-        },
-        child: Container(
-          width: 150,
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: [category.color, category.color.withOpacity(0.8)],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-            borderRadius: BorderRadius.circular(15),
-            boxShadow: [
-              BoxShadow(
-                color: category.color.withOpacity(0.3),
-                blurRadius: 8,
-                offset: Offset(0, 4),
-              ),
-            ],
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                category.title,
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 17,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              SizedBox(height: 8),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(Icons.book, color: Colors.white, size: 20),
-                  SizedBox(width: 5),
-                  Text(
-                    category.subtitle,
-                    style: TextStyle(color: Colors.white70),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 
@@ -554,8 +490,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   : demandCourses.isEmpty
                   ? Center(child: Text("No demand courses available"))
                   : ListView.builder(
-                    itemCount: demandCourses.length,
                     scrollDirection: Axis.horizontal,
+                    itemCount: demandCourses.length,
                     padding: EdgeInsets.symmetric(horizontal: 8),
                     itemBuilder: (context, index) {
                       final course = demandCourses[index];
@@ -709,23 +645,26 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildLoadingList() {
-    return ListView.builder(
-      scrollDirection: Axis.horizontal,
-      itemCount: 3,
-      padding: EdgeInsets.symmetric(horizontal: 8),
-      itemBuilder: (context, index) {
-        return Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Container(
-            width: 150,
-            decoration: BoxDecoration(
-              color: Colors.grey[300],
-              borderRadius: BorderRadius.circular(15),
+    return SizedBox(
+      height: 200,
+      child: ListView.builder(
+        scrollDirection: Axis.horizontal,
+        itemCount: 3,
+        padding: EdgeInsets.symmetric(horizontal: 8),
+        itemBuilder: (context, index) {
+          return Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Container(
+              width: 150,
+              decoration: BoxDecoration(
+                color: Colors.grey[300],
+                borderRadius: BorderRadius.circular(15),
+              ),
+              child: Center(child: CircularProgressIndicator()),
             ),
-            child: Center(child: CircularProgressIndicator()),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 
@@ -742,7 +681,7 @@ class _HomeScreenState extends State<HomeScreen> {
           Row(
             children: [
               Icon(icon, color: Colors.green),
-              const SizedBox(width: 10),
+              SizedBox(width: 10),
               Text(
                 title,
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
