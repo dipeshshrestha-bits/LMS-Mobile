@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lms_mobile/core/services/auth_services.dart';
-import 'package:lms_mobile/view/profile/widget/setting_listtile_widget.dart';
+import 'package:lms_mobile/view/widget/setting_listtile_widget.dart';
 import 'package:lms_mobile/view_model/auth_view_model.dart';
 import 'package:provider/provider.dart';
 

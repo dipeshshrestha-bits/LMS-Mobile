@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:lms_mobile/view/profile/widget/edit_profile_widget.dart';
+import 'package:lms_mobile/view/widget/edit_profile_widget.dart';
 import 'package:lms_mobile/view_model/auth_view_model.dart';
 import 'package:provider/provider.dart';
 
