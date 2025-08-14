@@ -21,7 +21,7 @@ in One App""",
 style all in one place.""",
     },
     {
-      'image': "assets/onboarding/onboards.png",
+      'image': "assets/onboarding/onboards1.png",
       'title': """Learn Anytime, Anywhere, and 
 on Your Schedule""",
       'description': """Save time by having all your classroom
@@ -82,14 +82,40 @@ your mentors.""",
                   return SingleChildScrollView(
                     child: Column(
                       children: [
-                        Container(
-                          height: MediaQuery.of(context).size.height * 0.5,
-                          width: double.infinity,
-                          color: const Color(0xff1E3A8A),
-                          child: Image.asset(
-                            item['image']!,
-                            fit: BoxFit.contain,
-                          ),
+                        Stack(
+                          children: [
+
+                            Container(
+                              height: 400,
+                              width: double.maxFinite,
+                              // color: Color(0xff1E3A8A)
+                              color: Color(0xff283593),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(left: 40,top: 60),
+                              child: Container(
+                                width: 300,
+                                height: 300,
+                                decoration: const BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: Color(0xFF16276B), 
+                                ),
+                              ),
+                            ),
+                            SizedBox(height: 20,),
+
+                            Padding(
+                              padding: const EdgeInsets.only(left: 10,top: 20),
+                              child: Container(
+                                width: 350,
+                                child: Image.asset(
+                                  item['image']!,
+                                  fit: BoxFit.contain,
+                                  
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                         const SizedBox(height: 35),
                         Padding(
@@ -111,7 +137,9 @@ your mentors.""",
                                 item['description']!,
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
-                                  color: const Color(0xff6B7280).withOpacity(0.8),
+                                  color: const Color(
+                                    0xff6B7280,
+                                  ).withOpacity(0.8),
                                   fontSize: 16,
                                   fontWeight: FontWeight.w400,
                                   height: 1.5,
@@ -138,9 +166,10 @@ your mentors.""",
                     height: 10,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(5),
-                      color: _currentIndex == index
-                          ? const Color(0xff16276B)
-                          : Colors.grey[300],
+                      color:
+                          _currentIndex == index
+                              ? const Color(0xff16276B)
+                              : Colors.grey[300],
                     ),
                   ),
                 ),
@@ -161,8 +190,8 @@ your mentors.""",
                   onPressed: _nextPage,
                   child: Text(
                     _currentIndex == _onboardingData.length - 1
-                        ? "Skip"
-                        : "Next",
+                        ? "Next"
+                        : "Skip",
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 18,
