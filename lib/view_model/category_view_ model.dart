@@ -26,7 +26,9 @@ class CategoryViewModel extends ChangeNotifier {
     _safeNotifyListeners();
     
     // Then load data asynchronously
-    loadItems(categoryType);
+    loadItems(categoryType);  
+    
+    
   }
 
   Future<void> loadItems(CategoryType categoryType) async {
