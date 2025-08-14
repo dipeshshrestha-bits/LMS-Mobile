@@ -130,7 +130,7 @@ class AppRouter {
               builder: (context, state) => const ProfileScreen(),
               routes: [
                 GoRoute(
-                  path: 'settings',
+                  path: '/settings',
                   name: 'settings',
                   builder: (context, state) => const SettingScreen(),
                 ),

@@ -8,7 +8,7 @@ class CategoryViewModel extends ChangeNotifier {
   List<CategoryItem> _allItems = [];
   List<CategoryItem> _popularItems = [];
   List<CategoryItem> _newItems = [];
-  bool _disposed = false; // Add disposal flag
+  bool _disposed = false; 
 
   bool get isLoading => _isLoading;
   CategoryConfig get config => _config ?? _getDefaultConfig();
@@ -17,14 +17,17 @@ class CategoryViewModel extends ChangeNotifier {
   List<CategoryItem> get newItems => _newItems;
 
   void initialize(CategoryType categoryType) {
-    if (_disposed) return; // Check disposal
+    if (_disposed) return; 
 
     _config = _getCategoryConfig(categoryType);
 
     _isLoading = true;
     _safeNotifyListeners();
-
-    loadItems(categoryType);
+    
+   
+    loadItems(categoryType);  
+    
+    
   }
 
   Future<void> loadItems(CategoryType categoryType) async {

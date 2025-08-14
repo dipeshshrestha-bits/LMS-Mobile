@@ -1,3 +1,4 @@
 {
-  "cmake.sourceDirectory": "D:/Intern/LMS-Mobile/windows"
+  "cmake.sourceDirectory": "D:/Intern/LMS-Mobile/windows",
+  "java.project.explorer.showNonJavaResources": false
 }
