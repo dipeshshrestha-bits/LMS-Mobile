@@ -82,6 +82,9 @@ class _SignupScreenState extends State<SignupScreen> {
   Widget build(BuildContext context) {
     final userProvider = Provider.of<AuthProvider>(context);
     return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Color(0xffF1F5F9),
+      ),
       backgroundColor: Color(0xffF1F5F9),
       body: SingleChildScrollView(
         child: SafeArea(
