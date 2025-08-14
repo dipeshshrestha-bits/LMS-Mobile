@@ -23,7 +23,7 @@ class UserRepository {
         'fullname': fullName,
         'email': email,
         'password': password,
-        'cpassword': confirmPassword,
+        'confirmpassword': confirmPassword,
         'phone_number': phoneNumber,
       });
 
@@ -54,7 +54,6 @@ class UserRepository {
           'message': 'Registration successful',
         }, (data) => User.fromJson(data ?? {}));
       } else {
-        // Improved error extraction from nested response
         String errorMessage = 'Registration failed';
 
         if (responseBody is Map) {
@@ -74,7 +73,6 @@ class UserRepository {
             }
           }
         }
-
         return ApiResponse<User>(
           status: response.statusCode,
           message: errorMessage,
@@ -87,7 +85,6 @@ class UserRepository {
       );
     }
   }
-
     Future<void> saveUserName(String name) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('username', name);

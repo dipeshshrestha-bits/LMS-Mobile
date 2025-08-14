@@ -57,9 +57,9 @@ class _SignupScreenState extends State<SignupScreen> {
               backgroundColor: Colors.green,
             ),
           );
-          Navigator.of(context).pushReplacement(
-            MaterialPageRoute(builder: (_) => const LoginScreen()),
-          );
+          Navigator.of(
+            context,
+          ).pushReplacement(MaterialPageRoute(builder: (_) => LoginScreen()));
         }
       }
     } catch (e) {
@@ -127,8 +127,6 @@ class _SignupScreenState extends State<SignupScreen> {
                 },
               ),
               const SizedBox(height: 16),
-
-              // Email
               TextFormField(
                 controller: _emailController,
                 decoration: InputDecoration(
@@ -151,8 +149,6 @@ class _SignupScreenState extends State<SignupScreen> {
                 },
               ),
               const SizedBox(height: 16),
-
-              // Phone Number
               TextFormField(
                 controller: _phoneNumberController,
                 decoration: InputDecoration(
@@ -173,8 +169,6 @@ class _SignupScreenState extends State<SignupScreen> {
                 },
               ),
               const SizedBox(height: 16),
-
-              // Password
               TextFormField(
                 controller: _passwordController,
                 decoration: InputDecoration(
@@ -211,8 +205,6 @@ class _SignupScreenState extends State<SignupScreen> {
                 },
               ),
               const SizedBox(height: 16),
-
-              // Confirm Password
               TextFormField(
                 controller: _confirmPasswordController,
                 decoration: InputDecoration(
@@ -247,7 +239,17 @@ class _SignupScreenState extends State<SignupScreen> {
               ),
               const SizedBox(height: 24),
 
-              // Sign Up Button
+              Text(
+                """By regestring , you are agreeing with our
+              Terms and Policy
+              """,
+                style: TextStyle(
+                  color: Colors.black87,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w100,
+                ),
+              ),
+              SizedBox(height: 15),
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
@@ -269,9 +271,16 @@ class _SignupScreenState extends State<SignupScreen> {
                           ),
                 ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 0),
 
-              // Login Button
+              Text(
+                "OR",
+                style: TextStyle(
+                  color: Colors.black,
+                  fontSize: 10,
+                  fontWeight: FontWeight.w100,
+                ),
+              ),
               TextButton(
                 onPressed: () => Navigator.of(context).pop(),
                 child: const Text('Already have an account? Login'),

@@ -3,7 +3,6 @@ import 'package:lms_mobile/view/all_courses_screens/all_courses_screen.dart';
 
 import 'package:lms_mobile/view/all_courses_screens/courses_chapter_screen.dart';
 
-
 class LibraryScreen extends StatelessWidget {
   const LibraryScreen({super.key});
 
@@ -75,8 +74,9 @@ class LibraryScreen extends StatelessWidget {
                                 context,
                                 MaterialPageRoute(
                                   builder:
-                                      (_) => CoursesChapter(courses: courses[index],)
-                                
+                                      (_) => CoursesChapter(
+                                        courses: courses[index],
+                                      ),
                                 ),
                               );
                             },
@@ -161,41 +161,3 @@ class LibraryScreen extends StatelessWidget {
     );
   }
 }
-
-// List<Map> courses = [
-//   {
-//     'image': "assets/books.png",
-//     'title': "App Development Courses",
-//     'duration': "10 hr 30 min",
-//     'fee': "10000",
-//     'pdf': "https://www.tutorialspoint.com/android/android_tutorial.pdf",
-//   },
-//   {
-//     'image': "assets/career.png",
-//     'title': "Digital Marketing Courses",
-//     'duration': "10 hr 30 min",
-//     'fee': "9000",
-//     'pdf': "https://www.tutorialspoint.com/android/android_tutorial.pdf",
-//   },
-//   {
-//     'image': "assets/login.png",
-//     'title': "Graphic Designing Courses",
-//     'duration': "10 hr 30 min",
-//     'fee': "7000",
-//     'pdf': "https://www.tutorialspoint.com/android/android_tutorial.pdf",
-//   },
-//   {
-//     'image': "assets/liveclasses.png",
-//     'title': "Django Courses",
-//     'duration': "10 hr 30 min",
-//     'fee': "13000",
-//     'pdf': "https://www.tutorialspoint.com/android/android_tutorial.pdf",
-//   },
-//   {
-//     'image': "assets/liveclasses.png",
-//     'title': "Cyber Security Courses ",
-//     'duration': "10 hr 30 min",
-//     'fee': "13000",
-//     'pdf': "https://www.tutorialspoint.com/android/android_tutorial.pdf",
-//   },
-// ];

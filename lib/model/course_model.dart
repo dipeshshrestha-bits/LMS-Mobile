@@ -1,5 +1,4 @@
 // homescreen -> all categories -> techology/science etc...
-
 class Course {
   final int id;
   final String title;

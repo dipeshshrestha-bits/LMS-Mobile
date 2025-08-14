@@ -31,33 +31,38 @@ class _MockTestScreenState extends State<MockTestScreen> {
 
   Future<bool> _onBackPressed() async {
     if (!_quizStarted) {
-      return true; // Allow back if quiz hasn't started
+      return true;
     }
-    
-    final shouldExit = await showDialog<bool>(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) => AlertDialog(
-        title: const Text('Exit Quiz?'),
-        content: const Text('Are you sure you want to exit the quiz? Your progress will be lost.'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Exit'),
-          ),
-        ],
-      ),
-    ) ?? false;
-    
+
+    final shouldExit =
+        await showDialog<bool>(
+          context: context,
+          barrierDismissible: false,
+          builder:
+              (context) => AlertDialog(
+                title: const Text('Exit Quiz?'),
+                content: const Text(
+                  'Are you sure you want to exit the quiz? Your progress will be lost.',
+                ),
+                actions: [
+                  TextButton(
+                    onPressed: () => Navigator.of(context).pop(false),
+                    child: const Text('Cancel'),
+                  ),
+                  TextButton(
+                    onPressed: () => Navigator.of(context).pop(true),
+                    child: const Text('Exit'),
+                  ),
+                ],
+              ),
+        ) ??
+        false;
+
     if (shouldExit) {
       _quizProvider.stopTimer();
       _quizProvider.resetQuiz();
     }
-    
+
     return shouldExit;
   }
 
@@ -90,10 +95,11 @@ class _MockTestScreenState extends State<MockTestScreen> {
                 Navigator.of(context).pop();
                 Navigator.of(context).push(
                   MaterialPageRoute(
-                    builder: (_) => ReviewScreen(
-                      selectedAnswers: selectedAnswer,
-                      quizIndex: widget.quizIndex,
-                    ),
+                    builder:
+                        (_) => ReviewScreen(
+                          selectedAnswers: selectedAnswer,
+                          quizIndex: widget.quizIndex,
+                        ),
                   ),
                 );
               },
@@ -128,21 +134,19 @@ class _MockTestScreenState extends State<MockTestScreen> {
     final currentQuestion = _quizProvider.questions[_currentPage];
 
     return WillPopScope(
-      onWillPop: ()async{
-        Navigator.push(context, MaterialPageRoute(builder: (_)=>CurvedDashboardScreen()));
+      onWillPop: () async {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => CurvedDashboardScreen()),
+        );
         return false;
-
-        
-        // Navigator.pushAndRemoveUntil(
-        //   context,
-        //   MaterialPageRoute(builder: (context) => CurvedDashboardScreen()),
-        //   (route) => false, // Remove all previous routes
-        // );
-        // return false;
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text(_quizProvider.allQuizes[widget.quizIndex].quizTitle,style: TextStyle(color: Colors.white,fontWeight: FontWeight.w400),),
+          title: Text(
+            _quizProvider.allQuizes[widget.quizIndex].quizTitle,
+            style: TextStyle(color: Colors.white, fontWeight: FontWeight.w400),
+          ),
           backgroundColor: Colors.indigo,
           automaticallyImplyLeading: !_quizStarted,
           actions: [
@@ -163,7 +167,10 @@ class _MockTestScreenState extends State<MockTestScreen> {
               ),
           ],
         ),
-        body: _quizStarted ? _buildQuestionContent(currentQuestion) : _buildStartScreen(),
+        body:
+            _quizStarted
+                ? _buildQuestionContent(currentQuestion)
+                : _buildStartScreen(),
       ),
     );
   }
@@ -189,8 +196,10 @@ class _MockTestScreenState extends State<MockTestScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
               backgroundColor: Colors.indigo,
             ),
-            child: const Text("Start Quiz", 
-                style: TextStyle(fontSize: 18, color: Colors.white)),
+            child: const Text(
+              "Start Quiz",
+              style: TextStyle(fontSize: 18, color: Colors.white),
+            ),
           ),
         ],
       ),
@@ -289,8 +298,7 @@ class _MockTestScreenState extends State<MockTestScreen> {
                   ),
                 ),
               ),
-              if (isSelected)
-                const Icon(Icons.check, color: Colors.indigo),
+              if (isSelected) const Icon(Icons.check, color: Colors.indigo),
             ],
           ),
         ),
@@ -300,19 +308,20 @@ class _MockTestScreenState extends State<MockTestScreen> {
 
   Widget _buildNavigationButtons() {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 150,left: 30,right: 30),
+      padding: const EdgeInsets.only(bottom: 150, left: 30, right: 30),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           ElevatedButton(
-            onPressed: _currentPage > 0
-                ? () {
-                    setState(() {
-                      _currentPage--;
-                    });
-                    _quizProvider.setCurrentIndex(_currentPage);
-                  }
-                : null,
+            onPressed:
+                _currentPage > 0
+                    ? () {
+                      setState(() {
+                        _currentPage--;
+                      });
+                      _quizProvider.setCurrentIndex(_currentPage);
+                    }
+                    : null,
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.grey,
               shape: RoundedRectangleBorder(
@@ -331,7 +340,9 @@ class _MockTestScreenState extends State<MockTestScreen> {
                 if (selectedAnswer[_currentPage] == null) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
-                      content: Text("Please select an answer before proceeding."),
+                      content: Text(
+                        "Please select an answer before proceeding.",
+                      ),
                       backgroundColor: Colors.red,
                     ),
                   );
@@ -345,14 +356,20 @@ class _MockTestScreenState extends State<MockTestScreen> {
                 if (selectedAnswer[_currentPage] == null) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
-                      content: Text("Please select an answer to complete the quiz."),
+                      content: Text(
+                        "Please select an answer to complete the quiz.",
+                      ),
                       backgroundColor: Colors.red,
                     ),
                   );
                 } else {
                   _quizProvider.completeQuiz();
                   final score = _calculateScore();
-                  _showScoreDialog(context, score, _quizProvider.questions.length);
+                  _showScoreDialog(
+                    context,
+                    score,
+                    _quizProvider.questions.length,
+                  );
                 }
               }
             },

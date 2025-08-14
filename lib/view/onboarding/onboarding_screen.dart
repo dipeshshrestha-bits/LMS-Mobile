@@ -166,7 +166,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  // Skip Button
                   if (_currentIndex < _onboardingData.length - 1)
                     TextButton(
                       onPressed: _skipToLastPage,
@@ -179,7 +178,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         ),
                       ),
                     ),
-                  // Next/Done Button
                   TextButton(
                     onPressed: _nextPage,
                     child: Text(

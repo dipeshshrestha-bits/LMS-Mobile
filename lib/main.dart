@@ -8,14 +8,11 @@ import 'package:lms_mobile/repository/mock_test_respostory.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  
-  // Initialize services
   await SharedPreferenceServices.init();
   
   final authProvider = AuthProvider();
   await authProvider.loadUserFromPrefs();
 
-  // Configure router
   AppRouter.configure(authProvider);
 
   runApp(MyApp(authProvider: authProvider));

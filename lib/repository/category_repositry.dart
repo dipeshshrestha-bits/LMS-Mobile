@@ -1,20 +1,13 @@
-// services/category_service.dart
-
 import 'package:lms_mobile/model/category_item_model.dart';
 import 'package:lms_mobile/model/course_category.dart' hide CategoryItem;
 
 class CategoryService {
-  // This would typically make API calls to a backend
-  // For demo purposes, we're returning mock data
-  
   Future<List<CategoryItem>> getCategoryItems(CategoryType type) async {
-    // Simulate network delay
     await Future.delayed(const Duration(milliseconds: 500));
     
     return _getMockData(type);
   }
 
-  // Mock data - in a real app, this would come from an API
   List<CategoryItem> _getMockData(CategoryType type) {
     switch (type) {
       case CategoryType.technology:
@@ -214,7 +207,6 @@ class CategoryService {
         ];
 
       case CategoryType.courses:
-      default:
         return [
           CategoryItem(
             id: '1',

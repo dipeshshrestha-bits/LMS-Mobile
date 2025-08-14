@@ -1,4 +1,3 @@
-
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SharedPreferenceServices {
@@ -8,15 +7,14 @@ class SharedPreferenceServices {
     final _prefs = await SharedPreferences.getInstance();
   }
 
-  // Set onboarding as completed
-  static Future<void> setOnboardingSeen(bool bool) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool(onboardingKey, true);
-  }
-
   // Check if onboarding was already completed
   static Future<bool> isOnboardingSeen() async {
     final prefs = await SharedPreferences.getInstance();
-    return prefs.getBool(onboardingKey) ?? false;
+    return prefs.getBool('seenOnboarding') ?? false;
+  }
+
+   static Future<void> setOnboardingSeen(bool bool) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('seenOnboarding', true);
   }
 }

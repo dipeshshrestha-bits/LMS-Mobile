@@ -1,11 +1,9 @@
 import 'dart:convert';
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
+import 'package:lms_mobile/core/services/shared_preference_services.dart';
 import 'package:lms_mobile/view/auth/login_response.dart';
-// import 'package:lms_mobile/view/auth/login_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthProvider with ChangeNotifier {
@@ -98,17 +96,6 @@ class AuthProvider with ChangeNotifier {
     await prefs.remove('token');
     await prefs.remove('user');
     notifyListeners();
-    
-    // Call the logout callback if it exists
-    // onLogoutCallback?.call();
-
-    
-  //   if (navigatorKey.currentContext != null) {
-  //   GoRouter.of(navigatorKey.currentContext!).go(
-  //     '/login',
-  //     extra: 'fromLogout', // This tells the redirect to skip
-  //   );
-  // }
   }
 
   Future<void> registerUser({
@@ -133,7 +120,7 @@ class AuthProvider with ChangeNotifier {
           "name": fullName,
           "email": email,
           "password": password,
-          "cPassword":confirmPassword,
+          "confirmpassword":confirmPassword,
           "phone": phoneNumber,
         }),
       );
@@ -142,7 +129,6 @@ class AuthProvider with ChangeNotifier {
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         if (data['status'] == true) {
-          // Handle successful registration
           final loginResponse = LoginResponseModel.fromJson(data);
           
           _user = loginResponse.data?.user;
@@ -169,5 +155,9 @@ class AuthProvider with ChangeNotifier {
       _isLoading = false;
       notifyListeners();
     }
+  }
+
+  Future <bool> get hasSeenOnboarding async {
+    return await SharedPreferenceServices.isOnboardingSeen();
   }
 }

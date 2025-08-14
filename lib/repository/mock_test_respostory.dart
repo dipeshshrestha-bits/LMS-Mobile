@@ -78,12 +78,6 @@ class QuizProvider extends ChangeNotifier {
     _timer?.cancel();
   }
 
-  // void resetTimer() {
-  //   _currentIndex = 0;
-  //   _timeLeft = 300;
-  //   notifyListeners();
-  //   }
-
   void setCurrentIndex(int index) {
     _currentIndex = index;
     notifyListeners();
@@ -94,7 +88,6 @@ class QuizProvider extends ChangeNotifier {
     _timeLeft = 300;
     _timer?.cancel();
 
-    // Clear all selected answers
     for (var quiz in allQuizes) {
       for (var question in quiz.questions) {
         question.selectedAnswerIndex = null;
