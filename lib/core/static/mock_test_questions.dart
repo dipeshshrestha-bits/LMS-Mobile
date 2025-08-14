@@ -1,4 +1,4 @@
-import 'package:lms_mobile/model/mock_test_model.dart';
+import 'package:lms_mobile/model/mock_model/mock_test_model.dart';
 
 final quizList = [
   QuizModel(

@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:lms_mobile/model/api%20response/api_response.dart';
-import 'package:lms_mobile/model/user_model.dart';
+import 'package:lms_mobile/model/user_model/user_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class UserRepository {

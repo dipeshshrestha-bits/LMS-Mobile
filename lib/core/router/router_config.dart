@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lms_mobile/view/auth/login_screen.dart';
 import 'package:lms_mobile/view/auth/signup_screen.dart';
-import 'package:lms_mobile/view/cart/cart_screen.dart';
 import 'package:lms_mobile/view/dashboard/dashboard.dart';
 import 'package:lms_mobile/view/home/home_screen.dart';
 import 'package:lms_mobile/view/library_screen.dart';
+
 import 'package:lms_mobile/view/mock_test_screen/quiz_game_screen.dart';
 import 'package:lms_mobile/view/onboarding/getstarted_screen.dart';
 import 'package:lms_mobile/view/onboarding/onboarding_screen.dart';
@@ -118,11 +118,6 @@ class AppRouter {
               path: 'library',
               name: 'library',
               builder: (context, state) => const LibraryScreen(),
-            ),
-            GoRoute(
-              path: 'cart',
-              name: 'cart',
-              builder: (context, state) => CartScreen(),
             ),
             GoRoute(
               path: 'quizgame',

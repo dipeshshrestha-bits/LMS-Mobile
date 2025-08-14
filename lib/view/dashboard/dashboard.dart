@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:lms_mobile/view/cart/cart_screen.dart';
 import 'package:lms_mobile/view/home/home_screen.dart';
 import 'package:lms_mobile/view/library_screen.dart';
 import 'package:lms_mobile/view/mock_test_screen/quiz_game_screen.dart';
@@ -16,7 +15,6 @@ class _CurvedDashboardScreenState extends State<CurvedDashboardScreen> {
   final List<Widget> pages = [
     HomeScreen(),
     LibraryScreen(),
-    CartScreen(),
     QuizGame(),
     ProfileScreen(),
   ];
@@ -24,8 +22,7 @@ class _CurvedDashboardScreenState extends State<CurvedDashboardScreen> {
   final List<String> tabNames = [
     'Home',
     'Library',
-    'Cart',
-    'Mock Test',
+    'Quiz',
     'Profile',
   ];
 
@@ -47,11 +44,7 @@ class _CurvedDashboardScreenState extends State<CurvedDashboardScreen> {
         items: [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(icon: Icon(Icons.book), label: 'Library'),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.shopping_cart),
-            label: 'Cart',
-          ),
-          BottomNavigationBarItem(icon: Icon(Icons.quiz), label: 'Mock Test'),
+          BottomNavigationBarItem(icon: Icon(Icons.quiz), label: 'Quiz'),
           BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
       ),
