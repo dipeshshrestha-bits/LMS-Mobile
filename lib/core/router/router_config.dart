@@ -70,7 +70,7 @@ class AppRouter {
           pageBuilder:
               (context, state) => CustomTransitionPage(
                 key: state.pageKey,
-                child: const OnboardingScreen(),
+                child: const Onboarding(),
                 transitionsBuilder: (
                   context,
                   animation,
