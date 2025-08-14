@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lms_mobile/main.dart';
 
 class GetStartedScreen extends StatelessWidget {
   const GetStartedScreen({super.key});
@@ -7,46 +8,81 @@ class GetStartedScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0D47A1), 
+      backgroundColor: const Color(0xFF1E3A8A), 
       body: SafeArea(
         child: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-      
+              
               SizedBox(
-                height: 250,
-                child: Image.asset(
-                  'assets/onboarding/started.png', 
-                  fit: BoxFit.contain,
+                height: 340,
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    // Blue Circle
+                    Container(
+                      width: 380,
+                      height: 380,
+                      decoration: const BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: Color(0xFF16276B), // Circle blue
+                      ),
+                    ),
+                    // Characters Image
+                    Image.asset(
+                      'assets/onboarding/started.png',
+                      fit: BoxFit.contain,
+                      height: 250,
+                    ),
+                  ],
                 ),
               ),
               const SizedBox(height: 30),
 
               
-              const Text(
-                "Let’s\nget Started",
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 32,
-                  fontWeight: FontWeight.bold,
-                  height: 1.2,
-                ),
-              ),
-              const SizedBox(height: 10),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
 
-              
-              const Text(
-                "Everything start from here.",
-                style: TextStyle(
-                  color: Colors.white70,
-                  fontSize: 16,
-                ),
+                   Text(
+                          "Let’s",
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 35,
+                      fontWeight: FontWeight.bold,
+                      height: 1.2,
+                    ),
+                  ),
+                  
+                   Text(
+                          "get Started",
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 35,
+                      fontWeight: FontWeight.bold,
+                      height: 1.2,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  
+                  Padding(
+                    padding: const EdgeInsets.only(right: 120),
+                    child: const Text(
+                      "Everything start from here.",
+                      style: TextStyle(
+                        color: Colors.white70,
+                        fontSize: 18,
+                      ),
+                    ),
+                  ),
+                ],
               ),
               const SizedBox(height: 40),
 
-     
+            
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 30),
                 child: SizedBox(
@@ -57,7 +93,7 @@ class GetStartedScreen extends StatelessWidget {
                      
                     },
                     icon: Image.asset(
-                      'assets/onboarding/google.png', // Google icon
+                      'assets/onboarding/google.png',
                       height: 24,
                       width: 24,
                     ),
@@ -77,7 +113,7 @@ class GetStartedScreen extends StatelessWidget {
               ),
               const SizedBox(height: 15),
 
-           
+              
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 30),
                 child: SizedBox(
@@ -85,7 +121,7 @@ class GetStartedScreen extends StatelessWidget {
                   height: 50,
                   child: OutlinedButton.icon(
                     onPressed: () {
-                    context.go('/login');
+                      context.go('/login');
                     },
                     icon: const Icon(Icons.email_outlined, color: Colors.white),
                     label: const Text(

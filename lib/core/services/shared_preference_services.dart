@@ -2,6 +2,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class SharedPreferenceServices {
   static const String onboardingKey = 'onboarding_completed';
+   static const String _isLoggedInKey = 'is_logged_in';
 
    static Future<void> init() async {
     final _prefs = await SharedPreferences.getInstance();
@@ -16,5 +17,15 @@ class SharedPreferenceServices {
    static Future<void> setOnboardingSeen(bool bool) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('seenOnboarding', true);
+  }
+
+  static Future<void> setLoggedIn(bool value) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_isLoggedInKey, value);
+  }
+
+  static Future<bool> isLoggedIn() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(_isLoggedInKey) ?? false;
   }
 }
