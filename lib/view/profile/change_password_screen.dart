@@ -658,7 +658,6 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
                           ),
                         ),
                       ),
-
                       SizedBox(height: 50),
                     ],
                   ),

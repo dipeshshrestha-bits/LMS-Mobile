@@ -3,7 +3,6 @@ import 'package:lms_mobile/core/router/router_config.dart';
 import 'package:lms_mobile/core/services/shared_preference_services.dart';
 import 'package:lms_mobile/view_model/auth_view_model.dart';
 import 'package:provider/provider.dart';
-import 'package:lms_mobile/view_model/course_view_model.dart';
 import 'package:lms_mobile/repository/mock_test_respostory.dart';
 
 void main() async {
@@ -28,7 +27,6 @@ class MyApp extends StatelessWidget {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider.value(value: authProvider),
-        ChangeNotifierProvider(create: (_) => CourseProvider()),
         ChangeNotifierProvider(
           create: (_) => QuizProvider(),
         ),

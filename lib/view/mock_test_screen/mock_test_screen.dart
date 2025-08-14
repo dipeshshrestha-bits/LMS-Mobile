@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/view/dashboard/dashboard.dart';
-import 'package:lms_mobile/model/mock_test_model.dart';
+import 'package:lms_mobile/model/mock_model/mock_test_model.dart';
 import 'package:lms_mobile/repository/mock_test_respostory.dart';
 import 'package:lms_mobile/view/mock_test_screen/review_screen.dart';
 import 'package:provider/provider.dart';
