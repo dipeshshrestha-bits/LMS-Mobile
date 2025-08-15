@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/view/home/home_screen.dart';
-import 'package:lms_mobile/view/library_screen.dart';
+import 'package:lms_mobile/view/library/library_screen.dart';
+
 import 'package:lms_mobile/view/mock_test_screen/quiz_game_screen.dart';
 import 'package:lms_mobile/view/profile/profile_screen.dart';
 
@@ -19,12 +20,7 @@ class _CurvedDashboardScreenState extends State<CurvedDashboardScreen> {
     ProfileScreen(),
   ];
 
-  final List<String> tabNames = [
-    'Home',
-    'Library',
-    'Quiz',
-    'Profile',
-  ];
+  final List<String> tabNames = ['Home', 'Library', 'Quiz', 'Profile'];
 
   @override
   Widget build(BuildContext context) {

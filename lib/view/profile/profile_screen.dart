@@ -6,11 +6,10 @@ import 'package:provider/provider.dart';
 
 class ProfileScreen extends StatelessWidget {
   final User? user;
+
   const ProfileScreen({super.key, this.user});
 
-  void onUpgrade() {
-    print('Upgrade tapped!');
-  }
+  void onUpgrade() {}
 
   @override
   Widget build(BuildContext context) {
@@ -22,239 +21,201 @@ class ProfileScreen extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Color(0xff1E3A8A),
         iconTheme: IconThemeData(color: Colors.white),
-        title: Center(
-          child: Text("Profile", style: TextStyle(color: Colors.white)),
+        title: Text("Profile", style: TextStyle(color: Colors.white)),
+        centerTitle: true,
+      ),
+      body: SingleChildScrollView(
+        padding: EdgeInsets.all(16),
+        child: Column(
+          children: [
+            buildProfileHeader(userName, email),
+
+            SizedBox(height: 20),
+
+            buildPremiumCard(),
+
+            SizedBox(height: 30),
+
+            buildMenuItems(context),
+          ],
         ),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(15.0),
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
+    );
+  }
+
+  Widget buildProfileHeader(String? userName, String? email) {
+    return Column(
+      children: [
+        // Profile Picture
+        Container(
+          width: 100,
+          height: 100,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(color: Colors.grey, width: 2),
+          ),
+          child: CircleAvatar(
+            radius: 50,
+            backgroundImage: AssetImage("assets/lms profile.png"),
+            backgroundColor: Colors.grey[200],
+          ),
+        ),
+
+        SizedBox(height: 15),
+
+        Text(
+          userName?.isNotEmpty == true ? userName! : 'User',
+          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+        ),
+
+        SizedBox(height: 5),
+
+        Text(
+          email?.isNotEmpty == true ? email! : 'No email',
+          style: TextStyle(fontSize: 16, color: Colors.grey[600]),
+        ),
+      ],
+    );
+  }
+
+  Widget buildPremiumCard() {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: Color(0xff1E3A8A),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Premium Membership',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                SizedBox(height: 8),
+                Text(
+                  'Upgrade for more features',
+                  style: TextStyle(color: Colors.white70, fontSize: 14),
+                ),
+              ],
+            ),
+          ),
+
+          ElevatedButton(
+            onPressed: onUpgrade,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.white,
+              foregroundColor: Color(0xff1E3A8A),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+            ),
+            child: Text(
+              'Upgrade',
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget buildMenuItems(BuildContext context) {
+    return Column(
+      children: [
+        buildMenuItem(
+          icon: Icons.person_outline,
+          title: "Profile",
+          onTap: () {},
+        ),
+
+        buildMenuItem(
+          icon: Icons.settings_outlined,
+          title: "My Courses",
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => SettingScreen()),
+            );
+          },
+        ),
+
+        // Notifications
+        buildMenuItem(
+          icon: Icons.notifications_none,
+          title: "My Payments",
+          onTap: () {},
+        ),
+
+        buildMenuItem(
+          icon: Icons.bookmark_border_outlined,
+          title: "Bookmarks",
+          onTap: () {},
+        ),
+
+        buildMenuItem(
+          icon: Icons.lock_outlined,
+          title: "Change Password",
+          onTap: () {},
+        ),
+        buildMenuItem(
+          icon: Icons.live_tv_outlined,
+          title: "Live Sessions",
+          onTap: () {},
+        ),
+        buildMenuItem(
+          icon: Icons.privacy_tip_outlined,
+          title: "Privacy Policy",
+          onTap: () {},
+        ),
+        buildMenuItem(
+          icon: Icons.help_outline_sharp,
+          title: "Help",
+          onTap: () {},
+        ),
+        buildMenuItem(
+          icon: Icons.star_border_outlined,
+          title: "Rate and Review",
+          onTap: () {},
+        ),
+      ],
+    );
+  }
+
+  Widget buildMenuItem({
+    required IconData icon,
+    required String title,
+    required VoidCallback onTap,
+  }) {
+    return Container(
+      margin: EdgeInsets.only(bottom: 10),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(8),
+        child: Padding(
+          padding: EdgeInsets.all(16),
+          child: Row(
             children: [
-              Container(
-                width: 110,
-                height: 110,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: Colors.black, // Change to your desired border color
-                    width: 2, // Change to your desired border width
-                  ),
-                ),
-                child: CircleAvatar(
-                  radius: 50,
-                  backgroundImage: AssetImage("assets/lms profile.png"),
-                  backgroundColor: Colors.transparent,
+              Icon(icon, size: 25),
+
+              SizedBox(width: 18),
+
+              Expanded(
+                child: Text(
+                  title,
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
                 ),
               ),
-              SizedBox(height: 10),
-              Column(
-                children: [
-                  Text(
-                    '${userName != null && userName.isNotEmpty ? userName : 'User'}',
-                    style: TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
-                  ),
-                  SizedBox(height: 5),
-                  Text(
-                    '${email != null && email.isNotEmpty ? email : 'email'}',
-                    style: TextStyle(fontWeight: FontWeight.w400, fontSize: 15),
-                  ),
-                  SizedBox(height: 20),
-                  Container(
-                    height: 105,
-                    width: double.maxFinite,
-                    padding: const EdgeInsets.all(20),
-                    decoration: BoxDecoration(
-                      color: Color(0xff1E3A8A),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(
-                                'Premium Membership',
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w400,
-                                  fontSize: 20,
-                                ),
-                              ),
-                              SizedBox(height: 10),
-                              Text(
-                                'Upgrade for more features',
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 15,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        ElevatedButton(
-                          onPressed: onUpgrade,
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.white.withOpacity(0.2),
-                            foregroundColor: Colors.white,
-                            elevation: 0,
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 20,
-                              vertical: 10,
-                            ),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8),
-                              side: BorderSide(
-                                color: Colors.white.withOpacity(0.3),
-                              ),
-                            ),
-                          ),
-                          child: const Text(
-                            'Upgrade',
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(height: 30),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Text(
-                        "Account",
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 20,
-                        ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: 15),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Row(
-                        children: [
-                          Icon(Icons.person_4_outlined),
-                          SizedBox(width: 10),
-                          Text(
-                            "Profile",
-                            style: TextStyle(fontWeight: FontWeight.w500),
-                          ),
-                        ],
-                      ),
-                      Icon(Icons.arrow_forward_ios, size: 16),
-                    ],
-                  ),
-                  SizedBox(height: 20),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Row(
-                        children: [
-                          Icon(Icons.lock_outline_sharp),
-                          SizedBox(width: 10),
-                          Text(
-                            "Settings",
-                            style: TextStyle(fontWeight: FontWeight.w500),
-                          ),
-                        ],
-                      ),
-                      InkWell(
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(builder: (_) => SettingScreen()),
-                          );
-                        },
-                        child: Icon(Icons.arrow_forward_ios, size: 16),
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: 20),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Row(
-                        children: [
-                          Icon(Icons.notifications_none),
-                          SizedBox(width: 10),
-                          Text("Notification"),
-                        ],
-                      ),
-                      InkWell(child: Icon(Icons.arrow_forward_ios, size: 16)),
-                    ],
-                  ),
-                  SizedBox(height: 25),
-                  Text(
-                    "More",
-                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
-                  ),
-                  SizedBox(height: 15),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Row(
-                        children: [
-                          Icon(Icons.privacy_tip_outlined),
-                          SizedBox(width: 10),
-                          Text(
-                            "Privacy Policy",
-                            style: TextStyle(fontWeight: FontWeight.w500),
-                          ),
-                        ],
-                      ),
-                      Icon(Icons.arrow_forward_ios, size: 16),
-                    ],
-                  ),
-                  SizedBox(height: 20),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Row(
-                        children: [
-                          Icon(Icons.help_outline_outlined),
-                          SizedBox(width: 10),
-                          Text(
-                            "Help",
-                            style: TextStyle(fontWeight: FontWeight.w500),
-                          ),
-                        ],
-                      ),
-                      Icon(Icons.arrow_forward_ios, size: 16),
-                    ],
-                  ),
-                  SizedBox(height: 20),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Row(
-                        children: [
-                          Icon(Icons.star_border_outlined),
-                          SizedBox(width: 10),
-                          Text(
-                            "Rate & Review",
-                            style: TextStyle(fontWeight: FontWeight.w500),
-                          ),
-                        ],
-                      ),
-                      Icon(Icons.arrow_forward_ios, size: 16),
-                    ],
-                  ),
-                ],
-              ),
+
+              Icon(Icons.arrow_forward_ios, size: 16, color: Colors.black),
             ],
           ),
         ),
