@@ -82,9 +82,7 @@ class _SignupScreenState extends State<SignupScreen> {
   Widget build(BuildContext context) {
     final userProvider = Provider.of<AuthProvider>(context);
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Color(0xffF1F5F9),
-      ),
+      appBar: AppBar(backgroundColor: Color(0xffF1F5F9)),
       backgroundColor: Color(0xffF1F5F9),
       body: SingleChildScrollView(
         child: SafeArea(
@@ -112,8 +110,16 @@ class _SignupScreenState extends State<SignupScreen> {
                 ),
                 SizedBox(height: 30),
                 Form(
+                  key: _formKey,
                   child: Column(
                     children: [
+                      if (userProvider.errorMessage != null)
+                        Text(
+                          userProvider.errorMessage!,
+                          style: TextStyle(
+                            color: Theme.of(context).colorScheme.error,
+                          ),
+                        ),
                       CustomTextField(
                         controller: _fullNameController,
                         hintText: "Name",
