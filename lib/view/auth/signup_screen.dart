@@ -2,7 +2,6 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lms_mobile/view/auth/login_screen.dart';
-import 'package:lms_mobile/view/widget/custom_text_field.dart';
 import 'package:lms_mobile/view_model/auth_view_model.dart';
 import 'package:provider/provider.dart';
 import 'package:lms_mobile/repository/user_repository.dart';
@@ -87,28 +86,28 @@ class _SignupScreenState extends State<SignupScreen> {
       body: SingleChildScrollView(
         child: SafeArea(
           child: Container(
-            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            padding: EdgeInsets.symmetric(horizontal: 16),
             constraints: const BoxConstraints(maxWidth: 400),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  "Create account!",
+                  "Create a New Account",
                   style: TextStyle(
                     fontSize: 26,
-                    fontWeight: FontWeight.w500,
-                    color: Color(0xff1E3A8A),
+                    fontWeight: FontWeight.w900,
+                    color: Color(0xff222227),
                   ),
                 ),
                 const Text(
-                  "Register to get started",
+                  "Enter your details and begin your journey",
                   style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w400,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w500,
                     color: Color(0xff999999),
                   ),
                 ),
-                SizedBox(height: 30),
+                SizedBox(height: 25),
                 Form(
                   key: _formKey,
                   child: Column(
@@ -120,56 +119,247 @@ class _SignupScreenState extends State<SignupScreen> {
                             color: Theme.of(context).colorScheme.error,
                           ),
                         ),
-                      CustomTextField(
+                      TextFormField(
                         controller: _fullNameController,
-                        hintText: "Name",
-                        prefixIcon: Icons.person_pin,
                         keyboardType: TextInputType.name,
+                        decoration: InputDecoration(
+                          contentPadding: EdgeInsetsGeometry.symmetric(
+                            horizontal: 15,
+                            vertical: 15,
+                          ),
+                          prefixIcon: Icon(Icons.person_pin),
+                          hintText: "Name",
+                          hintStyle: const TextStyle(color: Color(0xffB1B1B1)),
+                          filled: true,
+                          fillColor: const Color(0xffFCFEFD),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10),
+                            borderSide: BorderSide(color: Color(0xffB1B1B1)),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10),
+                            borderSide: BorderSide(color: Color(0xffB1B1B1)),
+                          ),
+                          errorBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10),
+                            borderSide: BorderSide(color: Colors.red, width: 2),
+                          ),
+                          focusedErrorBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10),
+                            borderSide: BorderSide(color: Colors.red, width: 2),
+                          ),
+                        ),
+                        validator: (value) {
+                          if (value == null || value.trim().isEmpty) {
+                            return 'Please enter your full name';
+                          }
+                          if (value.trim().length < 3) {
+                            return 'Name must contain at least 3 characters';
+                          }
+                          return null;
+                        },
                       ),
-                      SizedBox(height: 15),
-                      CustomTextField(
+                      SizedBox(height: 10),
+                      TextFormField(
                         controller: _emailController,
-                        hintText: "Email Address",
-                        prefixIcon: Icons.email_outlined,
                         keyboardType: TextInputType.emailAddress,
+                        decoration: InputDecoration(
+                          contentPadding: EdgeInsetsGeometry.symmetric(
+                            horizontal: 15,
+                            vertical: 15,
+                          ),
+                          prefixIcon: Icon(Icons.email_outlined),
+                          hintText: "Email Address",
+                          hintStyle: const TextStyle(color: Color(0xffB1B1B1)),
+                          filled: true,
+                          fillColor: const Color(0xffFCFEFD),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10),
+                            borderSide: BorderSide(color: Color(0xffB1B1B1)),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10),
+                            borderSide: BorderSide(color: Color(0xffB1B1B1)),
+                          ),
+                          errorBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10),
+                            borderSide: BorderSide(color: Colors.red, width: 2),
+                          ),
+                          focusedErrorBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10),
+                            borderSide: BorderSide(color: Colors.red, width: 2),
+                          ),
+                        ),
+                        validator: (value) {
+                          if (value == null || value.trim().isEmpty) {
+                            return 'Please enter your email';
+                          }
+                          if (!RegExp(
+                            r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
+                          ).hasMatch(value.trim())) {
+                            return 'Please enter a valid email';
+                          }
+                          return null;
+                        },
                       ),
-                      SizedBox(height: 15),
-                      CustomTextField(
+                      SizedBox(height: 10),
+                      TextFormField(
+                        controller: _phoneNumberController,
+                        keyboardType: TextInputType.phone,
+                        decoration: InputDecoration(
+                          contentPadding: EdgeInsetsGeometry.symmetric(
+                            horizontal: 15,
+                            vertical: 15,
+                          ),
+                          prefixIcon: Icon(Icons.phone),
+                          hintText: "Phone Number",
+                          hintStyle: const TextStyle(color: Color(0xffB1B1B1)),
+                          filled: true,
+                          fillColor: const Color(0xffFCFEFD),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10),
+                            borderSide: BorderSide(color: Color(0xffB1B1B1)),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10),
+                            borderSide: BorderSide(color: Color(0xffB1B1B1)),
+                          ),
+                          errorBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10),
+                            borderSide: BorderSide(color: Colors.red, width: 2),
+                          ),
+                          focusedErrorBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10),
+                            borderSide: BorderSide(color: Colors.red, width: 2),
+                          ),
+                        ),
+                        validator: (value) {
+                          if (value == null || value.trim().isEmpty) {
+                            return 'Please enter your phone number';
+                          }
+                          if (!RegExp(
+                            r'^[0-9]{10,15}$',
+                          ).hasMatch(value.trim())) {
+                            return 'Enter 10-15 digit number';
+                          }
+                          return null;
+                        },
+                      ),
+                      SizedBox(height: 10),
+                      TextFormField(
                         controller: _passwordController,
-                        hintText: "Password",
-                        prefixIcon: Icons.lock_outline,
+                        obscureText: _obscurePassword,
                         keyboardType: TextInputType.visiblePassword,
-                        suffixIcon: IconButton(
-                          onPressed: () {
-                            setState(() {
-                              _obscurePassword = !_obscurePassword;
-                            });
-                          },
-                          icon: Icon(
-                            _obscurePassword
-                                ? Icons.visibility_off
-                                : Icons.visibility,
+                        decoration: InputDecoration(
+                          contentPadding: EdgeInsetsGeometry.symmetric(
+                            horizontal: 15,
+                            vertical: 15,
+                          ),
+                          prefixIcon: Icon(Icons.lock_outline),
+                          hintText: "Password",
+                          hintStyle: const TextStyle(color: Color(0xffB1B1B1)),
+                          filled: true,
+                          fillColor: const Color(0xffFCFEFD),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10),
+                            borderSide: BorderSide(color: Color(0xffB1B1B1)),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10),
+                            borderSide: BorderSide(color: Color(0xffB1B1B1)),
+                          ),
+                          errorBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10),
+                            borderSide: BorderSide(color: Colors.red, width: 2),
+                          ),
+                          focusedErrorBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10),
+                            borderSide: BorderSide(color: Colors.red, width: 2),
+                          ),
+                          suffixIcon: IconButton(
+                            icon: Icon(
+                              _obscurePassword
+                                  ? Icons.visibility_off
+                                  : Icons.visibility,
+                            ),
+                            onPressed: () {
+                              setState(
+                                () => _obscurePassword = !_obscurePassword,
+                              );
+                            },
                           ),
                         ),
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Please enter a password';
+                          }
+                          if (value.length < 8) {
+                            return 'Minimum 8 characters';
+                          }
+                          if (!value.contains(RegExp(r'[A-Z]'))) {
+                            return 'Need at least one uppercase character';
+                          }
+                          if (!value.contains(RegExp(r'[0-9]'))) {
+                            return 'Need at least one number';
+                          }
+                          return null;
+                        },
                       ),
-                      SizedBox(height: 15),
-                      CustomTextField(
+                      SizedBox(height: 10),
+                      TextFormField(
                         controller: _confirmPasswordController,
-                        hintText: "Confirm Password",
-                        prefixIcon: Icons.lock_outline,
+                        obscureText: _obscureConfirmPassword,
                         keyboardType: TextInputType.visiblePassword,
-                        suffixIcon: IconButton(
-                          onPressed: () {
-                            setState(() {
-                              _obscurePassword = !_obscurePassword;
-                            });
-                          },
-                          icon: Icon(
-                            _obscurePassword
-                                ? Icons.visibility_off
-                                : Icons.visibility,
+                        decoration: InputDecoration(
+                          contentPadding: EdgeInsetsGeometry.symmetric(
+                            horizontal: 15,
+                            vertical: 15,
+                          ),
+                          prefixIcon: Icon(Icons.lock_outline),
+                          hintText: "Confirm Password",
+                          hintStyle: const TextStyle(color: Color(0xffB1B1B1)),
+                          filled: true,
+                          fillColor: const Color(0xffFCFEFD),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10),
+                            borderSide: BorderSide(color: Color(0xffB1B1B1)),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10),
+                            borderSide: BorderSide(color: Color(0xffB1B1B1)),
+                          ),
+                          errorBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10),
+                            borderSide: BorderSide(color: Colors.red, width: 2),
+                          ),
+                          focusedErrorBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10),
+                            borderSide: BorderSide(color: Colors.red, width: 2),
+                          ),
+                          suffixIcon: IconButton(
+                            icon: Icon(
+                              _obscureConfirmPassword
+                                  ? Icons.visibility_off
+                                  : Icons.visibility,
+                            ),
+                            onPressed: () {
+                              setState(
+                                () =>
+                                    _obscureConfirmPassword =
+                                        !_obscureConfirmPassword,
+                              );
+                            },
                           ),
                         ),
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Please confirm password';
+                          }
+                          if (value != _passwordController.text) {
+                            return 'Passwords do not match';
+                          }
+                          return null;
+                        },
                       ),
                       SizedBox(height: 20),
                       Padding(
@@ -263,14 +453,31 @@ class _SignupScreenState extends State<SignupScreen> {
                       ),
                       elevation: 0,
                     ),
-                    onPressed: _agreeTerms ? () {} : null,
-                    child: const Text(
-                      "Register",
-                      style: TextStyle(fontSize: 16, color: Colors.white),
-                    ),
+                    onPressed:
+                        (_agreeTerms && !userProvider.isLoading)
+                            ? _submitForm
+                            : null,
+                    child:
+                        userProvider.isLoading
+                            ? const SizedBox(
+                              height: 24,
+                              width: 24,
+                              child: CircularProgressIndicator(
+                                color: Colors.white,
+                                strokeWidth: 2,
+                              ),
+                            )
+                            : const Text(
+                              "Register",
+                              style: TextStyle(
+                                fontSize: 16,
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
                   ),
                 ),
-                SizedBox(height: 25),
+                SizedBox(height: 20),
                 Row(
                   children: [
                     const Expanded(child: Divider(thickness: 1)),
@@ -287,7 +494,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     const Expanded(child: Divider(thickness: 1)),
                   ],
                 ),
-                SizedBox(height: 25),
+                SizedBox(height: 20),
                 SizedBox(
                   width: double.infinity,
                   child: OutlinedButton.icon(
@@ -313,7 +520,7 @@ class _SignupScreenState extends State<SignupScreen> {
         ),
       ),
       bottomNavigationBar: Container(
-        height: 80,
+        height: 70,
         width: double.maxFinite,
         decoration: BoxDecoration(color: Color(0xffF6F1EC)),
         child: Center(

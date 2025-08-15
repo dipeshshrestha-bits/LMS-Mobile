@@ -24,15 +24,6 @@ class CustomTextField extends StatelessWidget {
       controller: controller,
       obscureText: obscureText,
       keyboardType: keyboardType,
-      validator: (value) {
-        if (value == null || value.trim().isEmpty) {
-          return 'Please enter your full name';
-        }
-        if (value.trim().length < 3) {
-          return 'Name must be at least 3 characters';
-        }
-        return null;
-      },
       decoration: InputDecoration(
         contentPadding: EdgeInsetsGeometry.symmetric(
           horizontal: 15,
