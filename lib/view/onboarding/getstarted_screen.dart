@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lms_mobile/main.dart';
 
 class GetStartedScreen extends StatelessWidget {
   const GetStartedScreen({super.key});

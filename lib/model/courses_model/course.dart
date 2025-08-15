@@ -5,7 +5,8 @@ class Course {
         required this.thumbnail,
         required this.price,
         required this.highlightTag,
-        required this.category,
+        required this.category,  
+      
     });
 
     final String? title;
