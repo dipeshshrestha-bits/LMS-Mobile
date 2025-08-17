@@ -70,7 +70,7 @@ class UserModel {
   factory UserModel.fromJson(Map<String, dynamic> json) {
     return UserModel(
       id: json["id"],
-      name: json["name"],
+      name: json["name"],``
       email: json["email"],
       phoneNumber: json["phone_number"],
       emailVerifiedAt: json["email_verified_at"],

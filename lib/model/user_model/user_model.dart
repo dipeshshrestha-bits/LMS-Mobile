@@ -18,7 +18,7 @@ class User {
       id: json["id"],
       name: json["name"] ?? '',
       email: json["email"] ?? '',
-      phoneNumber: json["phone_number"],
+      phoneNumber: json["phone_number"] ,
       role: json["role"],
     );
   }
