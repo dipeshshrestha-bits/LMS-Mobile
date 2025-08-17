@@ -42,7 +42,7 @@ class CustomTextField extends StatelessWidget {
           borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide(color: Color(0xffB1B1B1)),
         ),
-        suffixIcon: suffixIcon
+        suffixIcon: suffixIcon,
       ),
     );
   }

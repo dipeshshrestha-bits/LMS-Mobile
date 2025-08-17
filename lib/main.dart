@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/core/router/router_config.dart';
-import 'package:lms_mobile/core/services/course_services.dart';
+
 import 'package:lms_mobile/core/services/shared_preference_services.dart';
-import 'package:lms_mobile/repository/course_repository.dart';
+
 import 'package:lms_mobile/repository/mock_test_respostory.dart';
 import 'package:lms_mobile/view_model/auth_view_model.dart';
-import 'package:lms_mobile/view_model/course_view_mdoel.dart';
+import 'package:lms_mobile/view_model/course/course_category_view_model.dart';
+
 import 'package:provider/provider.dart';
 
 void main() async {
@@ -35,16 +36,8 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider.value(value: authProvider),
 
         // CourseProvider (global)
-        ChangeNotifierProvider(
-          create: (_) => CourseProvider(
-            courseRepository: CourseRepository(
-              courseService: CourseService(),
-            ),
-          ),
-        ),
-
-      
         ChangeNotifierProvider(create: (_) => QuizProvider()),
+        ChangeNotifierProvider(create: (_) => CourseCategoryViewModel()),
       ],
       child: MaterialApp.router(
         title: 'LMS App',

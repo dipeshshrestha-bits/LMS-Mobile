@@ -1,140 +1,63 @@
 import 'package:flutter/material.dart';
-import 'package:lms_mobile/constant/app_color.dart';
-import 'package:lms_mobile/view_model/course_view_mdoel.dart';
+import 'package:lms_mobile/view_model/course/course_category_view_model.dart';
 import 'package:provider/provider.dart';
-import 'package:lms_mobile/repository/course_repository.dart';
-import 'package:lms_mobile/core/services/course_services.dart';
+import 'package:lms_mobile/model/course/course_category_data.dart';
 
-class LibraryScreen extends StatelessWidget {
-  const LibraryScreen({Key? key}) : super(key: key);
+class CourseCategoryScreen extends StatelessWidget {
+  const CourseCategoryScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create:
-          (_) => CourseProvider(
-            courseRepository: CourseRepository(courseService: CourseService()),
-          )..fetchCourses(), // fetch on provider init
+      create: (_) => CourseCategoryViewModel()..getCourseCategories(),
       child: Scaffold(
-        appBar: AppBar(
-          title: const Text(
-            "Courses",
-            style: TextStyle(fontWeight: FontWeight.w500, color: Colors.white),
-          ),
-          backgroundColor: AppColor.primary,
-          actions: [
-            Padding(
-              padding: const EdgeInsets.only(right: 8.0),
-              child: Row(
-                children: [
-                  IconButton(
-                    icon: const Icon(
-                      Icons.bookmark_border,
-                      color: Colors.white,
+        appBar: AppBar(title: const Text('Course Categories')),
+        body: Consumer<CourseCategoryViewModel>(
+          builder: (context, viewModel, child) {
+            if (viewModel.isLoading) {
+              return const Center(child: CircularProgressIndicator());
+            }
+
+            if (viewModel.categories.isEmpty) {
+              // <-- Use getter here
+              return const Center(child: Text('No categories found.'));
+            }
+
+            return ListView.builder(
+              itemCount: viewModel.categories.length,
+              itemBuilder: (context, index) {
+                final category =
+                    viewModel.categories[index]; // <-- Use getter here
+
+                return Card(
+                  margin: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  elevation: 2,
+                  child: ExpansionTile(
+                    title: Text(
+                      category.title ?? "No Title",
+                      style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
-                    onPressed: () {},
+                    subtitle: Text(category.slug ?? ""),
+                    children:
+                        category.subCategory?.map((sub) {
+                          return ListTile(
+                            title: Text(sub.title ?? "No Title"),
+                            subtitle: Text(
+                              "Total courses: ${sub.totalCourse ?? 0}",
+                            ),
+                            leading: const Icon(Icons.book, color: Colors.blue),
+                          );
+                        }).toList() ??
+                        [],
                   ),
-                  IconButton(
-                    icon: const Icon(Icons.download, color: Colors.white),
-                    onPressed: () {},
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-        body: Consumer<CourseProvider>(
-          builder: (context, provider, _) {
-            return Column(
-              children: [
-                // Search TextFormField
-                Padding(
-                  padding: const EdgeInsets.all(12.0),
-                  child: TextFormField(
-                    decoration: InputDecoration(
-                      hintText: 'Search Courses',
-                      prefixIcon: Icon(Icons.search),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      contentPadding: EdgeInsets.symmetric(horizontal: 16),
-                    ),
-                    onChanged: (value) {},
-                  ),
-                ),
-                // Courses List
-                Expanded(
-                  child:
-                      provider.isLoading
-                          ? Center(child: CircularProgressIndicator())
-                          : provider.error != null
-                          ? Center(child: Text(provider.error!))
-                          : provider.courses == null ||
-                              provider.courses!.data!.courses.isEmpty
-                          ? Center(child: Text('No Courses Found'))
-                          : ListView.builder(
-                            itemCount: provider.courses!.data!.courses.length,
-                            itemBuilder: (context, index) {
-                              final course =
-                                  provider.courses!.data!.courses[index];
-                              return Card(
-                                margin: EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                  vertical: 5,
-                                ),
-                                child: Padding(
-                                  padding: const EdgeInsets.all(8.0),
-                                  child: Row(
-                                    children: [
-                                      // Image / Thumbnail
-                                      course.thumbnail != null
-                                          ? Image.network(
-                                            course.thumbnail!,
-                                            width: 100, // bigger width
-                                            height: 100, // bigger height
-                                            fit: BoxFit.cover,
-                                          )
-                                          : CircleAvatar(
-                                            radius: 50, // bigger radius
-                                            child: Icon(Icons.book),
-                                          ),
-                                      SizedBox(width: 12),
-                                      // Text content
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              course.title ?? 'No Title',
-                                              style: TextStyle(
-                                                fontSize: 16,
-                                                fontWeight: FontWeight.bold,
-                                              ),
-                                            ),
-                                            SizedBox(height: 6),
-                                            Text(
-                                              'Price: ${course.price ?? 'Free'}',
-                                            ),
-                                            if (course.highlightTag != null)
-                                              Text(
-                                                course.highlightTag.toString(),
-                                                style: TextStyle(
-                                                  color: Colors.red,
-                                                  fontWeight: FontWeight.bold,
-                                                ),
-                                              ),
-                                          ],
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              );
-                            },
-                          ),
-                ),
-              ],
+                );
+              },
             );
           },
         ),
