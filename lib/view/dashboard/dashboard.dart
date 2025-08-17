@@ -15,7 +15,7 @@ class _CurvedDashboardScreenState extends State<CurvedDashboardScreen> {
 
   final List<Widget> pages = [
     HomeScreen(),
-    CourseCategoryScreen(),
+    CategoryScreen(),
     QuizGame(),
     ProfileScreen(),
   ];
