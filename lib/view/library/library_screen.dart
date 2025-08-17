@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:lms_mobile/constant/app_color.dart';
+import 'package:lms_mobile/core/constant/app_color.dart';
 import 'package:lms_mobile/view_model/course_view_mdoel.dart';
 import 'package:provider/provider.dart';
 import 'package:lms_mobile/repository/course_repository.dart';
 import 'package:lms_mobile/core/services/course_services.dart';
-import 'package:lms_mobile/model/courses_model/course_category.dart';
+import 'package:lms_mobile/model/course/course_category.dart';
 
 class LibraryScreen extends StatelessWidget {
   const LibraryScreen({Key? key}) : super(key: key);

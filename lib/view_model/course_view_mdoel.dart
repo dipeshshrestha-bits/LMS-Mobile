@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:lms_mobile/model/courses_model/course_category.dart';
+import 'package:lms_mobile/model/course/course_category.dart';
 import 'package:lms_mobile/repository/course_repository.dart';
 
 class CourseProvider with ChangeNotifier {

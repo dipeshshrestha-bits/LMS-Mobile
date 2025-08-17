@@ -1,4 +1,4 @@
-import 'package:lms_mobile/model/courses_model/course.dart';
+import 'package:lms_mobile/model/course/course.dart';
 
 class Data {
     Data({

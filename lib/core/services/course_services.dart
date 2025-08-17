@@ -1,13 +1,13 @@
   import 'dart:convert';
   import 'package:http/http.dart' as http;
-  import 'package:lms_mobile/constant/constant.dart';
-  import 'package:lms_mobile/model/courses_model/course_category.dart';
+  import 'package:lms_mobile/core/constant/app_urls.dart' as b;
+  import 'package:lms_mobile/model/course/course_category.dart';
 
   class CourseService {
     final String baseUrl;
 
     
-    CourseService({this.baseUrl = BASE_URL});
+    CourseService({this.baseUrl = b.baseUrl});
 
     Future<CourseCategory?> fetchCourse() async {
       try {

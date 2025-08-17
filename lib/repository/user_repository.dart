@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import 'package:lms_mobile/model/api%20response/api_response.dart';
+import 'package:lms_mobile/data/network/api_response.dart';
 import 'package:lms_mobile/model/user_model/user_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -74,13 +74,13 @@ class UserRepository {
           }
         }
         return ApiResponse<User>(
-          status: response.statusCode,
+          status: Status.error,
           message: errorMessage,
         );
       }
     } catch (e) {
       return ApiResponse<User>(
-        status: 500,
+        status: Status.error,
         message: 'Network error: ${e.toString()}',
       );
     }

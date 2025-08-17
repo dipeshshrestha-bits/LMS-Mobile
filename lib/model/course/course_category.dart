@@ -1,4 +1,4 @@
-import 'package:lms_mobile/model/courses_model/data.dart';
+import 'package:lms_mobile/model/course/data.dart';
 
 class CourseCategory {
     CourseCategory({
