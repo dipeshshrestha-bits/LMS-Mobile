@@ -99,65 +99,67 @@ class AuthProvider with ChangeNotifier {
   }
 
   Future<void> registerUser({
-    required String fullName,
-    required String email,
-    required String password,
-    required String phoneNumber,
-    required String confirmPassword
-  }) async {
-    _isLoading = true;
-    _errorMessage = null;
-    notifyListeners();
+  required String fullName,
+  required String email,
+  required String password,
+  required String phoneNumber,
+  required String confirmPassword
+}) async {
+  _isLoading = true;
+  _errorMessage = null;
+  notifyListeners();
 
-    try {
-      final response = await http.post(
-        Uri.parse("$_baseUrl/register"),
-        headers: {
-          "Accept": "application/json",
-          "Content-Type": "application/json",
-        },
-        body: jsonEncode({
-          "name": fullName,
-          "email": email,
-          "password": password,
-          "confirmpassword":confirmPassword,
-          "phone": phoneNumber,
-        }),
-      );
+  try {
+    final response = await http.post(
+      Uri.parse("$_baseUrl/register"),
+      headers: {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+      },
+      body: jsonEncode({
+        "fullname": fullName,
+        "email": email,
+        "password": password,
+        "cpassword": confirmPassword,  
+        "phone_number": phoneNumber,
+      }),
+    );
 
-      final data = jsonDecode(response.body);
+    final data = jsonDecode(response.body);
 
-      if (response.statusCode == 200 || response.statusCode == 201) {
-        if (data['status'] == true) {
-          final loginResponse = LoginResponseModel.fromJson(data);
-          
-          _user = loginResponse.data?.user;
-          _token = loginResponse.data?.token;
-
-          final prefs = await SharedPreferences.getInstance();
-          if (_token != null) await prefs.setString('token', _token!);
-          if (_user != null) await prefs.setString('user', jsonEncode(_user!.toJson()));
-
-          _isLoading = false;
-          notifyListeners();
-        } else {
-          _errorMessage = data["message"] ?? "Registration failed";
-          _isLoading = false;
-          notifyListeners();
-        }
-      } else {
-        _errorMessage = data["message"] ?? "Registration failed";
+    if (response.statusCode == 200 || response.statusCode == 201) {
+      if (data['status'] == 200) {
+        _user = UserModel(
+          id: null,
+          name: fullName,
+          email: email,
+          phoneNumber: phoneNumber,
+          role: null, emailVerifiedAt: null, createdAt: null, updatedAt: null,
+        );
+        
         _isLoading = false;
         notifyListeners();
+        return; 
       }
-    } catch (e) {
-      _errorMessage = "An error occurred: ${e.toString()}";
-      _isLoading = false;
-      notifyListeners();
     }
+    
+    String errorMessage = "Registration failed";
+    if (data is Map<String, dynamic> && data.containsKey('message')) {
+      errorMessage = data['message'];
+    }
+    
+    _errorMessage = errorMessage;
+    _isLoading = false;
+    notifyListeners();
+    
+  } catch (e) {
+    _errorMessage = "Network error: ${e.toString()}";
+    _isLoading = false;
+    notifyListeners();
   }
+}
 
-  Future <bool> get hasSeenOnboarding async {
+  Future<bool> get hasSeenOnboarding async {
     return await SharedPreferenceServices.isOnboardingSeen();
   }
 }

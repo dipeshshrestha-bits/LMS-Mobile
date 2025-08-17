@@ -23,7 +23,7 @@ class UserRepository {
         'fullname': fullName,
         'email': email,
         'password': password,
-        'confirmpassword': confirmPassword,
+        'cpassword': confirmPassword,
         'phone_number': phoneNumber,
       });
 

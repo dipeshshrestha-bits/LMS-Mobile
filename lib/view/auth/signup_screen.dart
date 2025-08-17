@@ -40,6 +40,16 @@ class _SignupScreenState extends State<SignupScreen> {
   Future<void> _submitForm() async {
     if (!_formKey.currentState!.validate()) return;
 
+    if (!_agreeTerms) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Please agree to the terms and conditions"),
+          backgroundColor: Colors.red,
+        ),
+      );
+      return;
+    }
+
     final userProvider = Provider.of<AuthProvider>(context, listen: false);
 
     try {
@@ -51,19 +61,34 @@ class _SignupScreenState extends State<SignupScreen> {
         confirmPassword: _confirmPasswordController.text.trim(),
       );
 
-      if (userProvider.user != null && mounted) {
+      if (userProvider.user != null &&
+          userProvider.errorMessage == null &&
+          mounted) {
+        // Success!
         await userRepository.saveUserName(userProvider.user?.name ?? 'User');
+
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
-              content: Text("Account created successfully!"),
+              content: Text(
+                "Account created successfully! Please check your email to verify your account before logging in.",
+              ),
               backgroundColor: Colors.green,
+              duration: Duration(seconds: 5),
             ),
           );
+
           Navigator.of(
             context,
           ).pushReplacement(MaterialPageRoute(builder: (_) => LoginScreen()));
         }
+      } else if (userProvider.errorMessage != null && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(userProvider.errorMessage!),
+            backgroundColor: Colors.red,
+          ),
+        );
       }
     } catch (e) {
       if (mounted) {
