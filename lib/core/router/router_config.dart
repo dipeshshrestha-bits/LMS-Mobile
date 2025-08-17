@@ -118,7 +118,7 @@ class AppRouter {
             GoRoute(
               path: 'library',
               name: 'library',
-              builder: (context, state) => const LibraryScreen(),
+              builder: (context, state) => const CourseCategoryScreen(),
             ),
             GoRoute(
               path: 'quizgame',
