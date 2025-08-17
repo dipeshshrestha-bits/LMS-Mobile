@@ -7,7 +7,7 @@ class CourseCategoryViewModel extends ChangeNotifier {
   bool get isLoading => _isLoading;
 
   List<Categories> _categories = [];
-  List<Categories> get categories => _categories; 
+  List<Categories> get categories => _categories;
 
   final CourseCategoryRepo _courseCategoryRepo = CourseCategoryRepo();
 
@@ -16,8 +16,14 @@ class CourseCategoryViewModel extends ChangeNotifier {
     notifyListeners();
 
     final response = await _courseCategoryRepo.getCourseCategories();
+
     if (response.success) {
-      _categories = response.data?.data?.categories ?? [];
+      final categories = response.data?.data?.categories ?? [];
+      print("Fetched categories count: ${categories.length}");
+      categories.forEach((c) => print("Category title: ${c.title}"));
+      _categories = categories;
+    } else {
+      print("Failed to fetch categories: ${response.message}");
     }
 
     _isLoading = false;

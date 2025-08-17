@@ -1,4 +1,4 @@
-const String baseUrl="https://lms.neptechpal.com.np/api"; 
+
 class AppUrls{
 
   static const String baseUrl="https://lms.neptechpal.com.np/api";
@@ -10,4 +10,6 @@ class AppUrls{
   static const String categoryList = "$categoryBase/list";
   static const String categorySearch = "$categoryBase/search";
   static const String categorySubcategories = "$categoryBase/subcategories";
+
+
 }

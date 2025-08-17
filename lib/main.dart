@@ -6,6 +6,7 @@ import 'package:lms_mobile/core/services/shared_preference_services.dart';
 import 'package:lms_mobile/repository/mock_test_respostory.dart';
 import 'package:lms_mobile/view_model/auth_view_model.dart';
 import 'package:lms_mobile/view_model/course/course_category_view_model.dart';
+import 'package:lms_mobile/view_model/course/course_view_model.dart';
 
 import 'package:provider/provider.dart';
 
@@ -34,7 +35,7 @@ class MyApp extends StatelessWidget {
       providers: [
         // AuthProvider
         ChangeNotifierProvider.value(value: authProvider),
-
+        ChangeNotifierProvider(create:(_)=>CourseViewModel()),
         // CourseProvider (global)
         ChangeNotifierProvider(create: (_) => QuizProvider()),
         ChangeNotifierProvider(create: (_) => CourseCategoryViewModel()),
