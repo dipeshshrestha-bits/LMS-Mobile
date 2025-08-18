@@ -50,7 +50,7 @@ class Courses {
   String? slug;
   String? thumbnail;
   String? price;
-  Null? highlightTag;
+  Null highlightTag;
   String? category;
 
   Courses(
@@ -61,14 +61,15 @@ class Courses {
       this.highlightTag,
       this.category});
 
-  Courses.fromJson(Map<String, dynamic> json) {
-    title = json['title'];
-    slug = json['slug'];
-    thumbnail = json['thumbnail'];
-    price = json['price'];
-    highlightTag = json['highlight_tag'];
-    category = json['category'];
-  }
+Courses.fromJson(Map<String, dynamic> json) {
+  title = json['title'];
+  slug = json['slug'];
+  thumbnail = json['thumbnail'];
+  price = json['price'];
+  highlightTag = json['highlight_tag'];
+  category = (json['category'] ?? '').trim().toLowerCase(); // normalize
+}
+
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();

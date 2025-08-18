@@ -1,3 +1,5 @@
+import 'package:lms_mobile/model/course/course.dart';
+
 class CategoriesData {
   int? status;
   Data? data;
@@ -50,11 +52,14 @@ class Categories {
   String? slug;
   List<SubCategory>? subCategory;
 
+  List<Courses>? courses;
+
   Categories({this.title, this.slug, this.subCategory});
 
   Categories.fromJson(Map<String, dynamic> json) {
     title = json['title'];
-    slug = json['slug'];
+    slug = (json['slug'] ?? '').trim().toLowerCase(); // normalize
+
     if (json['sub-category'] != null) {
       subCategory = <SubCategory>[];
       json['sub-category'].forEach((v) {
@@ -70,7 +75,7 @@ class Categories {
     if (this.subCategory != null) {
       data['sub-category'] = this.subCategory!.map((v) => v.toJson()).toList();
     }
-    return data;
+    return data;  
   }
 }
 
