@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/model/course/course.dart';
 import 'package:lms_mobile/repository/course/course_repository.dart';
-import 'package:lms_mobile/data/network/api_response.dart';
 
 class CourseViewModel extends ChangeNotifier {
   bool _isLoading = false;
@@ -12,10 +11,22 @@ class CourseViewModel extends ChangeNotifier {
 
   final CourseRepository _courseRepository = CourseRepository();
 
+  bool _isDisposed = false; // ✅ track disposal
+
+  @override
+  void dispose() {
+    _isDisposed = true;
+    super.dispose();
+  }
+
+  void safeNotifyListeners() {
+    if (!_isDisposed) notifyListeners();
+  }
+
   /// Fetch courses by category slug
-  getCoursesByCategory(String categorySlug) async {
+  Future<void> getCoursesByCategory(String categorySlug) async {
     _isLoading = true;
-    notifyListeners();
+    safeNotifyListeners();
 
     print("Fetching courses for slug: $categorySlug");
     final response = await _courseRepository.getCourses(categorySlug);
@@ -31,6 +42,6 @@ class CourseViewModel extends ChangeNotifier {
     }
 
     _isLoading = false;
-    notifyListeners();
+    safeNotifyListeners(); // ✅ safe call
   }
 }

@@ -30,3 +30,4 @@ class CourseCategoryViewModel extends ChangeNotifier {
     notifyListeners();
   }
 }
+  

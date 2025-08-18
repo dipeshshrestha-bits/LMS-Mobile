@@ -8,11 +8,11 @@ class CourseCategoryRepo {
 
   Future<ApiResponse<CategoriesData>> getCourseCategories() async {
     try {
-      final response = await _networkApiService.getResponse(AppUrls.courseCategory);
+      final response = await _networkApiService.getResponse(AppUrls.courseCategory);//fetching the data
 
       print("Raw API response: ${response.data}");
 
-      if (response.success && response.data != null) {
+      if (response.success && response.data != null) {     ///checking the response
         try {
           final categoriesData = CategoriesData.fromJson(response.data);
           print("Parsed categories count: ${categoriesData.data?.categories?.length}");
