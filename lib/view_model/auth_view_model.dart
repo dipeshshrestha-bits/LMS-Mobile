@@ -22,10 +22,6 @@ class AuthProvider with ChangeNotifier {
 
   final String _baseUrl = "https://lms.neptechpal.com.np/api/auth";
 
-  get error => null;
-
-  get successMessage => null;
-
   VoidCallback? onLogoutCallback;
 
   void setLogoutCallback(VoidCallback callback) {
@@ -102,7 +98,7 @@ class AuthProvider with ChangeNotifier {
     notifyListeners();
   }
 
-Future<void> registerUser({
+  Future<void> registerUser({
     required String fullName,
     required String email,
     required String password,
@@ -112,16 +108,10 @@ Future<void> registerUser({
     _isLoading = true;
     _errorMessage = null;
     _user = null;
-    _registrationSuccess = false; 
+    _registrationSuccess = false;
     notifyListeners();
 
     try {
-      print('Registration request data:');
-      print('fullName: $fullName');
-      print('email: $email');
-      print('phoneNumber: $phoneNumber');
-      print('password length: ${password.length}');
-
       final response = await http.post(
         Uri.parse("$_baseUrl/register"),
         headers: {
@@ -137,137 +127,71 @@ Future<void> registerUser({
         }),
       );
 
-      print('Registration response status: ${response.statusCode}');
-      print('Registration response body: ${response.body}');
-
       final data = jsonDecode(response.body);
 
-      // Handle successful registration (200 or 201)
+      // Handle success
       if (response.statusCode == 200 || response.statusCode == 201) {
         bool isSuccess = false;
-
         if (data is Map<String, dynamic>) {
-          // Check if status field exists and indicates success
           if (data.containsKey('status')) {
-            isSuccess = data['status'] == 200 || 
-                        data['status'] == 201 || 
+            isSuccess = data['status'] == 200 ||
+                        data['status'] == 201 ||
                         data['status'] == 'success';
           } else {
-            // If no status field, assume success for 200/201 status codes
             isSuccess = true;
           }
         }
 
         if (isSuccess) {
-          if (data['data'] != null && data['data'] is Map) {
-            try {
-              _user = User.fromJson(data['data']);
-            } catch (e) {
-              print('Error parsing user data from response: $e');
-              _user = User(
-                id: null,
-                name: fullName,
-                email: email,
-                phoneNumber: phoneNumber,
-                role: null,
-                emailVerifiedAt: null,
-                createdAt: DateTime.now(),
-                updatedAt: DateTime.now(),
-              );
-            }
-          } else {
-            _user = User(
-              id: null,
-              name: fullName,
-              email: email,
-              phoneNumber: phoneNumber,
-              role: null,
-              emailVerifiedAt: null,
-              createdAt: DateTime.now(),
-              updatedAt: DateTime.now(),
-            );
-          }
+          _user = data['data'] != null && data['data'] is Map
+              ? User.fromJson(data['data'])
+              : User(
+                  id: null,
+                  name: fullName,
+                  email: email,
+                  phoneNumber: phoneNumber,
+                  role: null,
+                  emailVerifiedAt: null,
+                  createdAt: DateTime.now(),
+                  updatedAt: DateTime.now(),
+                );
 
           _isLoading = false;
+          _registrationSuccess = true;
           _errorMessage = null;
-          _registrationSuccess = true; // Set success flag
-          print('Registration SUCCESS: User created, success flag set to true');
           notifyListeners();
-          return; // Success - exit method
+          return;
         }
       }
 
-      // Handle validation errors and other errors
-      String errorMessage = "Registration failed";
-
-      if (data is Map<String, dynamic>) {
-        // Priority 1: Check for direct message field
-        if (data.containsKey('message') && data['message'] != null) {
-          errorMessage = data['message'].toString();
-        }
-        // Priority 2: Check for validation errors in 'errors' field (Laravel style)
-        else if (data.containsKey('errors') && data['errors'] is Map) {
-          final validationErrors = data['errors'] as Map<String, dynamic>;
-          
-          for (var field in validationErrors.keys) {
-            final fieldErrors = validationErrors[field];
-            if (fieldErrors is List && fieldErrors.isNotEmpty) {
-              errorMessage = "${fieldErrors[0].toString()}";
-              break;
-            } else if (fieldErrors is String) {
-              errorMessage = fieldErrors;
-              break;
-            }
-          }
-        }
-        // Priority 3: Check for validation errors in 'data' field
-        else if (data.containsKey('data') && data['data'] is Map) {
-          final validationErrors = data['data'] as Map<String, dynamic>;
-
-          for (var field in validationErrors.keys) {
-            final fieldErrors = validationErrors[field];
-            if (fieldErrors is List && fieldErrors.isNotEmpty) {
-              errorMessage = "${fieldErrors[0].toString()}";
-              break;
-            } else if (fieldErrors is String) {
-              errorMessage = fieldErrors;
-              break;
-            }
-          }
-        }
-        // Priority 4: Check for specific field errors directly in response
-        else {
-          final commonFields = ['email', 'password', 'phone_number', 'fullname', 'name'];
-          for (String field in commonFields) {
-            if (data.containsKey(field) && data[field] is List) {
-              final fieldErrors = data[field] as List;
-              if (fieldErrors.isNotEmpty) {
-                errorMessage = "${fieldErrors[0].toString()}";
-                break;
-              }
-            }
+      String? emailError;
+      if (data is Map<String, dynamic> && data.containsKey('data') && data['data'] is Map) {
+        final validationErrors = data['data'] as Map<String, dynamic>;
+        if (validationErrors.containsKey('email')) {
+          final emailField = validationErrors['email'];
+          if (emailField is List && emailField.isNotEmpty) {
+            emailError = emailField[0].toString();
+          } else if (emailField is String) {
+            emailError = emailField;
           }
         }
       }
 
-      print('Registration FAILED: $errorMessage');
-      _errorMessage = errorMessage;
+      _errorMessage = emailError ?? "Registration failed";
+      _registrationSuccess = false;
       _user = null;
-      _registrationSuccess = false; // Ensure success flag is false
       _isLoading = false;
       notifyListeners();
 
     } catch (e) {
-      print('Registration network error: $e');
       _errorMessage = "Network error: Please check your connection and try again.";
       _user = null;
-      _registrationSuccess = false; // Ensure success flag is false
+      _registrationSuccess = false;
       _isLoading = false;
       notifyListeners();
     }
   }
 
-  // Add method to reset registration state
   void resetRegistrationState() {
     _registrationSuccess = false;
     _errorMessage = null;

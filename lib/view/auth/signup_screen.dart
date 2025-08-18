@@ -38,60 +38,71 @@ class _SignupScreenState extends State<SignupScreen> {
   }
 
   Future<void> _submitForm() async {
-  if (!_formKey.currentState!.validate()) return;
+    setState(() {
+      backendErrors["email"] = null;
+    });
 
-  if (!_agreeTerms) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text("Please agree to the terms and conditions"),
-        backgroundColor: Colors.red,
-      ),
-    );
-    return;
-  }
+    if (!_formKey.currentState!.validate()) return;
 
-  final authProvider = Provider.of<AuthProvider>(context, listen: false);
+    if (!_agreeTerms) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Center(
+            child: Text("Please agree to the terms and conditions"),
+          ),
+          backgroundColor: Colors.red,
+        ),
+      );
+      return;
+    }
 
-  // Reset registration state before starting
-  authProvider.resetRegistrationState();
+    final authProvider = Provider.of<AuthProvider>(context, listen: false);
 
-  try {
-    // Call registerUser and await the result
-    await authProvider.registerUser(
-      fullName: _fullNameController.text.trim(),
-      email: _emailController.text.trim(),
-      password: _passwordController.text.trim(),
-      phoneNumber: _phoneNumberController.text.trim(),
-      confirmPassword: _confirmPasswordController.text.trim(),
-    );
+    authProvider.resetRegistrationState();
 
-    if (mounted) {
+    try {
+      await authProvider.registerUser(
+        fullName: _fullNameController.text.trim(),
+        email: _emailController.text.trim(),
+        password: _passwordController.text.trim(),
+        phoneNumber: _phoneNumberController.text.trim(),
+        confirmPassword: _confirmPasswordController.text.trim(),
+      );
+
+      if (!mounted) return;
+
+      setState(() {
+        backendErrors["email"] = null;
+      });
+
       if (authProvider.registrationSuccess) {
-        // Success!
         print('Registration successful - navigating to login');
-        
+
         await userRepository.saveUserName(authProvider.user?.name ?? 'User');
 
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text(
-              "Account created successfully! Please check your email to verify your account before logging in.",
-            ),
+            content: Center(child: Text("Account created successfully!")),
             backgroundColor: Colors.green,
             duration: Duration(seconds: 5),
           ),
         );
 
-        // Small delay to show the success message
         await Future.delayed(const Duration(milliseconds: 500));
 
-        Navigator.of(context).pushReplacement(
-          MaterialPageRoute(builder: (_) => LoginScreen()),
-        );
+        Navigator.of(
+          context,
+        ).pushReplacement(MaterialPageRoute(builder: (_) => LoginScreen()));
+      } else if (authProvider.errorMessage != null &&
+          authProvider.errorMessage!.toLowerCase().contains("email")) {
+        setState(() {
+          backendErrors["email"] = authProvider.errorMessage;
+        });
       } else if (authProvider.errorMessage != null) {
-        // Show error message
-        print('Registration failed - showing error: ${authProvider.errorMessage}');
-        
+        print(
+          'Registration failed - showing error: ${authProvider.errorMessage}',
+        );
+
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(authProvider.errorMessage!),
@@ -100,30 +111,32 @@ class _SignupScreenState extends State<SignupScreen> {
           ),
         );
       } else {
-        // This shouldn't happen, but handle it
-        print('Registration completed but no success flag and no error');
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text("Registration status unclear. Please try logging in."),
+            content: Text(
+              "Registration status unclear. Please try logging in.",
+            ),
             backgroundColor: Colors.orange,
             duration: Duration(seconds: 3),
           ),
         );
       }
-    }
-  } catch (e) {
-    print('Exception in _submitForm: $e');
-    if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text("An unexpected error occurred: ${e.toString()}"),
-          backgroundColor: Colors.red,
-          duration: Duration(seconds: 5),
-        ),
-      );
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Center(
+              child: Text("An unexpected error occurred: ${e.toString()}"),
+            ),
+            backgroundColor: Colors.red,
+            duration: Duration(seconds: 5),
+          ),
+        );
+      }
     }
   }
-}
+
+  Map<String, String?> backendErrors = {"email": null};
 
   @override
   Widget build(BuildContext context) {
@@ -160,13 +173,6 @@ class _SignupScreenState extends State<SignupScreen> {
                   key: _formKey,
                   child: Column(
                     children: [
-                      if (userProvider.errorMessage != null)
-                        Text(
-                          userProvider.errorMessage!,
-                          style: TextStyle(
-                            color: Theme.of(context).colorScheme.error,
-                          ),
-                        ),
                       TextFormField(
                         controller: _fullNameController,
                         keyboardType: TextInputType.name,
@@ -175,9 +181,16 @@ class _SignupScreenState extends State<SignupScreen> {
                             horizontal: 15,
                             vertical: 15,
                           ),
-                          prefixIcon: Icon(Icons.person_pin),
-                          hintText: "Name",
-                          hintStyle: const TextStyle(color: Color(0xffB1B1B1)),
+                          prefixIcon: Icon(Icons.person_outline),
+                          labelText: "Full Name",
+                          labelStyle: TextStyle(
+                            color: Color(0xffB1B1B1),
+                            fontSize: 14,
+                          ),
+                          floatingLabelStyle: TextStyle(
+                            color: Color(0xff888888),
+                            fontSize: 14,
+                          ),
                           filled: true,
                           fillColor: const Color(0xffFCFEFD),
                           enabledBorder: OutlineInputBorder(
@@ -186,7 +199,7 @@ class _SignupScreenState extends State<SignupScreen> {
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
-                            borderSide: BorderSide(color: Color(0xffB1B1B1)),
+                            borderSide: BorderSide(color: Color(0xff888888)),
                           ),
                           errorBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
@@ -196,10 +209,11 @@ class _SignupScreenState extends State<SignupScreen> {
                             borderRadius: BorderRadius.circular(10),
                             borderSide: BorderSide(color: Colors.red, width: 2),
                           ),
+                          floatingLabelBehavior: FloatingLabelBehavior.auto,
                         ),
                         validator: (value) {
                           if (value == null || value.trim().isEmpty) {
-                            return 'Please enter your full name';
+                            return 'Full name is required';
                           }
                           if (value.trim().length < 3) {
                             return 'Name must contain at least 3 characters';
@@ -217,8 +231,15 @@ class _SignupScreenState extends State<SignupScreen> {
                             vertical: 15,
                           ),
                           prefixIcon: Icon(Icons.email_outlined),
-                          hintText: "Email Address",
-                          hintStyle: const TextStyle(color: Color(0xffB1B1B1)),
+                          labelText: "Email Address",
+                          labelStyle: TextStyle(
+                            color: Color(0xffB1B1B1),
+                            fontSize: 14,
+                          ),
+                          floatingLabelStyle: TextStyle(
+                            color: Color(0xff888888),
+                            fontSize: 14,
+                          ),
                           filled: true,
                           fillColor: const Color(0xffFCFEFD),
                           enabledBorder: OutlineInputBorder(
@@ -227,7 +248,7 @@ class _SignupScreenState extends State<SignupScreen> {
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
-                            borderSide: BorderSide(color: Color(0xffB1B1B1)),
+                            borderSide: BorderSide(color: Color(0xff888888)),
                           ),
                           errorBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
@@ -237,6 +258,8 @@ class _SignupScreenState extends State<SignupScreen> {
                             borderRadius: BorderRadius.circular(10),
                             borderSide: BorderSide(color: Colors.red, width: 2),
                           ),
+                          errorText: backendErrors["email"],
+                          floatingLabelBehavior: FloatingLabelBehavior.auto,
                         ),
                         validator: (value) {
                           if (value == null || value.trim().isEmpty) {
@@ -260,8 +283,15 @@ class _SignupScreenState extends State<SignupScreen> {
                             vertical: 15,
                           ),
                           prefixIcon: Icon(Icons.phone),
-                          hintText: "Phone Number",
-                          hintStyle: const TextStyle(color: Color(0xffB1B1B1)),
+                          labelText: "Phone Number",
+                          labelStyle: TextStyle(
+                            color: Color(0xffB1B1B1),
+                            fontSize: 14,
+                          ),
+                          floatingLabelStyle: TextStyle(
+                            color: Color(0xff888888),
+                            fontSize: 14,
+                          ),
                           filled: true,
                           fillColor: const Color(0xffFCFEFD),
                           enabledBorder: OutlineInputBorder(
@@ -270,7 +300,7 @@ class _SignupScreenState extends State<SignupScreen> {
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
-                            borderSide: BorderSide(color: Color(0xffB1B1B1)),
+                            borderSide: BorderSide(color: Color(0xff888888)),
                           ),
                           errorBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
@@ -280,6 +310,7 @@ class _SignupScreenState extends State<SignupScreen> {
                             borderRadius: BorderRadius.circular(10),
                             borderSide: BorderSide(color: Colors.red, width: 2),
                           ),
+                          floatingLabelBehavior: FloatingLabelBehavior.auto,
                         ),
                         validator: (value) {
                           if (value == null || value.trim().isEmpty) {
@@ -304,8 +335,15 @@ class _SignupScreenState extends State<SignupScreen> {
                             vertical: 15,
                           ),
                           prefixIcon: Icon(Icons.lock_outline),
-                          hintText: "Password",
-                          hintStyle: const TextStyle(color: Color(0xffB1B1B1)),
+                          labelText: "Password",
+                          labelStyle: TextStyle(
+                            color: Color(0xffB1B1B1),
+                            fontSize: 14,
+                          ),
+                          floatingLabelStyle: TextStyle(
+                            color: Color(0xff888888),
+                            fontSize: 14,
+                          ),
                           filled: true,
                           fillColor: const Color(0xffFCFEFD),
                           enabledBorder: OutlineInputBorder(
@@ -314,7 +352,7 @@ class _SignupScreenState extends State<SignupScreen> {
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
-                            borderSide: BorderSide(color: Color(0xffB1B1B1)),
+                            borderSide: BorderSide(color: Color(0xff888888)),
                           ),
                           errorBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
@@ -336,6 +374,7 @@ class _SignupScreenState extends State<SignupScreen> {
                               );
                             },
                           ),
+                          floatingLabelBehavior: FloatingLabelBehavior.auto,
                         ),
                         validator: (value) {
                           if (value == null || value.isEmpty) {
@@ -364,8 +403,15 @@ class _SignupScreenState extends State<SignupScreen> {
                             vertical: 15,
                           ),
                           prefixIcon: Icon(Icons.lock_outline),
-                          hintText: "Confirm Password",
-                          hintStyle: const TextStyle(color: Color(0xffB1B1B1)),
+                          labelText: "Confirm Password",
+                          labelStyle: TextStyle(
+                            color: Color(0xffB1B1B1),
+                            fontSize: 14,
+                          ),
+                          floatingLabelStyle: TextStyle(
+                            color: Color(0xff888888),
+                            fontSize: 14,
+                          ),
                           filled: true,
                           fillColor: const Color(0xffFCFEFD),
                           enabledBorder: OutlineInputBorder(
@@ -374,7 +420,7 @@ class _SignupScreenState extends State<SignupScreen> {
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
-                            borderSide: BorderSide(color: Color(0xffB1B1B1)),
+                            borderSide: BorderSide(color: Color(0xff888888)),
                           ),
                           errorBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
@@ -398,6 +444,7 @@ class _SignupScreenState extends State<SignupScreen> {
                               );
                             },
                           ),
+                          floatingLabelBehavior: FloatingLabelBehavior.auto,
                         ),
                         validator: (value) {
                           if (value == null || value.isEmpty) {
