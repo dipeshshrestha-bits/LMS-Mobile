@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/model/course/course_category_data.dart';
 import 'package:lms_mobile/repository/course/course_category_repo.dart';
+import 'package:lms_mobile/repository/course/course_repository.dart';
 
 class CourseCategoryViewModel extends ChangeNotifier {
   bool _isLoading = false;
@@ -10,24 +11,43 @@ class CourseCategoryViewModel extends ChangeNotifier {
   List<Categories> get categories => _categories;
 
   final CourseCategoryRepo _courseCategoryRepo = CourseCategoryRepo();
+  final CourseRepository _courseRepository = CourseRepository();
 
-  getCourseCategories() async {
-    _isLoading = true;
-    notifyListeners();
+  bool _isDisposed = false;
 
-    final response = await _courseCategoryRepo.getCourseCategories();
-
-    if (response.success) {
-      final categories = response.data?.data?.categories ?? [];
-      print("Fetched categories count: ${categories.length}");
-      categories.forEach((c) => print("Category title: ${c.title}"));
-      _categories = categories;
-    } else {
-      print("Failed to fetch categories: ${response.message}");
-    }
-
-    _isLoading = false;
-    notifyListeners();
+  @override
+  void dispose() {
+    _isDisposed = true;
+    super.dispose();
   }
+
+  void safeNotifyListeners() {
+    if (!_isDisposed) notifyListeners();
+  }
+
+  /// Fetch categories and attach first 3 courses per category
+Future<void> getCategoriesWithCourses() async {
+  _isLoading = true;
+  safeNotifyListeners();
+
+  // Fetch categories
+  final categoryResponse = await _courseCategoryRepo.getCourseCategories();
+  final categoriesList = categoryResponse.data?.data?.categories ?? [];
+
+  // Fetch courses **per category only**
+  for (var category in categoriesList) {
+    final coursesResponse =
+        await _courseRepository.getCourses(category.slug ?? "");
+    final catCourses = coursesResponse.data?.data?.courses ?? [];
+
+    // Attach all courses for this category
+    category.courses = catCourses;
+  }
+
+  _categories = categoriesList;
+  _isLoading = false;
+  safeNotifyListeners();
 }
-  
+
+
+}

@@ -4,7 +4,7 @@ import 'package:lms_mobile/view/auth/login_screen.dart';
 import 'package:lms_mobile/view/auth/signup_screen.dart';
 import 'package:lms_mobile/view/dashboard/dashboard.dart';
 import 'package:lms_mobile/view/home/home_screen.dart';
-import 'package:lms_mobile/view/library/library_screen.dart';
+import 'package:lms_mobile/view/library/course/library_screen.dart';
 import 'package:lms_mobile/view/mock_test_screen/quiz_game_screen.dart';
 import 'package:lms_mobile/view/onboarding/onboarding_screen.dart';
 import 'package:lms_mobile/view/onboarding/splash_screen.dart';
