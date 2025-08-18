@@ -38,69 +38,92 @@ class _SignupScreenState extends State<SignupScreen> {
   }
 
   Future<void> _submitForm() async {
-    if (!_formKey.currentState!.validate()) return;
+  if (!_formKey.currentState!.validate()) return;
 
-    if (!_agreeTerms) {
+  if (!_agreeTerms) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text("Please agree to the terms and conditions"),
+        backgroundColor: Colors.red,
+      ),
+    );
+    return;
+  }
+
+  final authProvider = Provider.of<AuthProvider>(context, listen: false);
+
+  // Reset registration state before starting
+  authProvider.resetRegistrationState();
+
+  try {
+    // Call registerUser and await the result
+    await authProvider.registerUser(
+      fullName: _fullNameController.text.trim(),
+      email: _emailController.text.trim(),
+      password: _passwordController.text.trim(),
+      phoneNumber: _phoneNumberController.text.trim(),
+      confirmPassword: _confirmPasswordController.text.trim(),
+    );
+
+    if (mounted) {
+      if (authProvider.registrationSuccess) {
+        // Success!
+        print('Registration successful - navigating to login');
+        
+        await userRepository.saveUserName(authProvider.user?.name ?? 'User');
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              "Account created successfully! Please check your email to verify your account before logging in.",
+            ),
+            backgroundColor: Colors.green,
+            duration: Duration(seconds: 5),
+          ),
+        );
+
+        // Small delay to show the success message
+        await Future.delayed(const Duration(milliseconds: 500));
+
+        Navigator.of(context).pushReplacement(
+          MaterialPageRoute(builder: (_) => LoginScreen()),
+        );
+      } else if (authProvider.errorMessage != null) {
+        // Show error message
+        print('Registration failed - showing error: ${authProvider.errorMessage}');
+        
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(authProvider.errorMessage!),
+            backgroundColor: Colors.red,
+            duration: Duration(seconds: 5),
+          ),
+        );
+      } else {
+        // This shouldn't happen, but handle it
+        print('Registration completed but no success flag and no error');
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text("Registration status unclear. Please try logging in."),
+            backgroundColor: Colors.orange,
+            duration: Duration(seconds: 3),
+          ),
+        );
+      }
+    }
+  } catch (e) {
+    print('Exception in _submitForm: $e');
+    if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("Please agree to the terms and conditions"),
+        SnackBar(
+          content: Text("An unexpected error occurred: ${e.toString()}"),
           backgroundColor: Colors.red,
+          duration: Duration(seconds: 5),
         ),
       );
-      return;
-    }
-
-    final userProvider = Provider.of<AuthProvider>(context, listen: false);
-
-    try {
-      await userProvider.registerUser(
-        fullName: _fullNameController.text.trim(),
-        email: _emailController.text.trim(),
-        password: _passwordController.text.trim(),
-        phoneNumber: _phoneNumberController.text.trim(),
-        confirmPassword: _confirmPasswordController.text.trim(),
-      );
-
-      if (userProvider.user != null &&
-          userProvider.errorMessage == null &&
-          mounted) {
-        // Success!
-        await userRepository.saveUserName(userProvider.user?.name ?? 'User');
-
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text(
-                "Account created successfully! Please check your email to verify your account before logging in.",
-              ),
-              backgroundColor: Colors.green,
-              duration: Duration(seconds: 5),
-            ),
-          );
-
-          Navigator.of(
-            context,
-          ).pushReplacement(MaterialPageRoute(builder: (_) => LoginScreen()));
-        }
-      } else if (userProvider.errorMessage != null && mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(userProvider.errorMessage!),
-            backgroundColor: Colors.red,
-          ),
-        );
-      }
-    } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text("Error: ${e.toString()}"),
-            backgroundColor: Colors.red,
-          ),
-        );
-      }
     }
   }
+}
 
   @override
   Widget build(BuildContext context) {
@@ -265,7 +288,7 @@ class _SignupScreenState extends State<SignupScreen> {
                           if (!RegExp(
                             r'^[0-9]{10,15}$',
                           ).hasMatch(value.trim())) {
-                            return 'Enter 10-15 digit number';
+                            return 'Enter 10 digit number';
                           }
                           return null;
                         },

@@ -4,7 +4,7 @@ import 'package:lms_mobile/model/user_model/user_model.dart';
 
 class WelcomeSection extends StatelessWidget {
   final bool isLoadingProfile;
-  final UserProfile? userProfile; 
+  final User? userProfile; 
 
   const WelcomeSection({
     Key? key,
