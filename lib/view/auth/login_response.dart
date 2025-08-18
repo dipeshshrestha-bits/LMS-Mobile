@@ -1,3 +1,5 @@
+import 'package:lms_mobile/model/user_model/user_model.dart';
+
 class LoginResponseModel {
   LoginResponseModel({
     required this.status,
@@ -25,15 +27,19 @@ class LoginResponseModel {
 }
 
 class Data {
-  Data({required this.user, required this.token, required this.type});
+  Data({
+    required this.user,
+    required this.token,
+    required this.type,
+  });
 
-  final UserModel? user;
+  final User? user;
   final String? token;
   final String? type;
 
   factory Data.fromJson(Map<String, dynamic> json) {
     return Data(
-      user: json["user"] == null ? null : UserModel.fromJson(json["user"]),
+      user: json["user"] == null ? null : User.fromJson(json["user"]),
       token: json["token"],
       type: json["type"],
     );
@@ -43,51 +49,5 @@ class Data {
     "user": user?.toJson(),
     "token": token,
     "type": type,
-  };
-}
-
-class UserModel {
-  UserModel({
-    required this.id,
-    required this.name,
-    required this.email,
-    required this.phoneNumber,
-    required this.emailVerifiedAt,
-    required this.role,
-    required this.createdAt,
-    required this.updatedAt,
-  });
-
-  final int? id;
-  final String? name;
-  final String? email;
-  final String? phoneNumber;
-  final dynamic emailVerifiedAt;
-  final String? role;
-  final DateTime? createdAt;
-  final DateTime? updatedAt;
-
-  factory UserModel.fromJson(Map<String, dynamic> json) {
-    return UserModel(
-      id: json["id"],
-      name: json["name"],``
-      email: json["email"],
-      phoneNumber: json["phone_number"],
-      emailVerifiedAt: json["email_verified_at"],
-      role: json["role"],
-      createdAt: DateTime.tryParse(json["created_at"] ?? ""),
-      updatedAt: DateTime.tryParse(json["updated_at"] ?? ""),
-    );
-  }
-
-  Map<String, dynamic> toJson() => {
-    "id": id,
-    "name": name,
-    "email": email,
-    "phone_number": phoneNumber,
-    "email_verified_at": emailVerifiedAt,
-    "role": role,
-    "created_at": createdAt?.toIso8601String(),
-    "updated_at": updatedAt?.toIso8601String(),
   };
 }
