@@ -35,7 +35,7 @@ class MyApp extends StatelessWidget {
       providers: [
         // AuthProvider
         ChangeNotifierProvider.value(value: authProvider),
-        ChangeNotifierProvider(create:(_)=>CourseViewModel()),
+        ChangeNotifierProvider(create: (_) => CourseViewModel()),
         // CourseProvider (global)
         ChangeNotifierProvider(create: (_) => QuizProvider()),
         ChangeNotifierProvider(create: (_) => CourseCategoryViewModel()),

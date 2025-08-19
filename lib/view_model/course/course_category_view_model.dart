@@ -7,6 +7,8 @@ class CourseCategoryViewModel extends ChangeNotifier {
   bool _isLoading = false;
   bool get isLoading => _isLoading;
 
+  
+
   List<Categories> _categories = [];
   List<Categories> get categories => _categories;
 

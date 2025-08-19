@@ -70,6 +70,8 @@ Courses.fromJson(Map<String, dynamic> json) {
   category = (json['category'] ?? '').trim().toLowerCase(); // normalize
 }
 
+  get id => null;
+
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
