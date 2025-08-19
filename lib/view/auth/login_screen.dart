@@ -13,7 +13,8 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  bool _obscurePassword = false;
+  final _formKey = GlobalKey<FormState>();
+  bool _obscurePassword = true;
   bool _rememberMe = false;
   bool _isLoading = false;
   final _emailController = TextEditingController();
@@ -80,16 +81,22 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               SizedBox(height: 20),
               Form(
+                key: _formKey,
                 child: Column(
                   children: [
-                    _buildEnhancedTextFormField(
+                    _buildTextFormField(
                       controller: _emailController,
                       label: "Email Address",
                       icon: Icons.email_outlined,
                       keyboardType: TextInputType.emailAddress,
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return "Email is required";
+                        }
+                        return null;
+                      },
                     ),
-                    const SizedBox(height: 15),
-                    _buildEnhancedTextFormField(
+                    _buildTextFormField(
                       controller: _passwordController,
                       label: "Password",
                       icon: Icons.lock_outline,
@@ -105,6 +112,12 @@ class _LoginScreenState extends State<LoginScreen> {
                           setState(() => _obscurePassword = !_obscurePassword);
                         },
                       ),
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return "Password is required";
+                        }
+                        return null;
+                      },
                     ),
                   ],
                 ),
@@ -165,7 +178,9 @@ class _LoginScreenState extends State<LoginScreen> {
                       _isLoading
                           ? null
                           : () {
-                            _handleLogin();
+                            if (_formKey.currentState!.validate()) {
+                              _handleLogin();
+                            }
                           },
                   child:
                       _isLoading
@@ -183,7 +198,6 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                 ),
               ),
-
               SizedBox(height: 20),
               Row(
                 children: [
@@ -267,48 +281,56 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 }
 
-Widget _buildEnhancedTextFormField({
+Widget _buildTextFormField({
   required TextEditingController controller,
   required String label,
   required IconData icon,
   TextInputType? keyboardType,
   bool obscureText = false,
   Widget? suffixIcon,
+  String? Function(String?)? validator,
 }) {
-  return TextFormField(
-    controller: controller,
-    keyboardType: keyboardType,
-    obscureText: obscureText,
-    style: const TextStyle(fontSize: 14, color: Color(0xFF2D3748)),
-    decoration: InputDecoration(
-      contentPadding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
-      prefixIcon: Icon(icon),
-      labelText: label,
-      labelStyle: const TextStyle(color: Color(0xffB1B1B1), fontSize: 14),
-      floatingLabelStyle: const TextStyle(
-        color: Color(0xff888888),
-        fontSize: 14,
+  return Container(
+    margin: EdgeInsets.only(top: 15),
+    child: TextFormField(
+      controller: controller,
+      keyboardType: keyboardType,
+      obscureText: obscureText,
+      validator: validator,
+      style: const TextStyle(fontSize: 14, color: Color(0xFF2D3748)),
+      decoration: InputDecoration(
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 15,
+          vertical: 15,
+        ),
+        prefixIcon: Icon(icon),
+        labelText: label,
+        labelStyle: const TextStyle(color: Color(0xffB1B1B1), fontSize: 14),
+        floatingLabelStyle: const TextStyle(
+          color: Color(0xff888888),
+          fontSize: 14,
+        ),
+        filled: true,
+        fillColor: Color(0xffFCFEFD),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: Color(0xffB1B1B1)),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: Color(0xff888888)),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: Colors.red, width: 2),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: Colors.red, width: 2),
+        ),
+        floatingLabelBehavior: FloatingLabelBehavior.auto,
+        suffixIcon: suffixIcon,
       ),
-      filled: true,
-      fillColor: Color(0xffFCFEFD),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: Color(0xffB1B1B1)),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: Color(0xff888888)),
-      ),
-      errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: Colors.red, width: 2),
-      ),
-      focusedErrorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: Colors.red, width: 2),
-      ),
-      floatingLabelBehavior: FloatingLabelBehavior.auto,
-      suffixIcon: suffixIcon,
     ),
   );
 }

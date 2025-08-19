@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lms_mobile/core/static/mock_test_questions.dart';
 import 'package:lms_mobile/view/mock_test_screen/quiz_game_screen.dart';
 
@@ -32,11 +33,7 @@ class ReviewScreen extends StatelessWidget {
 
     return WillPopScope(
       onWillPop: () async {
-        Navigator.pushAndRemoveUntil(
-          context,
-          MaterialPageRoute(builder: (context) => QuizGame()),
-          (route) => false,
-        );
+        context.push('/dashboard/quizgame');
         return false;
       },
       child: Scaffold(

@@ -9,7 +9,5 @@ abstract class BaseApiService {
   Future<ApiResponse<dynamic>> patchResponse(String url, dynamic data);
   Future<ApiResponse<dynamic>> deleteResponse(String url);
 
-  // multipart
   Future<http.Response>  multiPartPostRequest(String url, Map<String, dynamic> body, File file, String fieldName);
-
 }

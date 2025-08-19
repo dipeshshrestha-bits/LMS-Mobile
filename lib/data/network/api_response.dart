@@ -28,7 +28,6 @@ class ApiResponse<T> {
       final status = json['status'] ?? '';
       final message = json['message'] ?? '';
       
-      // Determine success based on status or success field
       bool isSuccess = false;
       if (json['success'] != null) {
         isSuccess = json['success'] as bool;

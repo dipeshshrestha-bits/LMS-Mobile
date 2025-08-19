@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lms_mobile/core/constant/app_color.dart';
 import 'package:lms_mobile/model/user_model/user_model.dart';
 import 'package:lms_mobile/view/profile/setting_screen.dart';
@@ -114,7 +115,7 @@ class ProfileScreen extends StatelessWidget {
             onPressed: onUpgrade,
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.white,
-              foregroundColor:AppColor.primary,
+              foregroundColor: AppColor.primary,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(8),
               ),
@@ -142,14 +143,10 @@ class ProfileScreen extends StatelessWidget {
           icon: Icons.settings_outlined,
           title: "My Courses",
           onTap: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => SettingScreen()),
-            );
+            context.push('/dashboard/profile/settings');
           },
         ),
 
-        // Notifications
         buildMenuItem(
           icon: Icons.notifications_none,
           title: "My Payments",

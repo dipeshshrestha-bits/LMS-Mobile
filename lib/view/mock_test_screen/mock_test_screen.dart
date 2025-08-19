@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lms_mobile/view/dashboard/dashboard.dart';
 import 'package:lms_mobile/model/mock_model/mock_test_model.dart';
 import 'package:lms_mobile/repository/mock_test_respostory.dart';
@@ -135,10 +136,7 @@ class _MockTestScreenState extends State<MockTestScreen> {
 
     return WillPopScope(
       onWillPop: () async {
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (_) => CurvedDashboardScreen()),
-        );
+        context.pop('/dashboard');
         return false;
       },
       child: Scaffold(
