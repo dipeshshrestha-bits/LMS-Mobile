@@ -39,160 +39,169 @@ class _HomeScreenState extends State<HomeScreen>
             child: Stack(
               children: [
                 Container(
-                  height: 300,
+                  height: 260,
                   width: double.maxFinite,
-                  color: const Color(0xff1E3A8A),
+                  color: AppColor.primary,
                 ),
-                Column(
-                  children: [
-                    const SizedBox(height: 30),
-                    Container(
-                      height: 50,
-                      width: 370,
-                      child: Padding(
-                        padding: const EdgeInsets.only(left: 30),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
+                Expanded(
+                  child: Column(
+                    children: [
+                      const SizedBox(height: 30),
+                      Container(
+                        height: 60,
+                        width: 370,
+                        child: Padding(
+                          padding: const EdgeInsets.only(left: 30),
+                          child: Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(
-                                  """Welcome,${userName}""",
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 22,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
+                                Row(
+                                  children: [
+                                    Text(
+                                      """Welcome,${userName}""",
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 22,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                    SizedBox(width: 25),
+                                    Icon(
+                                      Icons.notifications,
+                                      color: Colors.white,
+                                    ),
+                                  ],
                                 ),
-                                SizedBox(width: 25),
-                                Icon(Icons.notifications, color: Colors.white),
+                                Text(
+                                  "Upgrade your skill for better future",
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w300,
+                                  ),
+                                ),
                               ],
                             ),
-                            Flexible(
-                              child: const Text(
-                                "Upgrade your skill for better future",
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w300,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-                    Container(
-                      height: 51,
-                      width: 340,
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: TextFormField(
-                        decoration: const InputDecoration(
-                          icon: Icon(Icons.search, color: Colors.black),
-                          label: Text(
-                            "Search courses.....",
-                            style: TextStyle(color: Colors.black87),
                           ),
                         ),
                       ),
-                    ),
-                    const SizedBox(height: 25),
-                    const Padding(
-                      padding: EdgeInsets.only(right: 130),
-                      child: Text(
-                        "Continue Learning",
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 20,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 30),
-                    Padding(
-                      padding: const EdgeInsets.only(left: 20),
-                      child: Container(
-                        height: 92,
-                        width: 352,
+                      SizedBox(height: 10),
+                      Container(
+                        height: 51,
+                        width: 340,
                         decoration: BoxDecoration(
                           color: Colors.white,
-                          borderRadius: BorderRadius.circular(15),
+                          borderRadius: BorderRadius.circular(10),
                         ),
-                        child: Row(
-                          children: [
-                            const SizedBox(width: 10),
-                            Container(
-                              height: 84,
-                              width: 78,
-                              color: Colors.black,
-                              child: Image.asset(
-                                "assets/demo.png",
-                                fit: BoxFit.cover,
-                              ),
+                        child: TextFormField(
+                          decoration: const InputDecoration(
+                            icon: Icon(Icons.search, color: Colors.black),
+                            label: Text(
+                              "Search courses.....",
+                              style: TextStyle(color: Colors.black87),
                             ),
-                            Padding(
-                              padding: const EdgeInsets.only(left: 10),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  const SizedBox(height: 10),
-                                  const Text(
-                                    "Design",
-                                    style: TextStyle(
-                                      color: Color(0xff1E3A8A),
-                                      fontSize: 15,
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                  ),
-                                  const Text(
-                                    "Creative Design Basic",
-                                    style: TextStyle(
-                                      color: Colors.black,
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 10),
-                                  Row(
-                                    children: const [
-                                      Icon(
-                                        Icons.lock_clock,
-                                        color: Colors.black87,
-                                        size: 20,
-                                      ),
-                                      SizedBox(width: 5),
-                                      Text(
-                                        "45 min",
-                                        style: TextStyle(color: Colors.black54),
-                                      ),
-                                      SizedBox(width: 20),
-                                      Icon(
-                                        Icons.video_camera_back,
-                                        color: Colors.black87,
-                                        size: 20,
-                                      ),
-                                      SizedBox(width: 5),
-                                      Text(
-                                        "26 Classes",
-                                        style: TextStyle(color: Colors.black54),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
+                          ),
                         ),
                       ),
-                    ),
-                    const SizedBox(height: 30),
-                  ],
+                      const SizedBox(height: 15),
+                      const Padding(
+                        padding: EdgeInsets.only(right: 130),
+                        child: Text(
+                          "Continue Learning",
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 20,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 20),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 20),
+                        child: Container(
+                          height: 92,
+                          width: 352,
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(15),
+                          ),
+                          child: Row(
+                            children: [
+                              const SizedBox(width: 10),
+                              Container(
+                                height: 84,
+                                width: 78,
+                                color: Colors.black,
+                                child: Image.asset(
+                                  "assets/demo.png",
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.only(left: 10),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    const SizedBox(height: 10),
+                                    const Text(
+                                      "Design",
+                                      style: TextStyle(
+                                        color: Color(0xff1E3A8A),
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                    const Text(
+                                      "Creative Design Basic",
+                                      style: TextStyle(
+                                        color: Colors.black,
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 10),
+                                    Row(
+                                      children: const [
+                                        Icon(
+                                          Icons.lock_clock,
+                                          color: Colors.black87,
+                                          size: 20,
+                                        ),
+                                        SizedBox(width: 5),
+                                        Text(
+                                          "45 min",
+                                          style: TextStyle(
+                                            color: Colors.black54,
+                                          ),
+                                        ),
+                                        SizedBox(width: 20),
+                                        Icon(
+                                          Icons.video_camera_back,
+                                          color: Colors.black87,
+                                          size: 20,
+                                        ),
+                                        SizedBox(width: 5),
+                                        Text(
+                                          "26 Classes",
+                                          style: TextStyle(
+                                            color: Colors.black54,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 30),
+                    ],
+                  ),
                 ),
               ],
             ),
@@ -283,20 +292,25 @@ class _HomeScreenState extends State<HomeScreen>
                         // physics: const NeverScrollableScrollPhysics(),
                         itemBuilder: (context, index) {
                           return Padding(
-                            padding: const EdgeInsets.only(top: 10, left: 10),
+                            padding: const EdgeInsets.only(
+                              top: 10,
+                              left: 10,
+                              right: 10,
+                            ),
                             child: Container(
                               height: 100,
                               width: 400,
+
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(12),
                                 border: Border.all(
                                   width: 0.25,
-                                  color: Colors.black,
+                                  color: Colors.blue,
                                 ),
                               ),
                               child: Row(
                                 children: [
-                                  const SizedBox(width: 10),
+                                  SizedBox(width: 10),
                                   Container(
                                     height: 100,
                                     width: 130,
@@ -309,63 +323,66 @@ class _HomeScreenState extends State<HomeScreen>
                                     ),
                                   ),
                                   SizedBox(width: 10),
-                                  Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      const Text(
-                                        "Design",
-                                        style: TextStyle(
-                                          color: Color(0xff1E3A8A),
-                                          fontSize: 15,
-                                          fontWeight: FontWeight.w500,
-                                        ),
-                                      ),
-                                      Flexible(
-                                        child: Text(
-                                          "Complete Blender Creator Dipesh",
+                                  Expanded(
+                                    flex: 3,
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          "Design",
                                           style: TextStyle(
-                                            color: Color(0xff1E3A8A),
+                                            color: AppColor.primary,
                                             fontSize: 15,
                                             fontWeight: FontWeight.w500,
                                           ),
-                                          // softWrap: true,
-                                          // maxLines: 3,
-                                          // overflow: TextOverflow.ellipsis,
                                         ),
-                                      ),
-                                      SizedBox(height: 30),
+                                        Flexible(
+                                          child: Text(
+                                            "Complete Blender Creator: Learn 3D Modelling for Beginners",
+                                            style: TextStyle(
+                                              color: Colors.black,
+                                              fontSize: 15,
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                            // softWrap: true,
+                                            maxLines: 2,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                        ),
+                                        SizedBox(height: 7),
 
-                                      Row(
-                                        children: const [
-                                          Icon(
-                                            Icons.lock_clock,
-                                            color: Colors.black87,
-                                            size: 20,
-                                          ),
-                                          SizedBox(width: 5),
-                                          Text(
-                                            "45 min",
-                                            style: TextStyle(
-                                              color: Colors.black54,
+                                        Row(
+                                          children: const [
+                                            Icon(
+                                              Icons.lock_clock,
+                                              color: Colors.black87,
+                                              size: 20,
                                             ),
-                                          ),
-                                          SizedBox(width: 20),
-                                          Icon(
-                                            Icons.video_camera_back,
-                                            color: Colors.black87,
-                                            size: 20,
-                                          ),
-                                          SizedBox(width: 5),
-                                          Text(
-                                            "26 Classes",
-                                            style: TextStyle(
-                                              color: Colors.black54,
+                                            SizedBox(width: 5),
+                                            Text(
+                                              "45 min",
+                                              style: TextStyle(
+                                                color: Colors.black54,
+                                              ),
                                             ),
-                                          ),
-                                        ],
-                                      ),
-                                    ],
+                                            SizedBox(width: 20),
+                                            Icon(
+                                              Icons.video_camera_back,
+                                              color: Colors.black87,
+                                              size: 20,
+                                            ),
+                                            SizedBox(width: 5),
+                                            Text(
+                                              "26 Classes",
+                                              style: TextStyle(
+                                                color: Colors.black54,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ],
+                                    ),
                                   ),
                                 ],
                               ),
