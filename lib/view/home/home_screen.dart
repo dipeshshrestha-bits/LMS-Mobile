@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:lms_mobile/core/constant/app_color.dart';
+import 'package:lms_mobile/view_model/auth_view_model.dart';
+import 'package:provider/provider.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -25,6 +28,8 @@ class _HomeScreenState extends State<HomeScreen>
 
   @override
   Widget build(BuildContext context) {
+    final userProvider = Provider.of<AuthProvider>(context);
+    final userName = userProvider.user?.name;
     return Scaffold(
       appBar: AppBar(toolbarHeight: 1),
       body: CustomScrollView(
@@ -51,24 +56,28 @@ class _HomeScreenState extends State<HomeScreen>
                           children: [
                             Row(
                               children: [
-                                const Text(
-                                  "Welcome,Dipesh Shrestha",
-                                  style: TextStyle(
+                                Text(
+                                  """Welcome,${userName}""",
+                                  style: const TextStyle(
                                     color: Colors.white,
-                                    fontSize: 18,
+                                    fontSize: 22,
                                     fontWeight: FontWeight.w700,
                                   ),
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
                                 ),
-                                const SizedBox(width: 85, height: 20),
+                                SizedBox(width: 25),
                                 Icon(Icons.notifications, color: Colors.white),
                               ],
                             ),
-                            const Text(
-                              "Upgrade your skill for better future",
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w300,
+                            Flexible(
+                              child: const Text(
+                                "Upgrade your skill for better future",
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w300,
+                                ),
                               ),
                             ),
                           ],
@@ -122,6 +131,10 @@ class _HomeScreenState extends State<HomeScreen>
                               height: 84,
                               width: 78,
                               color: Colors.black,
+                              child: Image.asset(
+                                "assets/demo.png",
+                                fit: BoxFit.cover,
+                              ),
                             ),
                             Padding(
                               padding: const EdgeInsets.only(left: 10),
@@ -187,7 +200,7 @@ class _HomeScreenState extends State<HomeScreen>
 
           // Courses section
           SliverPadding(
-            padding: const EdgeInsets.only(bottom: 20),
+            padding: const EdgeInsets.only(bottom: 40),
             sliver: SliverList(
               delegate: SliverChildListDelegate([
                 const Padding(
@@ -316,9 +329,9 @@ class _HomeScreenState extends State<HomeScreen>
                                             fontSize: 15,
                                             fontWeight: FontWeight.w500,
                                           ),
-                                          softWrap: true,
-                                          maxLines: 3,
-                                          overflow: TextOverflow.ellipsis,
+                                          // softWrap: true,
+                                          // maxLines: 3,
+                                          // overflow: TextOverflow.ellipsis,
                                         ),
                                       ),
                                       SizedBox(height: 30),
@@ -372,6 +385,7 @@ class _HomeScreenState extends State<HomeScreen>
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       const Text(
                         "All Packages",
@@ -381,7 +395,7 @@ class _HomeScreenState extends State<HomeScreen>
                           fontWeight: FontWeight.w500,
                         ),
                       ),
-                      const Spacer(),
+
                       Text(
                         "See All",
                         style: TextStyle(
@@ -394,6 +408,180 @@ class _HomeScreenState extends State<HomeScreen>
                   ),
                 ),
                 const SizedBox(height: 20),
+                SizedBox(
+                  height: 180,
+                  child: ListView.builder(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: 4,
+                    itemBuilder: (context, index) {
+                      return Padding(
+                        padding: const EdgeInsets.only(left: 15),
+                        child: Container(
+                          height: 180,
+                          width: 300,
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                              width: 0.25,
+                              color: Colors.black87,
+                            ),
+                          ),
+                          child: Column(
+                            children: [
+                              Text(
+                                "Fundamental of HTML & CSS",
+                                style: TextStyle(
+                                  color: Colors.black,
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              SizedBox(height: 10),
+                              Container(
+                                height: 65,
+                                width: 289,
+                                decoration: BoxDecoration(),
+                                child: Row(
+                                  children: [
+                                    Container(
+                                      height: 65,
+                                      width: 80,
+                                      child: Image.asset(
+                                        "assets/demo.png",
+                                        fit: BoxFit.cover,
+                                      ),
+                                    ),
+                                    SizedBox(width: 5),
+                                    Flexible(
+                                      child: Text(
+                                        "Fundamental of HTML & CSS from Strach",
+                                        style: TextStyle(
+                                          color: Colors.black,
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              SizedBox(height: 10),
+
+                              Container(
+                                height: 65,
+                                width: 289,
+                                decoration: BoxDecoration(),
+                                child: Row(
+                                  children: [
+                                    Container(
+                                      height: 65,
+                                      width: 80,
+                                      child: Image.asset(
+                                        "assets/demo.png",
+                                        fit: BoxFit.cover,
+                                      ),
+                                    ),
+                                    SizedBox(width: 5),
+                                    Flexible(
+                                      child: Text(
+                                        "Fundamental of HTML & CSS from Strach",
+                                        style: TextStyle(
+                                          color: Colors.black,
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+
+                SizedBox(height: 15),
+
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text(
+                        "Courseflix",
+                        style: TextStyle(
+                          color: Colors.black,
+                          fontSize: 20,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+
+                      Text(
+                        "See All",
+                        style: TextStyle(
+                          color: Colors.black.withOpacity(1),
+                          fontSize: 15,
+                          fontWeight: FontWeight.w300,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(height: 10),
+
+                Padding(
+                  padding: const EdgeInsets.only(left: 20, right: 20),
+                  child: Card(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+
+                    child: Container(
+                      height: 320,
+                      width: 250,
+                      // decoration: BoxDecoration(border: Border.all()),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(height: 5),
+                          Image.asset("assets/demo.png", fit: BoxFit.fitHeight),
+                          SizedBox(height: 5),
+
+                          SizedBox(width: 10),
+                          Flexible(
+                            child: Text(
+                              "Build Beautiful Websites from Scratch",
+                              style: TextStyle(
+                                color: Colors.black,
+                                fontWeight: FontWeight.w500,
+                                fontSize: 18,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ),
+                          Text(
+                            "by Dipesh Shrestha",
+                            style: TextStyle(
+                              color: Colors.black.withOpacity(0.55),
+                              fontWeight: FontWeight.w300,
+                              fontSize: 15,
+                            ),
+                          ),
+                          Text(
+                            "Rs. 2000",
+                            style: TextStyle(
+                              color: AppColor.primary,
+                              fontWeight: FontWeight.w500,
+                              fontSize: 15,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
               ]),
             ),
           ),
