@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lms_mobile/view/mock_test_screen/mock_test_screen.dart';
 import 'package:lms_mobile/repository/mock_test_respostory.dart';
 import 'package:provider/provider.dart';
@@ -28,17 +29,15 @@ class QuizGame extends StatelessWidget {
         children: [
           Expanded(
             child: ListView.separated(
-              padding: EdgeInsets.only(left : 5, right: 5, top: 8),
+              padding: EdgeInsets.only(left: 5, right: 5, top: 8),
               itemCount: quizProvider.allQuizes.length,
               itemBuilder: (context, index) {
                 return InkWell(
                   onTap: () {
                     quizProvider.resetQuiz();
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => MockTestScreen(quizIndex: index),
-                      ),
+                    context.pushNamed(
+                      'mocktest',
+                      queryParameters: {'quizIndex': '$index'},
                     );
                   },
                   child: Container(
@@ -53,8 +52,8 @@ class QuizGame extends StatelessWidget {
                           color: Colors.grey,
                           offset: Offset(1, 1),
                           blurRadius: 3,
-                        )
-                      ]
+                        ),
+                      ],
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.center,
@@ -113,7 +112,7 @@ class QuizGame extends StatelessWidget {
                   ),
                 );
               },
-              separatorBuilder: (context, index) => SizedBox(height: 8)
+              separatorBuilder: (context, index) => SizedBox(height: 8),
             ),
           ),
         ],
