@@ -1,7 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lms_mobile/view/auth/login_screen.dart';
 import 'package:lms_mobile/view_model/auth_view_model.dart';
 import 'package:provider/provider.dart';
 import 'package:lms_mobile/repository/user_repository.dart';
@@ -25,7 +24,6 @@ class _SignupScreenState extends State<SignupScreen> {
   );
   bool _obscurePassword = true;
   bool _obscureConfirmPassword = true;
-  bool _agreeTerms = false;
 
   @override
   void dispose() {
@@ -44,20 +42,7 @@ class _SignupScreenState extends State<SignupScreen> {
 
     if (!_formKey.currentState!.validate()) return;
 
-    if (!_agreeTerms) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Center(
-            child: Text("Please agree to the terms and conditions"),
-          ),
-          backgroundColor: Colors.red,
-        ),
-      );
-      return;
-    }
-
     final authProvider = Provider.of<AuthProvider>(context, listen: false);
-
     authProvider.resetRegistrationState();
 
     try {
@@ -71,68 +56,24 @@ class _SignupScreenState extends State<SignupScreen> {
 
       if (!mounted) return;
 
-      setState(() {
-        backendErrors["email"] = null;
-      });
-
       if (authProvider.registrationSuccess) {
-        print('Registration successful - navigating to login');
+        _fullNameController.clear();
+        _emailController.clear();
+        _phoneNumberController.clear();
+        _passwordController.clear();
+        _confirmPasswordController.clear();
 
-        await userRepository.saveUserName(authProvider.user?.name ?? 'User');
-
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Center(child: Text("Account created successfully!")),
-            backgroundColor: Colors.green,
-            duration: Duration(seconds: 5),
-          ),
-        );
-
-        await Future.delayed(const Duration(milliseconds: 500));
-
-        Navigator.of(
-          context,
-        ).pushReplacement(MaterialPageRoute(builder: (_) => LoginScreen()));
+        context.push('/login');
       } else if (authProvider.errorMessage != null &&
           authProvider.errorMessage!.toLowerCase().contains("email")) {
         setState(() {
           backendErrors["email"] = authProvider.errorMessage;
         });
       } else if (authProvider.errorMessage != null) {
-        print(
-          'Registration failed - showing error: ${authProvider.errorMessage}',
-        );
-
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(authProvider.errorMessage!),
-            backgroundColor: Colors.red,
-            duration: Duration(seconds: 5),
-          ),
-        );
-      } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text(
-              "Registration status unclear. Please try logging in.",
-            ),
-            backgroundColor: Colors.orange,
-            duration: Duration(seconds: 3),
-          ),
-        );
+        print('Registration failed: ${authProvider.errorMessage}');
       }
     } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Center(
-              child: Text("An unexpected error occurred: ${e.toString()}"),
-            ),
-            backgroundColor: Colors.red,
-            duration: Duration(seconds: 5),
-          ),
-        );
-      }
+      print('Unexpected error during signup: $e');
     }
   }
 
@@ -150,22 +91,14 @@ class _SignupScreenState extends State<SignupScreen> {
             padding: EdgeInsets.symmetric(horizontal: 16),
             constraints: const BoxConstraints(maxWidth: 400),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  "Create a New Account",
+                  "SignUp and Improve Your Learning Experience",
+                  textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 26,
                     fontWeight: FontWeight.w900,
                     color: Color(0xff222227),
-                  ),
-                ),
-                const Text(
-                  "Enter your details and begin your journey",
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w500,
-                    color: Color(0xff999999),
                   ),
                 ),
                 SizedBox(height: 25),
@@ -173,7 +106,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   key: _formKey,
                   child: Column(
                     children: [
-                      _buildEnhancedTextFormField(
+                      _buildTextFormField(
                         controller: _fullNameController,
                         label: "Full Name",
                         icon: Icons.person_outline,
@@ -188,8 +121,7 @@ class _SignupScreenState extends State<SignupScreen> {
                           return null;
                         },
                       ),
-                      SizedBox(height: 10),
-                      _buildEnhancedTextFormField(
+                      _buildTextFormField(
                         controller: _emailController,
                         label: "Email Address",
                         icon: Icons.email_outlined,
@@ -207,8 +139,7 @@ class _SignupScreenState extends State<SignupScreen> {
                         },
                         errorText: backendErrors["email"],
                       ),
-                      SizedBox(height: 10),
-                      _buildEnhancedTextFormField(
+                      _buildTextFormField(
                         controller: _phoneNumberController,
                         label: "Phone Number",
                         icon: Icons.phone,
@@ -225,8 +156,7 @@ class _SignupScreenState extends State<SignupScreen> {
                           return null;
                         },
                       ),
-                      SizedBox(height: 10),
-                      _buildEnhancedTextFormField(
+                      _buildTextFormField(
                         controller: _passwordController,
                         label: "Password",
                         icon: Icons.lock_outline,
@@ -258,9 +188,7 @@ class _SignupScreenState extends State<SignupScreen> {
                           return null;
                         },
                       ),
-                      SizedBox(height: 10),
-
-                      _buildEnhancedTextFormField(
+                      _buildTextFormField(
                         controller: _confirmPasswordController,
                         label: "Confirm Password",
                         icon: Icons.lock_outline,
@@ -293,81 +221,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     ],
                   ),
                 ),
-                SizedBox(height: 20),
-                Padding(
-                  padding: const EdgeInsets.only(left: 10),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Checkbox(
-                        value: _agreeTerms,
-                        onChanged: (val) {
-                          setState(() {
-                            _agreeTerms = val ?? false;
-                          });
-                        },
-                        activeColor: const Color(0xff1A3578),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                        visualDensity: VisualDensity.compact,
-                      ),
-                      SizedBox(width: 10),
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.only(top: 6),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const Text(
-                                "By registering, you are agreeing with our",
-                                style: TextStyle(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w500,
-                                  color: Color(0xff999999),
-                                ),
-                              ),
-                              RichText(
-                                text: const TextSpan(
-                                  children: [
-                                    TextSpan(
-                                      text: "Terms of Use",
-                                      style: TextStyle(
-                                        fontSize: 15,
-                                        fontWeight: FontWeight.w500,
-                                        color: Color(0xff1E3A8A),
-                                        decoration: TextDecoration.underline,
-                                      ),
-                                    ),
-                                    TextSpan(
-                                      text: " and ",
-                                      style: TextStyle(
-                                        fontSize: 15,
-                                        fontWeight: FontWeight.w500,
-                                        color: Color(0xff999999),
-                                      ),
-                                    ),
-                                    TextSpan(
-                                      text: "Privacy Policy",
-                                      style: TextStyle(
-                                        fontSize: 15,
-                                        fontWeight: FontWeight.w500,
-                                        color: Color(0xff1E3A8A),
-                                        decoration: TextDecoration.underline,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(height: 25),
+                SizedBox(height: 15),
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
@@ -379,10 +233,11 @@ class _SignupScreenState extends State<SignupScreen> {
                       ),
                       elevation: 0,
                     ),
-                    onPressed:
-                        (_agreeTerms && !userProvider.isLoading)
-                            ? _submitForm
-                            : null,
+                    onPressed: () {
+                      if (!userProvider.isLoading) {
+                        _submitForm();
+                      }
+                    },
                     child:
                         userProvider.isLoading
                             ? const SizedBox(
@@ -394,7 +249,7 @@ class _SignupScreenState extends State<SignupScreen> {
                               ),
                             )
                             : const Text(
-                              "Register",
+                              "Sign Up",
                               style: TextStyle(
                                 fontSize: 16,
                                 color: Colors.white,
@@ -486,7 +341,7 @@ class _SignupScreenState extends State<SignupScreen> {
   }
 }
 
-Widget _buildEnhancedTextFormField({
+Widget _buildTextFormField({
   required TextEditingController controller,
   required String label,
   required IconData icon,
@@ -497,7 +352,7 @@ Widget _buildEnhancedTextFormField({
   String? errorText,
 }) {
   return Container(
-    margin: const EdgeInsets.only(bottom: 12),
+    margin: const EdgeInsets.only(bottom: 15),
     child: TextFormField(
       controller: controller,
       keyboardType: keyboardType,
