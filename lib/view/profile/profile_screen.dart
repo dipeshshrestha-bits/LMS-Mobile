@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lms_mobile/core/constant/app_color.dart';
 import 'package:lms_mobile/model/user_model/user_model.dart';
 import 'package:lms_mobile/view/profile/setting_screen.dart';
 import 'package:lms_mobile/view_model/auth_view_model.dart';
@@ -19,7 +20,7 @@ class ProfileScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Color(0xff1E3A8A),
+        backgroundColor: AppColor.primary,
         iconTheme: IconThemeData(color: Colors.white),
         title: Text("Profile", style: TextStyle(color: Colors.white)),
         centerTitle: true,
@@ -83,7 +84,7 @@ class ProfileScreen extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: Color(0xff1E3A8A),
+        color: AppColor.primary,
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
@@ -113,7 +114,7 @@ class ProfileScreen extends StatelessWidget {
             onPressed: onUpgrade,
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.white,
-              foregroundColor: Color(0xff1E3A8A),
+              foregroundColor:AppColor.primary,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(8),
               ),
