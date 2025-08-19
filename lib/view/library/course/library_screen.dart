@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lms_mobile/view/library/course/course_detail_screen.dart';
 import 'package:provider/provider.dart';
 import 'package:lms_mobile/view_model/course/course_category_view_model.dart';
@@ -42,15 +43,9 @@ class CategoryScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 8),
 
-                    // Vertical list of courses for this category
                     InkWell(
                       onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => CourseDetailScreen(),
-                          ),
-                        );
+                        context.pushNamed('course-detail');
                       },
                       child: ListView.builder(
                         physics: const NeverScrollableScrollPhysics(),
