@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lms_mobile/view/auth/reset_password_screen.dart';
 
 class ForgetScreen extends StatelessWidget {
@@ -63,7 +64,7 @@ class ForgetScreen extends StatelessWidget {
             SizedBox(height: 20,),
             InkWell(
               onTap: (){ 
-                Navigator.push(context, MaterialPageRoute(builder: (_)=>ResetPasswordScreen()));
+                context.push('/reset-password');
               },
               child: Container(
                 height: 50,

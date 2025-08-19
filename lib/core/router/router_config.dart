@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lms_mobile/view/auth/login_screen.dart';
+import 'package:lms_mobile/view/auth/reset_password_screen.dart';
 import 'package:lms_mobile/view/auth/signup_screen.dart';
 import 'package:lms_mobile/view/dashboard/dashboard.dart';
 import 'package:lms_mobile/view/home/home_screen.dart';
 import 'package:lms_mobile/view/library/course/library_screen.dart';
+import 'package:lms_mobile/view/mock_test_screen/mock_test_screen.dart';
 import 'package:lms_mobile/view/mock_test_screen/quiz_game_screen.dart';
 import 'package:lms_mobile/view/onboarding/onboarding_screen.dart';
 import 'package:lms_mobile/view/onboarding/splash_screen.dart';
@@ -97,7 +99,6 @@ class AppRouter {
           name: 'signup',
           builder: (context, state) => const SignupScreen(),
         ),
-
         GoRoute(
           path: '/dashboard',
           name: 'dashboard',
@@ -112,6 +113,20 @@ class AppRouter {
               path: 'library',
               name: 'library',
               builder: (context, state) => const CategoryScreen(),
+              routes: [
+                GoRoute(
+                  path: 'mocktest',
+                  name: 'mocktest',
+                  builder: (context, state) {
+                    final quizIndex =
+                        int.tryParse(
+                          state.uri.queryParameters['quizIndex'] ?? '0',
+                        ) ??
+                        0;
+                    return MockTestScreen(quizIndex: quizIndex);
+                  },
+                ),
+              ],
             ),
             GoRoute(
               path: 'quizgame',
@@ -124,11 +139,16 @@ class AppRouter {
               builder: (context, state) => const ProfileScreen(),
               routes: [
                 GoRoute(
-                  path: '/settings',
+                  path: 'settings',
                   name: 'settings',
                   builder: (context, state) => const SettingScreen(),
                 ),
               ],
+            ),
+            GoRoute(
+              path: 'reset-password',
+              name: 'reset-password',
+              builder: (context, state) => ResetPasswordScreen(),
             ),
           ],
         ),
