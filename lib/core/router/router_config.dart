@@ -116,7 +116,7 @@ class AppRouter {
                 GoRoute(
                   path: 'course-detail',
                   name: 'course-detail',
-                  builder: (context, state) => const CourseDetailScreen(),
+                  builder: (context, state) => const CourseDetailScreen(courseId: null,),
                 ),
               ],
             ),
