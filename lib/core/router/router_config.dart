@@ -65,7 +65,6 @@ class AppRouter {
             );
           },
         ),
-
         GoRoute(
           path: '/onboarding',
           name: 'onboarding',
@@ -89,7 +88,6 @@ class AppRouter {
                 },
               ),
         ),
-
         GoRoute(
           path: '/login',
           name: 'login',
@@ -118,7 +116,7 @@ class AppRouter {
                 GoRoute(
                   path: 'course-detail',
                   name: 'course-detail',
-                  builder: (context, state) => const CourseDetailScreen(courseId: null,),
+                  builder: (context, state) => const CourseDetailScreen(),
                 ),
               ],
             ),
@@ -126,7 +124,6 @@ class AppRouter {
               path: 'quizgame',
               name: 'quizgame',
               builder: (context, state) => const QuizGame(),
-
               routes: [
                 GoRoute(
                   path: 'mocktest',
