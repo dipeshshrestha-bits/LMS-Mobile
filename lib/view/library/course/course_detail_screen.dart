@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import 'package:lms_mobile/view_model/course/course_category_view_model.dart';
 import 'package:lms_mobile/view_model/course/course_view_model.dart';
 import 'package:provider/provider.dart';
 
@@ -9,7 +9,7 @@ class CourseDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) { 
-         final coursesviewModel = context.watch<CourseViewModel>();
+         final coursesviewModel = context.watch<CourseCategoryViewModel>();
 
       
     return Scaffold(
