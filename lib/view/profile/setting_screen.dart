@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lms_mobile/core/services/auth_services.dart';
 import 'package:lms_mobile/view/widget/setting_listtile_widget.dart';
 import 'package:lms_mobile/view_model/auth_view_model.dart';
 import 'package:provider/provider.dart';
-
 
 class SettingScreen extends StatefulWidget {
   const SettingScreen({super.key});
@@ -32,7 +30,7 @@ class _SettingScreenState extends State<SettingScreen>
       duration: const Duration(milliseconds: 800),
       vsync: this,
     );
-    
+
     _slideAnimation = Tween<Offset>(
       begin: const Offset(0, 0.3),
       end: Offset.zero,
@@ -40,24 +38,28 @@ class _SettingScreenState extends State<SettingScreen>
       CurvedAnimation(parent: _slideController, curve: Curves.easeOutCubic),
     );
 
-    _itemControllers = List.generate(5, (index) => 
-      AnimationController(
+    _itemControllers = List.generate(
+      5,
+      (index) => AnimationController(
         duration: Duration(milliseconds: 600 + (index * 100)),
         vsync: this,
-      )
+      ),
     );
-    
-    _itemAnimations = _itemControllers.map((controller) => 
-      Tween<double>(begin: 0.0, end: 1.0).animate(
-        CurvedAnimation(parent: controller, curve: Curves.elasticOut),
-      )
-    ).toList();
+
+    _itemAnimations =
+        _itemControllers
+            .map(
+              (controller) => Tween<double>(begin: 0.0, end: 1.0).animate(
+                CurvedAnimation(parent: controller, curve: Curves.elasticOut),
+              ),
+            )
+            .toList();
   }
 
   void _startAnimations() async {
     await Future.delayed(const Duration(milliseconds: 200));
     _slideController.forward();
-    
+
     for (int i = 0; i < _itemControllers.length; i++) {
       await Future.delayed(const Duration(milliseconds: 100));
       _itemControllers[i].forward();
@@ -65,31 +67,34 @@ class _SettingScreenState extends State<SettingScreen>
   }
 
   Future<void> _handleLogout() async {
-    final shouldLogout = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text("Logout"),
-        content: const Text("Are you sure you want to logout?"),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: const Text("Cancel"),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: const Text(
-              "Logout",
-              style: TextStyle(color: Colors.red),
-            ),
-          ),
-        ],
-      ),
-    ) ?? false;
+    final shouldLogout =
+        await showDialog<bool>(
+          context: context,
+          builder:
+              (context) => AlertDialog(
+                title: const Text("Logout"),
+                content: const Text("Are you sure you want to logout?"),
+                actions: [
+                  TextButton(
+                    onPressed: () => Navigator.of(context).pop(false),
+                    child: const Text("Cancel"),
+                  ),
+                  TextButton(
+                    onPressed: () => Navigator.of(context).pop(true),
+                    child: const Text(
+                      "Logout",
+                      style: TextStyle(color: Colors.red),
+                    ),
+                  ),
+                ],
+              ),
+        ) ??
+        false;
 
     if (shouldLogout && mounted) {
       final authProvider = Provider.of<AuthProvider>(context, listen: false);
       try {
-        await authProvider.logout(authProvider);
+        await authProvider.logout(); 
         if (mounted) {
           context.go('/login', extra: 'fromLogout');
         }
@@ -131,10 +136,7 @@ class _SettingScreenState extends State<SettingScreen>
                   gradient: LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
-                    colors: [
-                      Colors.indigo.shade400,
-                      Colors.blue.shade500,
-                    ],
+                    colors: [Colors.indigo.shade400, Colors.blue.shade500],
                   ),
                 ),
               ),
@@ -156,8 +158,9 @@ class _SettingScreenState extends State<SettingScreen>
                 border: Border.all(color: Colors.white.withOpacity(0.3)),
               ),
               child: IconButton(
-                icon: const Icon(Icons.arrow_back_ios_new, 
-                  color: Colors.white, 
+                icon: const Icon(
+                  Icons.arrow_back_ios_new,
+                  color: Colors.white,
                   size: 18,
                 ),
                 onPressed: () => context.go('/dashboard'),
@@ -172,7 +175,7 @@ class _SettingScreenState extends State<SettingScreen>
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const SizedBox(height: 20),
-                  
+
                   _buildSectionHeader("Account Settings"),
                   _buildAnimatedSettingItem(
                     index: 0,
@@ -180,7 +183,9 @@ class _SettingScreenState extends State<SettingScreen>
                     subtitle: "Update your account password",
                     icon: Icons.lock_outline,
                     iconColor: Colors.indigo.shade400,
-                    onTap: () => context.push('/dashboard/profile/change-password'),
+                    onTap:
+                        () =>
+                            context.push('/dashboard/profile/change-password'),
                   ),
                   _buildAnimatedSettingItem(
                     index: 1,
@@ -201,7 +206,7 @@ class _SettingScreenState extends State<SettingScreen>
                     subtitle: "Read our terms and conditions",
                     icon: Icons.description_outlined,
                     iconColor: Colors.indigo.shade600,
-                    onTap: () {}, 
+                    onTap: () {},
                   ),
                   _buildAnimatedSettingItem(
                     index: 3,
@@ -209,7 +214,7 @@ class _SettingScreenState extends State<SettingScreen>
                     subtitle: "Learn how we protect your data",
                     icon: Icons.privacy_tip_outlined,
                     iconColor: Colors.indigo.shade400,
-                    onTap: () {}, 
+                    onTap: () {},
                   ),
 
                   const SizedBox(height: 20),
