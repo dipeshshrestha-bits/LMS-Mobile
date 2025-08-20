@@ -45,7 +45,7 @@ class CategoryScreen extends StatelessWidget {
 
                     InkWell(
                       onTap: () {
-                        context.pushNamed('course-detail');
+                        context.push('/dashboard/library/course-detail');
                       },
                       child: ListView.builder(
                         physics: const NeverScrollableScrollPhysics(),
@@ -63,7 +63,6 @@ class CategoryScreen extends StatelessWidget {
                               ),
                               child: Row(
                                 children: [
-                                  // Left: Thumbnail
                                   ClipRRect(
                                     borderRadius: const BorderRadius.only(
                                       topLeft: Radius.circular(12),
