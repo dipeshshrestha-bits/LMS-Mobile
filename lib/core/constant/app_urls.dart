@@ -12,6 +12,4 @@ class AppUrls{
   static const String categorySearch = "$categoryBase/search";
   static const String categorySubcategories = "$categoryBase/subcategories"; 
   
-
-
 }

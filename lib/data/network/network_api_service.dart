@@ -1,6 +1,5 @@
 import 'dart:developer';
 import 'dart:convert';
-
 import 'package:lms_mobile/core/services/shared_preference_services.dart';
 import 'package:lms_mobile/data/network/base_api_service.dart';
 import 'package:lms_mobile/data/network/api_response.dart';
@@ -20,7 +19,6 @@ class NetworkApiService extends BaseApiService {
     };
   }
 
-  // Helper method to handle response processing
   ApiResponse<dynamic> _handleResponse(http.Response response) {
     try {
       final jsonData = json.decode(response.body);

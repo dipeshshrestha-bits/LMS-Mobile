@@ -1,50 +1,54 @@
-import 'dart:convert';
-import 'package:http/http.dart' as http;
+import 'package:lms_mobile/data/network/api_response.dart';
+import 'package:lms_mobile/data/network/network_api_service.dart';
 import 'package:lms_mobile/view/auth/login_response.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+
 class AuthServices {
   final String baseUrl = "https://lms.neptechpal.com.np/api";
-
-  
+  final NetworkApiService _apiService = NetworkApiService();
 
   Future<LoginResponseModel> login(String email, String password) async {
-    final response = await http.post(
-      Uri.parse('$baseUrl/auth/login'),
-      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
-      body: jsonEncode({
-        'email': email,
-        'password': password,
-      }),
+    final Map<String, dynamic> data = {
+      'email': email,
+      'password': password,
+    };
+
+    final ApiResponse<dynamic> response = await _apiService.postResponse(
+      "$baseUrl/auth/login",
+      data,
     );
 
-    final json = jsonDecode(response.body);
+    if (response.success) {
+      if (response.data['token'] != null) {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setString("token", response.data['token']);
+      }
 
-    if (response.statusCode == 200 && json['status'] == 200) {
-      return LoginResponseModel.fromJson(json);
+      return LoginResponseModel.fromJson(response.data);
     } else {
-      throw Exception(json['message'] ?? 'Login failed');
+      throw Exception(response.message ?? "Login failed");
     }
   }
 
   Future<void> logOut() async {
-    SharedPreferences prefs  = await SharedPreferences.getInstance();
+    final prefs = await SharedPreferences.getInstance();
     await prefs.clear();
   }
-} 
- 
+}
+
 
 class AuthUtils {
 
-  static Future<void> logOut() async{ 
-    SharedPreferences prefs=await SharedPreferences.getInstance(); 
+  static Future<void> logOut() async {
+    final prefs = await SharedPreferences.getInstance();
     await prefs.clear();
-  } 
+  }
 
-  static Future<bool> isLoggedIn() async{ 
-     SharedPreferences prefs=await SharedPreferences.getInstance(); 
-     String? token=prefs.getString("token"); 
-     return token!=null && token.isNotEmpty;
+  static Future<bool> isLoggedIn() async {
+    final prefs = await SharedPreferences.getInstance();
+    final token = prefs.getString("token");
+    return token != null && token.isNotEmpty;
   }
 
   double getPasswordStrength(String password) {
@@ -58,7 +62,6 @@ class AuthUtils {
         password.contains(RegExp(r'[!@#$%^&*(),.?":{}|<>]'))) {
       strength += 0.25;
     }
-
     return strength;
   }
 }

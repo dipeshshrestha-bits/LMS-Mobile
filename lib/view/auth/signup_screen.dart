@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lms_mobile/view_model/auth_view_model.dart';
 import 'package:provider/provider.dart';
-import 'package:lms_mobile/repository/user_repository.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
@@ -19,11 +18,11 @@ class _SignupScreenState extends State<SignupScreen> {
   final _phoneNumberController = TextEditingController();
   final _passwordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
-  final userRepository = UserRepository(
-    baseUrl: 'https://lms.neptechpal.com.np',
-  );
+
   bool _obscurePassword = true;
   bool _obscureConfirmPassword = true;
+  bool _isLoading = false;
+  Map<String, String?> backendErrors = {"email": null};
 
   @override
   void dispose() {
@@ -36,11 +35,12 @@ class _SignupScreenState extends State<SignupScreen> {
   }
 
   Future<void> _submitForm() async {
+    if (!_formKey.currentState!.validate()) return;
+
     setState(() {
+      _isLoading = true;
       backendErrors["email"] = null;
     });
-
-    if (!_formKey.currentState!.validate()) return;
 
     final authProvider = Provider.of<AuthProvider>(context, listen: false);
     authProvider.resetRegistrationState();
@@ -70,28 +70,32 @@ class _SignupScreenState extends State<SignupScreen> {
           backendErrors["email"] = authProvider.errorMessage;
         });
       } else if (authProvider.errorMessage != null) {
-        print('Registration failed: ${authProvider.errorMessage}');
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(authProvider.errorMessage!)));
       }
     } catch (e) {
-      print('Unexpected error during signup: $e');
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text("Unexpected error: $e")));
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
     }
   }
 
-  Map<String, String?> backendErrors = {"email": null};
-
   @override
   Widget build(BuildContext context) {
-    final userProvider = Provider.of<AuthProvider>(context);
     return Scaffold(
-      appBar: AppBar(backgroundColor: Color(0xffF1F5F9)),
-      backgroundColor: Color(0xffF1F5F9),
+      backgroundColor: const Color(0xffF1F5F9),
+      appBar: AppBar(backgroundColor: const Color(0xffF1F5F9), elevation: 0),
       body: SingleChildScrollView(
         child: SafeArea(
           child: Container(
-            padding: EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.symmetric(horizontal: 16),
             constraints: const BoxConstraints(maxWidth: 400),
             child: Column(
               children: [
+                const SizedBox(height: 25),
                 const Text(
                   "SignUp and Improve Your Learning Experience",
                   textAlign: TextAlign.center,
@@ -101,7 +105,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     color: Color(0xff222227),
                   ),
                 ),
-                SizedBox(height: 25),
+                const SizedBox(height: 25),
                 Form(
                   key: _formKey,
                   child: Column(
@@ -151,7 +155,7 @@ class _SignupScreenState extends State<SignupScreen> {
                           if (!RegExp(
                             r'^[0-9]{10,15}$',
                           ).hasMatch(value.trim())) {
-                            return 'Enter 10 digit number';
+                            return 'Enter 10-15 digit number';
                           }
                           return null;
                         },
@@ -168,23 +172,19 @@ class _SignupScreenState extends State<SignupScreen> {
                                 ? Icons.visibility_off
                                 : Icons.visibility,
                           ),
-                          onPressed: () {
-                            setState(
-                              () => _obscurePassword = !_obscurePassword,
-                            );
-                          },
+                          onPressed:
+                              () => setState(
+                                () => _obscurePassword = !_obscurePassword,
+                              ),
                         ),
                         validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'Please enter a password';
-                          }
+                          if (value == null || value.isEmpty)
+                            return 'Please enter password';
                           if (value.length < 8) return 'Minimum 8 characters';
-                          if (!value.contains(RegExp(r'[A-Z]'))) {
-                            return 'Need at least one uppercase character';
-                          }
-                          if (!value.contains(RegExp(r'[0-9]'))) {
+                          if (!value.contains(RegExp(r'[A-Z]')))
+                            return 'Need at least one uppercase';
+                          if (!value.contains(RegExp(r'[0-9]')))
                             return 'Need at least one number';
-                          }
                           return null;
                         },
                       ),
@@ -200,28 +200,25 @@ class _SignupScreenState extends State<SignupScreen> {
                                 ? Icons.visibility_off
                                 : Icons.visibility,
                           ),
-                          onPressed: () {
-                            setState(
-                              () =>
-                                  _obscureConfirmPassword =
-                                      !_obscureConfirmPassword,
-                            );
-                          },
+                          onPressed:
+                              () => setState(
+                                () =>
+                                    _obscureConfirmPassword =
+                                        !_obscureConfirmPassword,
+                              ),
                         ),
                         validator: (value) {
-                          if (value == null || value.isEmpty) {
+                          if (value == null || value.isEmpty)
                             return 'Please confirm password';
-                          }
-                          if (value != _passwordController.text) {
+                          if (value != _passwordController.text)
                             return 'Passwords do not match';
-                          }
                           return null;
                         },
                       ),
                     ],
                   ),
                 ),
-                SizedBox(height: 15),
+                const SizedBox(height: 15),
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
@@ -233,13 +230,9 @@ class _SignupScreenState extends State<SignupScreen> {
                       ),
                       elevation: 0,
                     ),
-                    onPressed: () {
-                      if (!userProvider.isLoading) {
-                        _submitForm();
-                      }
-                    },
+                    onPressed: _isLoading ? null : _submitForm,
                     child:
-                        userProvider.isLoading
+                        _isLoading
                             ? const SizedBox(
                               height: 24,
                               width: 24,
@@ -258,43 +251,8 @@ class _SignupScreenState extends State<SignupScreen> {
                             ),
                   ),
                 ),
-                SizedBox(height: 20),
-                Row(
-                  children: [
-                    const Expanded(child: Divider(thickness: 1)),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                      child: Text(
-                        "Or Login with",
-                        style: TextStyle(
-                          color: Colors.grey.shade600,
-                          fontSize: 14,
-                        ),
-                      ),
-                    ),
-                    const Expanded(child: Divider(thickness: 1)),
-                  ],
-                ),
-                SizedBox(height: 20),
-                SizedBox(
-                  width: double.infinity,
-                  child: OutlinedButton.icon(
-                    icon: Image.asset("assets/google.png", height: 22),
-                    label: const Text(
-                      "Continue with Google",
-                      style: TextStyle(fontSize: 16, color: Colors.black87),
-                    ),
-                    style: OutlinedButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(vertical: 14),
-                      side: const BorderSide(color: Colors.black26),
-                      backgroundColor: Color(0xffF1F5F9),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                    ),
-                    onPressed: () {},
-                  ),
-                ),
+
+                const SizedBox(height: 20),
               ],
             ),
           ),
@@ -303,14 +261,14 @@ class _SignupScreenState extends State<SignupScreen> {
       bottomNavigationBar: Container(
         height: 70,
         width: double.maxFinite,
-        decoration: BoxDecoration(color: Color(0xffF6F1EC)),
+        decoration: const BoxDecoration(color: Color(0xffF6F1EC)),
         child: Center(
           child: RichText(
             textAlign: TextAlign.center,
             text: TextSpan(
               style: TextStyle(fontSize: 14, color: Colors.grey[600]),
               children: [
-                TextSpan(
+                const TextSpan(
                   text: 'Already have an account?  ',
                   style: TextStyle(
                     fontSize: 15,
@@ -320,7 +278,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 ),
                 TextSpan(
                   text: 'Log In',
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w500,
                     color: Color(0xff1E3A8A),
@@ -328,9 +286,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   ),
                   recognizer:
                       TapGestureRecognizer()
-                        ..onTap = () {
-                          context.push('/login');
-                        },
+                        ..onTap = () => context.push('/login'),
                 ),
               ],
             ),
@@ -364,7 +320,7 @@ Widget _buildTextFormField({
           horizontal: 15,
           vertical: 15,
         ),
-        prefixIcon: Icon(icon, color: Color(0xff888888)),
+        prefixIcon: Icon(icon, color: const Color(0xff888888)),
         labelText: label,
         labelStyle: const TextStyle(color: Color(0xffB1B1B1), fontSize: 14),
         floatingLabelStyle: const TextStyle(
@@ -372,23 +328,23 @@ Widget _buildTextFormField({
           fontSize: 14,
         ),
         filled: true,
-        fillColor: Color(0xffFCFEFD),
+        fillColor: const Color(0xffFCFEFD),
         errorText: errorText,
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(10)),
-          borderSide: BorderSide(color: Color(0xffB1B1B1)),
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: Color(0xffB1B1B1)),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(10)),
-          borderSide: BorderSide(color: Color(0xff888888)),
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: Color(0xff888888)),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(10)),
-          borderSide: BorderSide(color: Colors.red, width: 2),
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: Colors.red, width: 2),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(10)),
-          borderSide: BorderSide(color: Colors.red, width: 2),
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: Colors.red, width: 2),
         ),
         floatingLabelBehavior: FloatingLabelBehavior.auto,
         suffixIcon: suffixIcon,

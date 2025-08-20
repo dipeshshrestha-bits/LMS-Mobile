@@ -8,7 +8,6 @@ class SharedPreferenceServices {
     final _prefs = await SharedPreferences.getInstance();
   }
 
-  // Check if onboarding was already completed
   static Future<bool> isOnboardingSeen() async {
     final prefs = await SharedPreferences.getInstance();
     return prefs.getBool('seenOnboarding') ?? false;
