@@ -11,6 +11,7 @@ import 'package:lms_mobile/view/mock_test_screen/mock_test_screen.dart';
 import 'package:lms_mobile/view/mock_test_screen/quiz_game_screen.dart';
 import 'package:lms_mobile/view/onboarding/onboarding_screen.dart';
 import 'package:lms_mobile/view/onboarding/splash_screen.dart';
+import 'package:lms_mobile/view/profile/edit_profile_screen.dart';
 import 'package:lms_mobile/view/profile/profile_screen.dart';
 import 'package:lms_mobile/view/profile/setting_screen.dart';
 import 'package:lms_mobile/view_model/auth_view_model.dart';
@@ -149,6 +150,13 @@ class AppRouter {
                   name: 'settings',
                   builder: (context, state) => const SettingScreen(),
                 ),
+                 GoRoute(
+                  path: 'editProfile',
+                  name: 'editProfile',
+                  builder: (context, state) => const EditProfileScreen(),
+                ),
+
+
               ],
             ),
             GoRoute(
