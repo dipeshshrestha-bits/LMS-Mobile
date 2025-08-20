@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lms_mobile/view/community/community_screen.dart';
 import 'package:lms_mobile/view/home/home_screen.dart';
 import 'package:lms_mobile/view/library/course/library_screen.dart';
 
@@ -16,6 +17,7 @@ class _CurvedDashboardScreenState extends State<CurvedDashboardScreen> {
   final List<Widget> pages = [
     HomeScreen(),
       CategoryScreen(),
+      CommunityScreen(),
     QuizGame(),
     ProfileScreen(),
   ];
@@ -40,6 +42,7 @@ class _CurvedDashboardScreenState extends State<CurvedDashboardScreen> {
         items: [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(icon: Icon(Icons.book), label: 'Library'),
+          BottomNavigationBarItem(icon: Icon(Icons.people), label: 'Community'),
           BottomNavigationBarItem(icon: Icon(Icons.quiz), label: 'Quiz'),
           BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],

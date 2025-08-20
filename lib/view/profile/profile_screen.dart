@@ -136,7 +136,10 @@ class ProfileScreen extends StatelessWidget {
         buildMenuItem(
           icon: Icons.person_outline,
           title: "Profile",
-          onTap: () {},
+          onTap: () {
+            context.push('/dashboard/profile/editProfile');
+
+          },
         ),
 
         buildMenuItem(
