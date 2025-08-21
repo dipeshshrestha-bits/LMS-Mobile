@@ -118,20 +118,6 @@ class AppRouter {
               builder: (context, state) => const HomeScreen(),
             ),
             GoRoute(
-              path: 'library',
-              name: 'library',
-              builder: (context, state) => const CategoryScreen(),
-              routes: [
-                GoRoute(
-                  path: 'course-detail',
-                  name: 'course-detail',
-                  builder:
-                      (context, state) =>
-                          const CourseDetailScreen(courseId: null),
-                ),
-              ],
-            ),
-            GoRoute(
               path: 'community',
               name: 'community',
               builder: (context, state) => const CommunityScreen(),
