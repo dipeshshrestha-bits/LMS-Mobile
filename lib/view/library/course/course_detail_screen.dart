@@ -4,14 +4,14 @@ import 'package:lms_mobile/view_model/course/course_view_model.dart';
 import 'package:provider/provider.dart';
 
 class CourseDetailScreen extends StatelessWidget { 
+  final String courseId;
   
-  const CourseDetailScreen({super.key, required courseId});
+  const CourseDetailScreen({super.key, required this.courseId});
 
   @override
   Widget build(BuildContext context) { 
-         final coursesviewModel = context.watch<CourseCategoryViewModel>();
+    final coursesviewModel = context.watch<CourseCategoryViewModel>();
 
-      
     return Scaffold(
       backgroundColor: Colors.white,
       body: Stack(

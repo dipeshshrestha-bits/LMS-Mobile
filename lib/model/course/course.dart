@@ -72,6 +72,8 @@ Courses.fromJson(Map<String, dynamic> json) {
 
   get id => null;
 
+  get description => null;
+
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
