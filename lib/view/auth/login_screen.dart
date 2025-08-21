@@ -142,7 +142,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   InkWell(
                     onTap: () {
-                      context.go('forget-password');
+                      context.push('/forget-password');
                     },
                     child: Text(
                       "Forget Password?",
