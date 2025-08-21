@@ -289,12 +289,15 @@ class _HomeScreenState extends State<HomeScreen>
                 Consumer<CourseViewModel>(
                   builder: (context, courseViewModel, child) {
                     return SizedBox(
-                      height: 240 * courseViewModel.courses.length.toDouble(),
+                      height: 240,
+                      
+                      // height: 240 * courseViewModel.courses.length.toDouble(),
                       child: TabBarView(
                         controller: tabController,
                         children: [
                           ListView.builder(
-                            physics: const NeverScrollableScrollPhysics(),
+                            scrollDirection: Axis.vertical,
+                            // physics: const NeverScrollableScrollPhysics(),
                             itemCount: courseViewModel.courses.length,
                             itemBuilder: (context, index) {
                               Courses course = courseViewModel.courses[index];
@@ -568,7 +571,7 @@ class _HomeScreenState extends State<HomeScreen>
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Container(
-                      height: 320,
+                      height: 330,
                       width: double.infinity,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
