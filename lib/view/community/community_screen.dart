@@ -11,6 +11,7 @@ class CommunityScreen extends StatefulWidget {
 class _CommunityScreenState extends State<CommunityScreen>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
+  
   @override
   void initState() {
     super.initState();
@@ -28,7 +29,7 @@ class _CommunityScreenState extends State<CommunityScreen>
     return Scaffold(
       appBar: AppBar(
         backgroundColor: AppColor.primary,
-        title: Text(
+        title: const Text(
           "Community",
           style: TextStyle(
             color: Colors.white,
@@ -39,134 +40,173 @@ class _CommunityScreenState extends State<CommunityScreen>
         centerTitle: true,
         bottom: TabBar(
           controller: _tabController,
-          tabs: [Tab(text: 'All'), Tab(text: 'Mine'), Tab(text: 'Trending')],
+          tabs: const [
+            Tab(text: 'All'),
+            Tab(text: 'Mine'),
+            Tab(text: 'Trending'),
+          ],
           indicatorColor: Colors.white,
           labelColor: Colors.white,
           unselectedLabelColor: Colors.white70,
         ),
       ),
-
       body: TabBarView(
         controller: _tabController,
         children: [
-          Expanded(
-            child: Column(
-              children: [
-                SizedBox(height: 20,),
-                Card(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Container(
-                    height: 62,
-                    width: 370,
-      
-                    child: Expanded(
-                      child: Row(
-                        children: [
-                          CircleAvatar(
-                            radius: 20,
-                            backgroundColor: Colors.white,
-                            child: Image(image: AssetImage("assets/demo.png"),fit: BoxFit.contain,),
-                          ),
-                          SizedBox(width: 5,),
-                          Container(
-                            width: 200,
-                            child: TextFormField(
-                              decoration: InputDecoration(
-                                border: InputBorder.none,
-      
-                                // icon: Icon(Icons.search),
-                                label: Text(
-                                  'Lets share whats going..',
-                                  style: TextStyle(
-                                    color: Colors.black,
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w400,
-                                  ),
-                                ),
+          // First Tab - All
+          Column(
+            children: [
+              const SizedBox(height: 20),
+              Card(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Container(
+                  height: 62,
+                  width: 370,
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  child: Row(
+                    children: [
+                      const CircleAvatar(
+                        radius: 20,
+                        backgroundColor: Colors.white,
+                        child: Image(
+                          image: AssetImage("assets/demo.png"),
+                          fit: BoxFit.contain,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: TextFormField(
+                          decoration: const InputDecoration(
+                            border: InputBorder.none,
+                            label: Text(
+                              'Lets share whats going..',
+                              style: TextStyle(
+                                color: Colors.black,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w400,
                               ),
                             ),
                           ),
-      
-                          Container(
-                            height: 40,
-                            width: 120,
-                            decoration: BoxDecoration(
-                              color: AppColor.primary,
-                              borderRadius: BorderRadius.circular(12)
-                            ),
-                            child: Center(child: Text("Create Post",style: TextStyle(color: Colors.white,fontSize: 16,fontWeight: FontWeight.w500),)),
-                          )
-                        ],
+                        ),
                       ),
-                    ),
+                      const SizedBox(width: 10),
+                      Container(
+                        height: 40,
+                        width: 120,
+                        decoration: BoxDecoration(
+                          color: AppColor.primary,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: const Center(
+                          child: Text(
+                            "Create Post",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                SizedBox(height: 20,),
-      
-      
-                Expanded(
-                  child: ListView.builder(
-                    scrollDirection: Axis.vertical,
-                    itemCount: 2,
-                    itemBuilder: (context,index){
+              ),
+              const SizedBox(height: 20),
+              Expanded(
+                child: ListView.builder(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  itemCount: 2,
+                  itemBuilder: (context, index) {
                     return Container(
+                      margin: const EdgeInsets.only(bottom: 16),
                       height: 342,
                       width: 353,
                       decoration: BoxDecoration(
-                        border: Border.all(width: 0.8,color: Colors.black.withOpacity(0.25)),
-                        borderRadius: BorderRadius.circular(12)
+                        border: Border.all(
+                          width: 0.8,
+                          color: Colors.black.withOpacity(0.25),
+                        ),
+                        borderRadius: BorderRadius.circular(12),
                       ),
                       child: Column(
                         children: [
-                          Container(
-                            height: 80,
-                            width:122 ,
+                          Padding(
+                            padding: const EdgeInsets.all(12.0),
                             child: Row(
-                             
                               children: [
-                                CircleAvatar(
+                                const CircleAvatar(
                                   radius: 20,
-                                  child: Image(image: AssetImage("assets/demo.png"),fit: BoxFit.fill,),
-                                  
+                                  child: Image(
+                                    image: AssetImage("assets/demo.png"),
+                                    fit: BoxFit.fill,
+                                  ),
                                 ),
-                            
+                                const SizedBox(width: 10),
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment:CrossAxisAlignment.start ,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
-                                      Text("LMS Academy",style: TextStyle(color: Colors.black,fontSize:18,fontWeight: FontWeight.w500 ),),
-                                      Text("2 hours ago",style: TextStyle(color: Colors.black.withOpacity(0.25),fontSize:15,fontWeight: FontWeight.w300 ),),
+                                      const Text(
+                                        "LMS Academy",
+                                        style: TextStyle(
+                                          color: Colors.black,
+                                          fontSize: 18,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                      Text(
+                                        "2 hours ago",
+                                        style: TextStyle(
+                                          color: Colors.black.withOpacity(0.55),
+                                          fontSize: 15,
+                                          fontWeight: FontWeight.w300,
+                                        ),
+                                      ),
                                     ],
                                   ),
-                                )
-                            
+                                ),
                               ],
                             ),
                           ),
-                          SizedBox(height: 10,),
-                          Text("# Study Materials",style: TextStyle(color: Colors.black,fontSize:18,fontWeight: FontWeight.w400 ),),
-                    
+                          
+                          Padding(
+                            padding: const EdgeInsets.only(right:200 ),
+                            child: const Text(
+                              "# Study Materials",
+                              style: TextStyle(
+                                color: Colors.black,
+                                fontSize: 18,
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 10),
                           Container(
                             height: 218,
                             width: 326,
-                            child: Image.asset("assets/community/community1.png",fit: BoxFit.cover,),
-                          )
-                          
-                    
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Image.asset(
+                              "assets/community/community1.png",
+                              fit: BoxFit.cover,
+                            ),
+                          ),
                         ],
                       ),
                     );
-                          }
-                  ),
-                )
-              ],
-            ),
+                  },
+                ),
+              ),
+            ],
           ),
-      
-          Container(child: const Text("Mine")),
-          Container(child: const Text("Trending")),
+          // Second Tab - Mine
+          const Center(child: Text("Mine")),
+          // Third Tab - Trending
+          const Center(child: Text("Trending")),
         ],
       ),
     );
