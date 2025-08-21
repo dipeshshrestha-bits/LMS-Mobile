@@ -73,7 +73,7 @@ WidgetsBinding.instance.addPostFrameCallback((_){
                               Row(
                                 children: [
                                   Text(
-                                    """Welcome,${userName}""",
+                                    """Welcome, ${userName}""",
                                     style: const TextStyle(
                                       color: Colors.white,
                                       fontSize: 22,
