@@ -70,10 +70,7 @@ class _CommunityScreenState extends State<CommunityScreen>
                       const CircleAvatar(
                         radius: 20,
                         backgroundColor: Colors.white,
-                        child: Image(
-                          image: AssetImage("assets/demo.png"),
-                          fit: BoxFit.contain,
-                        ),
+                        backgroundImage: AssetImage("assets/demo.png"),
                       ),
                       const SizedBox(width: 10),
                       Expanded(
@@ -139,10 +136,7 @@ class _CommunityScreenState extends State<CommunityScreen>
                               children: [
                                 const CircleAvatar(
                                   radius: 20,
-                                  child: Image(
-                                    image: AssetImage("assets/demo.png"),
-                                    fit: BoxFit.fill,
-                                  ),
+                                 backgroundImage: AssetImage("assets/demo.png"),
                                 ),
                                 const SizedBox(width: 10),
                                 Expanded(
@@ -172,8 +166,8 @@ class _CommunityScreenState extends State<CommunityScreen>
                             ),
                           ),
                           
-                          Padding(
-                            padding: const EdgeInsets.only(right:200 ),
+                          Align(
+                            alignment: Alignment.topLeft,
                             child: const Text(
                               "# Study Materials",
                               style: TextStyle(
