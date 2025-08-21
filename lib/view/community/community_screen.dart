@@ -122,7 +122,7 @@ class _CommunityScreenState extends State<CommunityScreen>
                   itemBuilder: (context, index) {
                     return Container(
                       margin: const EdgeInsets.only(bottom: 16),
-                      height: 342,
+                      height: 360,
                       width: 353,
                       decoration: BoxDecoration(
                         border: Border.all(
@@ -203,9 +203,9 @@ class _CommunityScreenState extends State<CommunityScreen>
               ),
             ],
           ),
-          // Second Tab - Mine
+          // Second Tab 
           const Center(child: Text("Mine")),
-          // Third Tab - Trending
+          // Third Tab 
           const Center(child: Text("Trending")),
         ],
       ),
