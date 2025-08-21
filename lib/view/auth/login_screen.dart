@@ -140,12 +140,17 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     ],
                   ),
-                  Text(
-                    "Forget Password?",
-                    style: TextStyle(
-                      color: Color(0xff1E3A8A),
-                      fontSize: 15,
-                      fontWeight: FontWeight.w500,
+                  InkWell(
+                    onTap: () {
+                      context.go('forget-password');
+                    },
+                    child: Text(
+                      "Forget Password?",
+                      style: TextStyle(
+                        color: Color(0xff1E3A8A),
+                        fontSize: 15,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
                   ),
                 ],

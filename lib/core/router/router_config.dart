@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lms_mobile/view/auth/forget_password.dart';
 import 'package:lms_mobile/view/auth/login_screen.dart';
 import 'package:lms_mobile/view/auth/signup_screen.dart';
 import 'package:lms_mobile/view/community/community_screen.dart';
@@ -31,16 +32,18 @@ class AppRouter {
         final currentPath = state.uri.path;
         final isLoggedIn = authProvider.user != null;
 
+
         if (currentPath == '/') {
           return '/splash';
         }
 
         if (!isLoggedIn) {
           if (![
+            '/splash',
+            '/onboarding',
             '/login',
             '/signup',
-            '/onboarding',
-            '/splash',
+            '/forget-password',
           ].contains(currentPath)) {
             return '/login';
           }
@@ -100,6 +103,11 @@ class AppRouter {
           builder: (context, state) => const SignupScreen(),
         ),
         GoRoute(
+          name: 'forget-password',
+          path: '/forget-password',
+          builder: (context, state) => ForgetPassword(),
+        ),
+        GoRoute(
           path: '/dashboard',
           name: 'dashboard',
           builder: (context, state) => CurvedDashboardScreen(),
@@ -110,18 +118,6 @@ class AppRouter {
               builder: (context, state) => const HomeScreen(),
             ),
             GoRoute(
-              path: 'library',
-              name: 'library',
-              builder: (context, state) => const CategoryScreen(),
-              routes: [
-                GoRoute(
-                  path: 'course-detail',
-                  name: 'course-detail',
-                  builder: (context, state) => const CourseDetailScreen(courseId:'null',),
-                ),
-              ],
-            ),
-             GoRoute(
               path: 'community',
               name: 'community',
               builder: (context, state) => const CommunityScreen(),
@@ -162,13 +158,11 @@ class AppRouter {
                   name: 'settings',
                   builder: (context, state) => const SettingScreen(),
                 ),
-                 GoRoute(
+                GoRoute(
                   path: 'editProfile',
                   name: 'editProfile',
                   builder: (context, state) => const EditProfileScreen(),
                 ),
-
-
               ],
             ),
           ],
