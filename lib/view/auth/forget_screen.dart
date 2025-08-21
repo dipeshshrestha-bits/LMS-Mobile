@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lms_mobile/view/auth/reset_password_screen.dart';
 
 class ForgetScreen extends StatelessWidget {
   const ForgetScreen({super.key});

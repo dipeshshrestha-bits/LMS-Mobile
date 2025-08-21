@@ -178,7 +178,6 @@ class NetworkApiService extends BaseApiService {
     }
   }
 
-  // Helper method to handle multipart responses with ApiResponse
   Future<ApiResponse<dynamic>> handleMultipartResponse(String url, Map<String, dynamic> body, File file, String fieldName) async {
     try {
       final response = await multiPartPostRequest(url, body, file, fieldName);
