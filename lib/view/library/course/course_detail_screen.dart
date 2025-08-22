@@ -218,11 +218,7 @@ class _CourseDetailScreenState extends State<CourseDetailScreen>
                       child: TabBar(
                         controller: tabController,
                         isScrollable: false,
-                        indicator: BoxDecoration(
-                          borderRadius: BorderRadius.circular(12),
-                          color: Colors.blue,
-                        ),
-                        labelColor: Colors.white,
+                        labelColor: Colors.blue,
                         unselectedLabelColor: Colors.black,
                         labelPadding: const EdgeInsets.symmetric(horizontal: 10),
                         tabs: const [
