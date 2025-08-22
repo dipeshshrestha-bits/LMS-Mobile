@@ -5,7 +5,7 @@ class SharedPreferenceServices {
    static const String _isLoggedInKey = 'is_logged_in';
 
    static Future<void> init() async {
-    final _prefs = await SharedPreferences.getInstance();
+    final _prefs = await SharedPreferences.getInstance();  
   }
 
   static Future<bool> isOnboardingSeen() async {

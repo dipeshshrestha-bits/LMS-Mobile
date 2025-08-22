@@ -1,20 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/view_model/course/course_category_view_model.dart';
-import 'package:lms_mobile/view_model/course/course_view_model.dart';
 import 'package:provider/provider.dart';
 
-class CourseDetailScreen extends StatelessWidget { 
-  final String courseId;
-  
-  const CourseDetailScreen({super.key, required this.courseId});
+class CourseDetailScreen extends StatelessWidget {
+  const CourseDetailScreen({super.key, required courseId});
 
   @override
-  Widget build(BuildContext context) { 
-    final coursesviewModel = context.watch<CourseCategoryViewModel>();
-
+  Widget build(BuildContext context) {
+    final coursesviewModel = context.watch<CourseCategoryViewModel>(); 
     return Scaffold(
       backgroundColor: Colors.white,
-      body: Stack(
+      body: Stack( 
         children: [
           // Top image (instructor / course thumbnail)
           SizedBox(
@@ -71,7 +67,7 @@ class CourseDetailScreen extends StatelessWidget {
                       color: Colors.black26,
                       blurRadius: 8,
                       offset: Offset(0, -2),
-                    )
+                    ),
                   ],
                 ),
                 child: SingleChildScrollView(
@@ -97,26 +93,35 @@ class CourseDetailScreen extends StatelessWidget {
                             children: const [
                               Row(
                                 children: [
-                                  Text("Ratings ",
-                                      style: TextStyle(color: Colors.grey)),
-                                  Icon(Icons.star,
-                                      color: Colors.orange, size: 18),
+                                  Text(
+                                    "Ratings ",
+                                    style: TextStyle(color: Colors.grey),
+                                  ),
+                                  Icon(
+                                    Icons.star,
+                                    color: Colors.orange,
+                                    size: 18,
+                                  ),
                                   SizedBox(width: 4),
-                                  Text("4.5",
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.bold)),
+                                  Text(
+                                    "4.5",
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
                                 ],
                               ),
                               SizedBox(height: 8),
                               Text(
                                 "Rs.200",
                                 style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.blue),
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.blue,
+                                ),
                               ),
                             ],
-                          )
+                          ),
                         ],
                       ),
 
@@ -127,14 +132,18 @@ class CourseDetailScreen extends StatelessWidget {
                         children: const [
                           Icon(Icons.access_time, size: 18, color: Colors.grey),
                           SizedBox(width: 4),
-                          Text("45 Min",
-                              style: TextStyle(color: Colors.grey)),
+                          Text("45 Min", style: TextStyle(color: Colors.grey)),
                           SizedBox(width: 16),
-                          Icon(Icons.play_circle_fill,
-                              size: 18, color: Colors.grey),
+                          Icon(
+                            Icons.play_circle_fill,
+                            size: 18,
+                            color: Colors.grey,
+                          ),
                           SizedBox(width: 4),
-                          Text("26 Classes",
-                              style: TextStyle(color: Colors.grey)),
+                          Text(
+                            "26 Classes",
+                            style: TextStyle(color: Colors.grey),
+                          ),
                         ],
                       ),
 
@@ -200,7 +209,9 @@ class CourseDetailScreen extends StatelessWidget {
                       const Text(
                         "Course Information",
                         style: TextStyle(
-                            fontSize: 16, fontWeight: FontWeight.bold),
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                       const SizedBox(height: 8),
                       const Text(
