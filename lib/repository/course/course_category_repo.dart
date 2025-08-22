@@ -21,7 +21,7 @@ class CourseCategoryRepo {
             response.message ?? "Categories fetched successfully",
           );
         } catch (e) {
-          print("Parsing error: $e");
+          print("Parsing error: $e");         
           return ApiResponse<CategoriesData>.error("Failed to parse categories data: $e");
         }
       }
