@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lms_mobile/view/library/course/course_detail_screen.dart';
 import 'package:provider/provider.dart';
 import 'package:lms_mobile/view_model/course/course_category_view_model.dart';
 
@@ -31,46 +30,47 @@ class CategoryScreen extends StatelessWidget {
                     final category = viewModel.categories[index];
                     final courses = category.courses ?? [];
 
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Category title
-                    Text(
-                      category.title ?? "Category",
-                      style: const TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-
-                    InkWell(
-                      onTap: () {
-                        context.push('/dashboard/library/course-detail');
-                      },
-                      child: ListView.builder(
-                        physics: const NeverScrollableScrollPhysics(),
-                        shrinkWrap: true,
-                        itemCount: courses.length,
-                        itemBuilder: (context, courseIndex) {
-                          final course = courses[courseIndex];
-                          return Container(
-                            height: 100,
-                            margin: const EdgeInsets.only(bottom: 12),
-                            child: Card(
-                              elevation: 3,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: Row(
-                                children: [
-                                  ClipRRect(
-                                    borderRadius: const BorderRadius.only(
-                                      topLeft: Radius.circular(12),
-                                      bottomLeft: Radius.circular(12),
-                                    ),
-                                    child:
-                                        course.thumbnail != null
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // Category title
+                        Text(
+                          category.title ?? "Category",
+                          style: const TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        
+                        // Courses list
+                        ListView.builder(
+                          physics: const NeverScrollableScrollPhysics(),
+                          shrinkWrap: true,
+                          itemCount: courses.length,
+                          itemBuilder: (context, courseIndex) {
+                            final course = courses[courseIndex];
+                            return InkWell(
+                              onTap: () {
+                                context.push('/dashboard/library/course-detail');
+                              },
+                              child: Container(
+                                height: 100,
+                                margin: const EdgeInsets.only(bottom: 12),
+                                child: Card(
+                                  elevation: 3,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      // Left: Thumbnail
+                                      ClipRRect(
+                                        borderRadius: const BorderRadius.only(
+                                          topLeft: Radius.circular(12),
+                                          bottomLeft: Radius.circular(12),
+                                        ),
+                                        child: course.thumbnail != null
                                             ? Image.network(
                                                 course.thumbnail!,
                                                 width: 120,
@@ -88,7 +88,7 @@ class CategoryScreen extends StatelessWidget {
                                                 ),
                                               ),
                                       ),
-
+                                      
                                       // Right: Title + Price
                                       Expanded(
                                         child: Padding(
@@ -125,16 +125,14 @@ class CategoryScreen extends StatelessWidget {
                                     ],
                                   ),
                                 ),
-                          );
-                        
+                              ),
+                            );
                           },
                         ),
-                       
-                    ),
-                  ]
-                );
+                      ],
+                    );
                   },
-    ) 
+                ),
     );
   }
 }

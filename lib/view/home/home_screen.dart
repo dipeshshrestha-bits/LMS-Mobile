@@ -15,14 +15,13 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen>
     with SingleTickerProviderStateMixin {
   late TabController tabController;
-  
- 
 
   @override
   void initState() {
     super.initState();
     tabController = TabController(length: 4, vsync: this);
   }
+
   @override
   void dispose() {
     tabController.dispose();
@@ -35,16 +34,12 @@ class _HomeScreenState extends State<HomeScreen>
     final userName = userProvider.user?.name;
     final courseViewModel = Provider.of<CourseViewModel>(context);
 
-WidgetsBinding.instance.addPostFrameCallback((_){
-  if(!courseViewModel.isLoading && courseViewModel.courses.isEmpty){
-    context.read<CourseViewModel>().getCoursesByCategory("your-category-slung");
-  }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!courseViewModel.isLoading && courseViewModel.courses.isEmpty) {
+        context.read<CourseViewModel>().getCoursesByCategory("all");
+      }
+    });
 
-  });
-    
-   
-
-  
     return Scaffold(
       appBar: AppBar(toolbarHeight: 1),
       body: CustomScrollView(
@@ -66,14 +61,14 @@ WidgetsBinding.instance.addPostFrameCallback((_){
                       child: Container(
                         height: 60,
                         width: 370,
-                        child: Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  Text(
-                                    """Welcome,${userName}""",
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    "Welcome, ${userName ?? 'User'}",
                                     style: const TextStyle(
                                       color: Colors.white,
                                       fontSize: 22,
@@ -82,27 +77,27 @@ WidgetsBinding.instance.addPostFrameCallback((_){
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
                                   ),
-                                  SizedBox(width: 50),
-                                  Icon(
-                                    Icons.notifications,
-                                    color: Colors.white,
-                                  ),
-                                ],
-                              ),
-                              Text(
-                                "Upgrade your skill for better future",
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w300,
                                 ),
+                                const SizedBox(width: 50),
+                                const Icon(
+                                  Icons.notifications,
+                                  color: Colors.white,
+                                ),
+                              ],
+                            ),
+                            Text(
+                              "Upgrade your skill for better future",
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w300,
                               ),
-                            ],
-                          ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
-                    SizedBox(height: 10),
+                    const SizedBox(height: 10),
                     Container(
                       height: 51,
                       width: 340,
@@ -295,10 +290,14 @@ WidgetsBinding.instance.addPostFrameCallback((_){
                   builder: (context, courseViewModel, child) {
                     return SizedBox(
                       height: 240,
+                      
+                      // height: 240 * courseViewModel.courses.length.toDouble(),
                       child: TabBarView(
                         controller: tabController,
                         children: [
                           ListView.builder(
+                            scrollDirection: Axis.vertical,
+                            // physics: const NeverScrollableScrollPhysics(),
                             itemCount: courseViewModel.courses.length,
                             itemBuilder: (context, index) {
                               Courses course = courseViewModel.courses[index];
@@ -320,79 +319,83 @@ WidgetsBinding.instance.addPostFrameCallback((_){
                                   ),
                                   child: Row(
                                     children: [
-                                      SizedBox(width: 10),
+                                      const SizedBox(width: 10),
                                       Container(
-                                        height: 150,
-                                        width: 130,
+                                        height: 100,
+                                        width: 100,
                                         decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(
-                                            12,
-                                          ),
+                                          borderRadius: BorderRadius.circular(12),
                                         ),
-                                        child: Image.network(
-                                          course.thumbnail!,
-                                          fit: BoxFit.cover,
-                                        ),
+                                        child: course.thumbnail != null
+                                            ? Image.network(
+                                                course.thumbnail!,
+                                                fit: BoxFit.cover,
+                                              )
+                                            : Image.asset(
+                                                "assets/demo.png",
+                                                fit: BoxFit.cover,
+                                              ),
                                       ),
-                                      SizedBox(width: 10),
+                                      const SizedBox(width: 10),
                                       Expanded(
-                                        flex: 3,
                                         child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          mainAxisAlignment: MainAxisAlignment.center,
                                           children: [
                                             Text(
-                                              course.title ?? "title",
+                                              course.title ?? "No Title",
                                               style: TextStyle(
                                                 color: AppColor.primary,
                                                 fontSize: 15,
                                                 fontWeight: FontWeight.w500,
                                               ),
                                             ),
-                                            Flexible(
-                                              child: Text(
-                                                "Complete Blender Creator: Learn 3D Modelling for Beginners",
-                                                style: TextStyle(
-                                                  color: Colors.black,
-                                                  fontSize: 15,
-                                                  fontWeight: FontWeight.w500,
-                                                ),
-                                                maxLines: 2,
-                                                overflow: TextOverflow.ellipsis,
-                                              ),
-                                            ),
-                                           
+                                            // const SizedBox(height: 5),
+                                            // Text(
+                                            //   course.description ?? "No description available",
+                                            //   style: const TextStyle(
+                                            //     color: Colors.black,
+                                            //     fontSize: 12,
+                                            //   ),
+                                            //   maxLines: 2,
+                                            //   overflow: TextOverflow.ellipsis,
+                                            // ),
+                                            const SizedBox(height: 5),
                                             Text(
-                                              "Rs ${course.price}",
+                                              "Rs ${course.price ?? '0'}",
                                               style: TextStyle(
                                                 color: AppColor.primary,
+                                                fontWeight: FontWeight.bold,
                                               ),
                                             ),
+                                            const SizedBox(height: 5),
                                             Row(
                                               children: const [
                                                 Icon(
                                                   Icons.lock_clock,
                                                   color: Colors.black87,
-                                                  size: 20,
+                                                  size: 16,
                                                 ),
                                                 SizedBox(width: 5),
                                                 Text(
                                                   "45 min",
                                                   style: TextStyle(
                                                     color: Colors.black54,
+                                                    fontSize: 12,
                                                   ),
                                                 ),
                                                 SizedBox(width: 20),
                                                 Icon(
                                                   Icons.video_camera_back,
                                                   color: Colors.black87,
-                                                  size: 20,
+                                                  size: 16,
                                                 ),
                                                 SizedBox(width: 5),
                                                 Text(
                                                   "26 Classes",
                                                   style: TextStyle(
                                                     color: Colors.black54,
+                                                    fontSize: 12,
                                                   ),
                                                 ),
                                               ],
@@ -406,9 +409,9 @@ WidgetsBinding.instance.addPostFrameCallback((_){
                               );
                             },
                           ),
-                          Container(child: const Text("Trending Content")),
-                          Container(child: const Text("Top Rated Content")),
-                          Container(child: const Text("Newly Added Content")),
+                          const Center(child: Text("Trending Content")),
+                          const Center(child: Text("Top Rated Content")),
+                          const Center(child: Text("Newly Added Content")),
                         ],
                       ),
                     );
@@ -457,10 +460,11 @@ WidgetsBinding.instance.addPostFrameCallback((_){
                               width: 0.25,
                               color: Colors.black87,
                             ),
+                            borderRadius: BorderRadius.circular(12),
                           ),
                           child: Column(
                             children: [
-                              Text(
+                              const Text(
                                 "Fundamental of HTML & CSS",
                                 style: TextStyle(
                                   color: Colors.black,
@@ -468,7 +472,7 @@ WidgetsBinding.instance.addPostFrameCallback((_){
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
-                              SizedBox(height: 10),
+                              const SizedBox(height: 10),
                               Container(
                                 height: 65,
                                 width: 289,
@@ -482,10 +486,10 @@ WidgetsBinding.instance.addPostFrameCallback((_){
                                         fit: BoxFit.cover,
                                       ),
                                     ),
-                                    SizedBox(width: 5),
-                                    Flexible(
+                                    const SizedBox(width: 5),
+                                    const Flexible(
                                       child: Text(
-                                        "Fundamental of HTML & CSS from Strach",
+                                        "Fundamental of HTML & CSS from Scratch",
                                         style: TextStyle(
                                           color: Colors.black,
                                           fontSize: 16,
@@ -496,7 +500,7 @@ WidgetsBinding.instance.addPostFrameCallback((_){
                                   ],
                                 ),
                               ),
-                              SizedBox(height: 10),
+                              const SizedBox(height: 10),
                               Container(
                                 height: 65,
                                 width: 289,
@@ -510,10 +514,10 @@ WidgetsBinding.instance.addPostFrameCallback((_){
                                         fit: BoxFit.cover,
                                       ),
                                     ),
-                                    SizedBox(width: 5),
-                                    Flexible(
+                                    const SizedBox(width: 5),
+                                    const Flexible(
                                       child: Text(
-                                        "Fundamental of HTML & CSS from Strach",
+                                        "Fundamental of HTML & CSS from Scratch",
                                         style: TextStyle(
                                           color: Colors.black,
                                           fontSize: 16,
@@ -532,7 +536,7 @@ WidgetsBinding.instance.addPostFrameCallback((_){
                   ),
                 ),
 
-                SizedBox(height: 15),
+                const SizedBox(height: 15),
 
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -558,7 +562,7 @@ WidgetsBinding.instance.addPostFrameCallback((_){
                     ],
                   ),
                 ),
-                SizedBox(height: 10),
+                const SizedBox(height: 10),
 
                 Padding(
                   padding: const EdgeInsets.only(left: 20, right: 20),
@@ -567,40 +571,47 @@ WidgetsBinding.instance.addPostFrameCallback((_){
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Container(
-                      height: 320,
-                      width: 250,
+                      height: 330,
+                      width: double.infinity,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          SizedBox(height: 5),
-                          Image.asset("assets/demo.png", fit: BoxFit.fitHeight),
-                          SizedBox(height: 5),
-                          SizedBox(width: 10),
-
-                          // ✅ Fixed: Removed Flexible here
-                          Text(
-                            "Build Beautiful Websites from Scratch",
-                            style: TextStyle(
-                              color: Colors.black,
-                              fontWeight: FontWeight.w500,
-                              fontSize: 18,
+                          const SizedBox(height: 5),
+                          Image.asset("assets/demo.png", fit: BoxFit.cover),
+                          const SizedBox(height: 5),
+                          const Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 10),
+                            child: Text(
+                              "Build Beautiful Websites from Scratch",
+                              style: TextStyle(
+                                color: Colors.black,
+                                fontWeight: FontWeight.w500,
+                                fontSize: 18,
+                              ),
+                              maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
-                          Text(
-                            "by Dipesh Shrestha",
-                            style: TextStyle(
-                              color: Colors.black.withOpacity(0.55),
-                              fontWeight: FontWeight.w300,
-                              fontSize: 15,
+                          const Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 10),
+                            child: Text(
+                              "by Dipesh Shrestha",
+                              style: TextStyle(
+                                color: Colors.black54,
+                                fontWeight: FontWeight.w300,
+                                fontSize: 15,
+                              ),
                             ),
                           ),
-                          Text(
-                            "Rs. 2000",
-                            style: TextStyle(
-                              color: AppColor.primary,
-                              fontWeight: FontWeight.w500,
-                              fontSize: 15,
+                          const Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 10),
+                            child: Text(
+                              "Rs. 2000",
+                              style: TextStyle(
+                                color: Colors.blue,
+                                fontWeight: FontWeight.w500,
+                                fontSize: 15,
+                              ),
                             ),
                           ),
                         ],

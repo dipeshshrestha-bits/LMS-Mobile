@@ -1,7 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lms_mobile/repository/user_repository.dart';
 import 'package:lms_mobile/view_model/auth_view_model.dart';
 import 'package:provider/provider.dart';
 
@@ -21,38 +20,27 @@ class _LoginScreenState extends State<LoginScreen> {
   final _passwordController = TextEditingController();
 
   void _handleLogin() async {
+    if (!_formKey.currentState!.validate()) return;
+
     setState(() => _isLoading = true);
 
-    try {
-      final loginprovider = Provider.of<AuthProvider>(context, listen: false);
-      bool success = await loginprovider.login(
-        _emailController.text.trim(),
-        _passwordController.text,
-      );
+    final loginProvider = Provider.of<AuthProvider>(context, listen: false);
+    bool success = await loginProvider.login(
+      _emailController.text.trim(),
+      _passwordController.text,
+    );
 
-      if (success) {
-        if (loginprovider.user != null) {
-          await userRepository.saveUserName(loginprovider.user!.name);
-        }
-        context.push('/dashboard');
-      } else {
-        final error = loginprovider.errorMessage ?? "Login failed";
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(error)));
-      }
-    } catch (e) {
+    setState(() => _isLoading = false);
+
+    if (success) {
+      context.push('/dashboard');
+    } else {
+      final error = loginProvider.errorMessage ?? "Login failed";
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text("Something went wrong: $e")));
-    } finally {
-      setState(() => _isLoading = false);
+      ).showSnackBar(SnackBar(content: Text(error)));
     }
   }
-
-  final userRepository = UserRepository(
-    baseUrl: 'https://lms.neptechpal.com.np',
-  );
 
   @override
   void dispose() {
@@ -152,12 +140,17 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     ],
                   ),
-                  Text(
-                    "Forget Password?",
-                    style: TextStyle(
-                      color: Color(0xff1E3A8A),
-                      fontSize: 15,
-                      fontWeight: FontWeight.w500,
+                  InkWell(
+                    onTap: () {
+                      context.push('/forget-password');
+                    },
+                    child: Text(
+                      "Forget Password?",
+                      style: TextStyle(
+                        color: Color(0xff1E3A8A),
+                        fontSize: 15,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
                   ),
                 ],

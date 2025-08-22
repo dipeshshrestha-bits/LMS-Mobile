@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lms_mobile/view/auth/forget_password.dart';
 import 'package:lms_mobile/view/auth/login_screen.dart';
-import 'package:lms_mobile/view/auth/reset_password_screen.dart';
 import 'package:lms_mobile/view/auth/signup_screen.dart';
+import 'package:lms_mobile/view/community/community_screen.dart';
 import 'package:lms_mobile/view/dashboard/dashboard.dart';
-import 'package:lms_mobile/view/home/home_screen.dart';
-import 'package:lms_mobile/view/library/course/course_detail_screen.dart';
-import 'package:lms_mobile/view/library/course/library_screen.dart';
+import 'package:lms_mobile/view/home/home_screen.dart'; 
 import 'package:lms_mobile/view/mock_test_screen/mock_test_screen.dart';
 import 'package:lms_mobile/view/mock_test_screen/quiz_game_screen.dart';
 import 'package:lms_mobile/view/onboarding/onboarding_screen.dart';
 import 'package:lms_mobile/view/onboarding/splash_screen.dart';
+import 'package:lms_mobile/view/profile/edit_profile_screen.dart';
 import 'package:lms_mobile/view/profile/profile_screen.dart';
 import 'package:lms_mobile/view/profile/setting_screen.dart';
 import 'package:lms_mobile/view_model/auth_view_model.dart';
@@ -36,10 +36,11 @@ class AppRouter {
 
         if (!isLoggedIn) {
           if (![
+            '/splash',
+            '/onboarding',
             '/login',
             '/signup',
-            '/onboarding',
-            '/splash',
+            '/forget-password',
           ].contains(currentPath)) {
             return '/login';
           }
@@ -92,11 +93,17 @@ class AppRouter {
           path: '/login',
           name: 'login',
           builder: (context, state) => const LoginScreen(),
+          routes: [],
         ),
         GoRoute(
           path: '/signup',
           name: 'signup',
           builder: (context, state) => const SignupScreen(),
+        ),
+        GoRoute(
+          name: 'forget-password',
+          path: '/forget-password',
+          builder: (context, state) => ForgetPassword(),
         ),
         GoRoute(
           path: '/dashboard',
@@ -109,16 +116,16 @@ class AppRouter {
               builder: (context, state) => const HomeScreen(),
             ),
             GoRoute(
-              path: 'library',
-              name: 'library',
-              builder: (context, state) => const CategoryScreen(),
-              routes: [
-                GoRoute(
-                  path: 'course-detail',
-                  name: 'course-detail',
-                  builder: (context, state) => const CourseDetailScreen(courseId: null,),
-                ),
-              ],
+              path: 'community',
+              name: 'community',
+              builder: (context, state) => const CommunityScreen(),
+              // routes: [
+              //   GoRoute(
+              //     path: 'course-detail',
+              //     name: 'course-detail',
+              //     builder: (context, state) => const CourseDetailScreen(courseId: null,),
+              //   ),
+              // ],
             ),
             GoRoute(
               path: 'quizgame',
@@ -149,12 +156,12 @@ class AppRouter {
                   name: 'settings',
                   builder: (context, state) => const SettingScreen(),
                 ),
+                GoRoute(
+                  path: 'editProfile',
+                  name: 'editProfile',
+                  builder: (context, state) => const EditProfileScreen(),
+                ),
               ],
-            ),
-            GoRoute(
-              path: 'reset-password',
-              name: 'reset-password',
-              builder: (context, state) => ResetPasswordScreen(),
             ),
           ],
         ),
