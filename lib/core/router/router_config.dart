@@ -15,6 +15,7 @@ import 'package:lms_mobile/view/onboarding/splash_screen.dart';
 import 'package:lms_mobile/view/profile/edit_profile_screen.dart';
 import 'package:lms_mobile/view/profile/profile_screen.dart';
 import 'package:lms_mobile/view/profile/setting_screen.dart';
+import 'package:lms_mobile/view/video/live_sessions.dart';
 import 'package:lms_mobile/view_model/auth_view_model.dart';
 
 class AppRouter {
@@ -174,6 +175,11 @@ class AppRouter {
                   name: 'editProfile',
                   builder: (context, state) => const EditProfileScreen(),
                 ),
+                GoRoute(
+                  path: 'video-session',
+                  name: 'video-session',
+                  builder: (context, state) => const LiveSessions(),
+                )
               ],
             ),
           ],
