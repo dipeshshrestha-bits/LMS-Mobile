@@ -44,13 +44,41 @@ class AuthProvider with ChangeNotifier {
 
         final prefs = await SharedPreferences.getInstance();
         if (_token != null) await prefs.setString('token', _token!);
-        if (_user != null) await prefs.setString('user', jsonEncode(_user!.toJson()));
+        if (_user != null)
+          await prefs.setString('user', jsonEncode(_user!.toJson()));
 
         _isLoading = false;
         notifyListeners();
         return true;
       } else {
         _errorMessage = response.message ?? "Login failed";
+      }
+    } catch (e) {
+      _errorMessage = "Network error: $e";
+    }
+
+    _isLoading = false;
+    notifyListeners();
+    return false;
+  }
+
+  Future<bool> forgetPassword(String email) async {
+    _isLoading = true;
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      final ApiResponse<dynamic> response = await _apiService.postResponse(
+        "$_baseUrl/forgot-password",
+        {"email": email},
+      );
+
+      if (response.success) {
+        _isLoading = false;
+        notifyListeners();
+        return true; // success
+      } else {
+        _errorMessage = response.message ?? "Failed to send reset email";
       }
     } catch (e) {
       _errorMessage = "Network error: $e";
@@ -75,30 +103,29 @@ class AuthProvider with ChangeNotifier {
     notifyListeners();
 
     try {
-      final ApiResponse<dynamic> response = await _apiService.postResponse(
-        "$_baseUrl/register",
-        {
-          "fullname": fullName,
-          "email": email,
-          "password": password,
-          "cpassword": confirmPassword,
-          "phone_number": phoneNumber,
-        },
-      );
+      final ApiResponse<dynamic> response = await _apiService
+          .postResponse("$_baseUrl/register", {
+            "fullname": fullName,
+            "email": email,
+            "password": password,
+            "cpassword": confirmPassword,
+            "phone_number": phoneNumber,
+          });
 
       if (response.success) {
-        _user = response.data != null && response.data is Map
-            ? User.fromJson(response.data)
-            : User(
-                id: null,
-                name: fullName,
-                email: email,
-                phoneNumber: phoneNumber,
-                role: null,
-                emailVerifiedAt: null,
-                createdAt: DateTime.now(),
-                updatedAt: DateTime.now(),
-              );
+        _user =
+            response.data != null && response.data is Map
+                ? User.fromJson(response.data)
+                : User(
+                  id: null,
+                  name: fullName,
+                  email: email,
+                  phoneNumber: phoneNumber,
+                  role: null,
+                  emailVerifiedAt: null,
+                  createdAt: DateTime.now(),
+                  updatedAt: DateTime.now(),
+                );
         _registrationSuccess = true;
         _errorMessage = null;
       } else {
@@ -107,7 +134,8 @@ class AuthProvider with ChangeNotifier {
         _user = null;
       }
     } catch (e) {
-      _errorMessage = "Network error: Please check your connection and try again.";
+      _errorMessage =
+          "Network error: Please check your connection and try again.";
       _user = null;
       _registrationSuccess = false;
     }

@@ -170,7 +170,9 @@ class ProfileScreen extends StatelessWidget {
         buildMenuItem(
           icon: Icons.live_tv_outlined,
           title: "Live Sessions",
-          onTap: () {},
+          onTap: () {
+            context.push('/dashboard/profile/video-session');
+          },
         ),
         buildMenuItem(
           icon: Icons.privacy_tip_outlined,
