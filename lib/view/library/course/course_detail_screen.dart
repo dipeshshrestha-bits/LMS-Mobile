@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:lms_mobile/view_model/course/course_category_view_model.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'package:http/http.dart' as http;
+
+import 'package:lms_mobile/view_model/course/course_view_model.dart';
 
 class CourseDetailScreen extends StatefulWidget {
   final String courseId;
   
-  const CourseDetailScreen({super.key, required this.courseId});
+  const CourseDetailScreen({super.key, required this.courseId, required String courseSlug});
 
   @override
   State<CourseDetailScreen> createState() => _CourseDetailScreenState();
@@ -27,15 +31,51 @@ class _CourseDetailScreenState extends State<CourseDetailScreen>
     super.dispose();
   }
 
+  Future<void> _downloadPdf(String filePath) async {
+    try {
+      final response = await http.get(Uri.parse(filePath));
+      
+      if (response.statusCode == 200) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('PDF download started')),
+        );
+        
+        if (await canLaunchUrl(Uri.parse(filePath))) {
+          await launchUrl(Uri.parse(filePath));
+        }
+      }
+    } catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Failed to download PDF: $e')),
+      );
+    }
+  }
+
+  Future<void> _openPdf(String filePath) async {
+    try {
+      if (await canLaunchUrl(Uri.parse(filePath))) {
+        await launchUrl(Uri.parse(filePath));
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Cannot open PDF')),
+        );
+      }
+    } catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Failed to open PDF: $e')),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final coursesviewModel = context.watch<CourseCategoryViewModel>();
+    final coursesviewModel = context.watch<CourseViewModel>();
+    final course = coursesviewModel.courses;
     
     return Scaffold(
       backgroundColor: Colors.white,
       body: CustomScrollView(
         slivers: [
-          // App bar with background image
           SliverAppBar(
             expandedHeight: 280,
             floating: false,
@@ -70,7 +110,6 @@ class _CourseDetailScreenState extends State<CourseDetailScreen>
             ],
           ),
 
-          // Content section
           SliverToBoxAdapter(
             child: Container(
               color: Colors.white,
@@ -78,7 +117,6 @@ class _CourseDetailScreenState extends State<CourseDetailScreen>
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Title + Rating + Price
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -132,7 +170,6 @@ class _CourseDetailScreenState extends State<CourseDetailScreen>
 
                   const SizedBox(height: 16),
 
-                  // Info row
                   Row(
                     children: [
                       Icon(Icons.access_time, size: 18, color: Colors.grey[600]),
@@ -165,7 +202,6 @@ class _CourseDetailScreenState extends State<CourseDetailScreen>
 
                   const SizedBox(height: 24),
 
-                  // Instructor section
                   Text(
                     "Instructor",
                     style: TextStyle(
@@ -206,7 +242,6 @@ class _CourseDetailScreenState extends State<CourseDetailScreen>
 
                   const SizedBox(height: 24),
 
-                  // Tab bar
                   Card(
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -233,13 +268,11 @@ class _CourseDetailScreenState extends State<CourseDetailScreen>
 
                   const SizedBox(height: 16),
                   
-                  // Tab content with fixed height
                   SizedBox(
-                    height: 400, // Fixed height for tab content
+                    height: 400,
                     child: TabBarView(
                       controller: tabController,
                       children: [
-                        // Details tab
                         SingleChildScrollView(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -292,7 +325,6 @@ class _CourseDetailScreenState extends State<CourseDetailScreen>
                           ),
                         ),
                         
-                        // Mock Test tab
                         Center(
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
@@ -319,7 +351,6 @@ class _CourseDetailScreenState extends State<CourseDetailScreen>
                           ),
                         ),
                         
-                        // Quizzes tab
                         Center(
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
@@ -346,14 +377,12 @@ class _CourseDetailScreenState extends State<CourseDetailScreen>
                           ),
                         ),
                         
-                        // PDFs tab
-                        Center(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(Icons.picture_as_pdf, size: 50, color: Colors.red),
-                              const SizedBox(height: 16),
-                              Text(
+                        // PDFs Tab - Updated implementation
+                        Column(
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.all(16.0),
+                              child: Text(
                                 "Study Materials",
                                 style: TextStyle(
                                   fontSize: 18,
@@ -361,16 +390,37 @@ class _CourseDetailScreenState extends State<CourseDetailScreen>
                                   color: Colors.grey[800],
                                 ),
                               ),
-                              const SizedBox(height: 8),
-                              Text(
-                                "Download PDF materials for offline study",
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  color: Colors.grey[600],
-                                ),
+                            ),
+                            Expanded(
+                              child: ListView.builder(
+                                padding: const EdgeInsets.symmetric(horizontal: 16),
+                                itemCount: coursesviewModel.courses.length,
+                                itemBuilder: (context, index) {
+                                  return Card(
+                                    margin: const EdgeInsets.only(bottom: 12),
+                                    child: ListTile(
+                                      leading: const Icon(Icons.picture_as_pdf, color: Colors.red, size: 32),
+                                      title: Text(
+                                        "Lesson ${index + 1} Notes",
+                                        style: const TextStyle(fontWeight: FontWeight.bold),
+                                      ),
+                                      subtitle: const Text("Study material for this chapter"),
+                                      trailing: IconButton(
+                                        icon: const Icon(Icons.download),
+                                        onPressed: () {
+                                          _downloadPdf("https://lms.neptechpal.com.np/uploads/materials/PDF/lesson${index + 1}.pdf");
+                                        },
+                                        tooltip: 'Download PDF',
+                                      ),
+                                      onTap: () {
+                                        _openPdf("https://lms.neptechpal.com.np/uploads/materials/PDF/lesson${index + 1}.pdf");
+                                      },
+                                    ),
+                                  );
+                                },
                               ),
-                            ],
-                          ),
+                            ),
+                          ],
                         ),
                       ],
                     ),
@@ -378,7 +428,6 @@ class _CourseDetailScreenState extends State<CourseDetailScreen>
 
                   const SizedBox(height: 24),
 
-                  // Enroll button
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(

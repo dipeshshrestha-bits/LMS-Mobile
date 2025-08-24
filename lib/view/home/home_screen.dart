@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/core/constant/app_color.dart';
 import 'package:lms_mobile/model/course/course.dart';
+import 'package:lms_mobile/model/course/course_category_data.dart';
 import 'package:lms_mobile/view_model/auth_view_model.dart';
 import 'package:lms_mobile/view_model/course/course_view_model.dart';
 import 'package:provider/provider.dart';
@@ -300,7 +301,7 @@ class _HomeScreenState extends State<HomeScreen>
                             // physics: const NeverScrollableScrollPhysics(),
                             itemCount: courseViewModel.courses.length,
                             itemBuilder: (context, index) {
-                              Courses course = courseViewModel.courses[index];
+                              CourseItem course = courseViewModel.courses[index];
                               return Padding(
                                 padding: const EdgeInsets.only(
                                   top: 10,

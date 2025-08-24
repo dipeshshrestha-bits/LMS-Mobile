@@ -7,7 +7,8 @@ import 'package:lms_mobile/view/community/community_screen.dart';
 import 'package:lms_mobile/view/dashboard/dashboard.dart';
 import 'package:lms_mobile/view/home/home_screen.dart';
 import 'package:lms_mobile/view/library/course/course_detail_screen.dart';
-import 'package:lms_mobile/view/library/course/library_screen.dart'; 
+import 'package:lms_mobile/view/library/course/library_screen.dart';
+
 import 'package:lms_mobile/view/mock_test_screen/mock_test_screen.dart';
 import 'package:lms_mobile/view/mock_test_screen/quiz_game_screen.dart';
 import 'package:lms_mobile/view/onboarding/onboarding_screen.dart';
@@ -126,7 +127,7 @@ class AppRouter {
               routes: [
                 GoRoute(path: 'course-detail',
                 name: 'course-detail',
-                builder: (context,index) => const CourseDetailScreen(courseId: 'courseId'))
+                builder: (context,index) => const CourseDetailScreen(courseSlug: 'category-slug', courseId: "courseId"))
               ]
             ),
             GoRoute(
