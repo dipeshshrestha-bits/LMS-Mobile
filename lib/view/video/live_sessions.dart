@@ -19,6 +19,7 @@ class _LiveSessionsState extends State<LiveSessions> {
   VideoPlayerController? _controller;
   bool loading = true;
   String? errorMessage;
+  bool isMuted = false;
 
   @override
   void initState() {
@@ -39,8 +40,6 @@ class _LiveSessionsState extends State<LiveSessions> {
           videos = videoJson.map((v) => VideoItem.fromJson(v)).toList();
           loading = false;
           setState(() {});
-
-          await initializeAndPlay(videos[0]);
         } else {
           setState(() {
             loading = false;
@@ -61,7 +60,7 @@ class _LiveSessionsState extends State<LiveSessions> {
     }
   }
 
-  Future<void> initializeAndPlay(VideoItem video) async {
+  Future<void> initializeVideo(VideoItem video) async {
     try {
       if (_controller != null) {
         await _controller!.pause();
@@ -72,18 +71,49 @@ class _LiveSessionsState extends State<LiveSessions> {
         Uri.parse(video.filePath!),
       );
       await _controller!.initialize();
-      await _controller!.play();
-
-      setState(() {}); 
+      setState(() {});
     } catch (e) {
       setState(() {
-        errorMessage = "Failed to play video: $e";
+        errorMessage = "Failed to load video: $e";
       });
     }
   }
 
-  void playVideo(VideoItem video) async {
-    await initializeAndPlay(video);
+  void togglePlayPause() {
+    if (_controller == null) return;
+
+    if (_controller!.value.isPlaying) {
+      _controller!.pause();
+    } else {
+      _controller!.play();
+    }
+    setState(() {});
+  }
+
+  void seekForward() {
+    if (_controller == null) return;
+    final newPosition =
+        _controller!.value.position + const Duration(seconds: 10);
+    _controller!.seekTo(newPosition);
+  }
+
+  void seekBackward() {
+    if (_controller == null) return;
+    final newPosition =
+        _controller!.value.position - const Duration(seconds: 10);
+    _controller!.seekTo(newPosition);
+  }
+
+  void toggleMute() {
+    if (_controller == null) return;
+    if (isMuted) {
+      _controller!.setVolume(1.0);
+      isMuted = false;
+    } else {
+      _controller!.setVolume(0.0);
+      isMuted = true;
+    }
+    setState(() {});
   }
 
   @override
@@ -111,14 +141,63 @@ class _LiveSessionsState extends State<LiveSessions> {
                 : Column(
                   children: [
                     if (_controller != null && _controller!.value.isInitialized)
-                      AspectRatio(
-                        aspectRatio: _controller!.value.aspectRatio,
-                        child: VideoPlayer(_controller!),
-                      ),
-                    if (_controller != null && _controller!.value.isInitialized)
-                      VideoProgressIndicator(
-                        _controller!,
-                        allowScrubbing: true,
+                      Stack(
+                        alignment: Alignment.bottomCenter,
+                        children: [
+                          AspectRatio(
+                            aspectRatio: _controller!.value.aspectRatio,
+                            child: VideoPlayer(_controller!),
+                          ),
+                          VideoProgressIndicator(
+                            _controller!,
+                            allowScrubbing: true,
+                            padding: const EdgeInsets.all(8.0),
+                          ),
+                          Positioned(
+                            bottom: 10,
+                            left: 10,
+                            child: Row(
+                              children: [
+                                IconButton(
+                                  icon: Icon(
+                                    Icons.replay_10,
+                                    color: Colors.white,
+                                    size: 35,
+                                  ),
+                                  onPressed: seekBackward,
+                                ),
+                                IconButton(
+                                  icon: Icon(
+                                    _controller!.value.isPlaying
+                                        ? Icons.pause_circle
+                                        : Icons.play_circle,
+                                    color: Colors.white,
+                                    size: 50,
+                                  ),
+                                  onPressed: togglePlayPause,
+                                ),
+                                IconButton(
+                                  icon: Icon(
+                                    Icons.forward_10,
+                                    color: Colors.white,
+                                    size: 35,
+                                  ),
+                                  onPressed: seekForward,
+                                ),
+                                IconButton(
+                                  icon: Icon(
+                                    isMuted
+                                        ? Icons.volume_off
+                                        : Icons.volume_up,
+                                    color: Colors.white,
+                                    size: 35,
+                                  ),
+                                  onPressed: toggleMute,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
                       ),
                     Expanded(
                       child: ListView.builder(
@@ -127,7 +206,7 @@ class _LiveSessionsState extends State<LiveSessions> {
                           final video = videos[index];
                           return ListTile(
                             title: Text(video.title ?? "Untitled"),
-                            onTap: () => playVideo(video),
+                            onTap: () => initializeVideo(video),
                           );
                         },
                       ),
