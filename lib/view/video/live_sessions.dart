@@ -36,21 +36,11 @@ class _LiveSessionsState extends State<LiveSessions> {
         final videoJson = courseJson["video"] ?? [];
 
         if (videoJson is List && videoJson.isNotEmpty) {
-          final fetchedVideos =
-              videoJson.map((v) => VideoItem.fromJson(v)).toList();
+          videos = videoJson.map((v) => VideoItem.fromJson(v)).toList();
+          loading = false;
+          setState(() {});
 
-          setState(() {
-            videos = fetchedVideos;
-            loading = false;
-          });
-
-          // Initialize first video
-          _controller = VideoPlayerController.networkUrl(
-              Uri.parse(fetchedVideos[0].filePath!))
-            ..initialize().then((_) {
-              setState(() {});
-              _controller!.play();
-            });
+          await initializeAndPlay(videos[0]);
         } else {
           setState(() {
             loading = false;
@@ -71,13 +61,29 @@ class _LiveSessionsState extends State<LiveSessions> {
     }
   }
 
-  void playVideo(VideoItem video) {
-    _controller?.dispose();
-    _controller = VideoPlayerController.networkUrl(Uri.parse(video.filePath!))
-      ..initialize().then((_) {
-        setState(() {});
-        _controller!.play();
+  Future<void> initializeAndPlay(VideoItem video) async {
+    try {
+      if (_controller != null) {
+        await _controller!.pause();
+        await _controller!.dispose();
+      }
+
+      _controller = VideoPlayerController.networkUrl(
+        Uri.parse(video.filePath!),
+      );
+      await _controller!.initialize();
+      await _controller!.play();
+
+      setState(() {}); 
+    } catch (e) {
+      setState(() {
+        errorMessage = "Failed to play video: $e";
       });
+    }
+  }
+
+  void playVideo(VideoItem video) async {
+    await initializeAndPlay(video);
   }
 
   @override
@@ -99,39 +105,43 @@ class _LiveSessionsState extends State<LiveSessions> {
         centerTitle: true,
       ),
       body: SafeArea(
-        child: loading
-            ? const Center(child: CircularProgressIndicator())
-            : Column(
-                children: [
-                  if (_controller != null && _controller!.value.isInitialized)
-                    AspectRatio(
-                      aspectRatio: _controller!.value.aspectRatio,
-                      child: VideoPlayer(_controller!),
+        child:
+            loading
+                ? const Center(child: CircularProgressIndicator())
+                : Column(
+                  children: [
+                    if (_controller != null && _controller!.value.isInitialized)
+                      AspectRatio(
+                        aspectRatio: _controller!.value.aspectRatio,
+                        child: VideoPlayer(_controller!),
+                      ),
+                    if (_controller != null && _controller!.value.isInitialized)
+                      VideoProgressIndicator(
+                        _controller!,
+                        allowScrubbing: true,
+                      ),
+                    Expanded(
+                      child: ListView.builder(
+                        itemCount: videos.length,
+                        itemBuilder: (context, index) {
+                          final video = videos[index];
+                          return ListTile(
+                            title: Text(video.title ?? "Untitled"),
+                            onTap: () => playVideo(video),
+                          );
+                        },
+                      ),
                     ),
-                  if (_controller != null)
-                    VideoProgressIndicator(
-                      _controller!,
-                      allowScrubbing: true,
-                    ),
-                  Expanded(
-                    child: ListView.builder(
-                      itemCount: videos.length,
-                      itemBuilder: (context, index) {
-                        final video = videos[index];
-                        return ListTile(
-                          title: Text(video.title ?? "Untitled"),
-                          onTap: () => playVideo(video),
-                        );
-                      },
-                    ),
-                  ),
-                  if (errorMessage != null)
-                    Padding(
-                      padding: const EdgeInsets.all(16.0),
-                      child: Text(errorMessage!),
-                    ),
-                ],
-              ),
+                    if (errorMessage != null)
+                      Padding(
+                        padding: const EdgeInsets.all(16.0),
+                        child: Text(
+                          errorMessage!,
+                          style: const TextStyle(color: Colors.red),
+                        ),
+                      ),
+                  ],
+                ),
       ),
     );
   }
