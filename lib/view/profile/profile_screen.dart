@@ -9,7 +9,7 @@ import 'package:provider/provider.dart';
 
 class ProfileScreen extends StatelessWidget {
   final User? user;
-  final List<Courses>? courses;
+  final List<Course>? courses;
 
   const ProfileScreen({super.key, this.user, this.courses});
 
