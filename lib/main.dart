@@ -6,7 +6,7 @@ import 'package:lms_mobile/core/services/shared_preference_services.dart';
 import 'package:lms_mobile/repository/mock_test_respostory.dart';
 import 'package:lms_mobile/view_model/auth_view_model.dart';
 import 'package:lms_mobile/view_model/course/course_category_view_model.dart';
-import 'package:lms_mobile/view_model/course/course_view_model.dart';
+import 'package:lms_mobile/view_model/course/course_view_model.dart' hide CourseCategoryViewModel;
 
 import 'package:provider/provider.dart';
 

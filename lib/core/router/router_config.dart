@@ -121,14 +121,14 @@ class AppRouter {
               name: 'library',
               builder: (context, state) => const CategoryScreen(),
               routes: [
-                // GoRoute(
-                //   path: 'course-detail',
-                //   name: 'course-detail',
-                //   builder: (context, state) => const CourseDetailScreen(
-                //     courseSlug: 'category-slug',
-                //     courseId: 'courseId',
-                //   ),
-                // ),
+                GoRoute(
+                  path: 'course-detail',
+                  name: 'course-detail',
+                  builder: (context, state) => const CourseDetailScreen(
+                    courseSlug: 'category-slug',
+                    courseId: 'courseId',
+                  ),
+                ),
               ],
             ),
             GoRoute(
