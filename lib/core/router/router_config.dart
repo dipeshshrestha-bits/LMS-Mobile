@@ -8,7 +8,6 @@ import 'package:lms_mobile/view/dashboard/dashboard.dart';
 import 'package:lms_mobile/view/home/home_screen.dart';
 import 'package:lms_mobile/view/library/course/course_detail_screen.dart';
 import 'package:lms_mobile/view/library/course/library_screen.dart';
-
 import 'package:lms_mobile/view/mock_test_screen/mock_test_screen.dart';
 import 'package:lms_mobile/view/mock_test_screen/quiz_game_screen.dart';
 import 'package:lms_mobile/view/onboarding/onboarding_screen.dart';
@@ -73,31 +72,29 @@ class AppRouter {
         GoRoute(
           path: '/onboarding',
           name: 'onboarding',
-          pageBuilder:
-              (context, state) => CustomTransitionPage(
-                key: state.pageKey,
-                child: const Onboarding(),
-                transitionsBuilder: (
-                  context,
-                  animation,
-                  secondaryAnimation,
-                  child,
-                ) {
-                  return SlideTransition(
-                    position: Tween<Offset>(
-                      begin: const Offset(1, 0),
-                      end: Offset.zero,
-                    ).animate(animation),
-                    child: child,
-                  );
-                },
-              ),
+          pageBuilder: (context, state) => CustomTransitionPage(
+            key: state.pageKey,
+            child: const Onboarding(),
+            transitionsBuilder: (
+              context,
+              animation,
+              secondaryAnimation,
+              child,
+            ) {
+              return SlideTransition(
+                position: Tween<Offset>(
+                  begin: const Offset(1, 0),
+                  end: Offset.zero,
+                ).animate(animation),
+                child: child,
+              );
+            },
+          ),
         ),
         GoRoute(
           path: '/login',
           name: 'login',
           builder: (context, state) => const LoginScreen(),
-          routes: [],
         ),
         GoRoute(
           path: '/signup',
@@ -119,28 +116,25 @@ class AppRouter {
               name: 'home',
               builder: (context, state) => const HomeScreen(),
             ),
-
-             GoRoute(
+            GoRoute(
               path: 'library',
               name: 'library',
               builder: (context, state) => const CategoryScreen(),
               routes: [
-                GoRoute(path: 'course-detail',
-                name: 'course-detail',
-                builder: (context,index) => const CourseDetailScreen(courseSlug: 'category-slug', courseId: "courseId"))
-              ]
+                GoRoute(
+                  path: 'course-detail',
+                  name: 'course-detail',
+                  builder: (context, state) => const CourseDetailScreen(
+                    courseSlug: 'category-slug',
+                    courseId: 'courseId',
+                  ),
+                ),
+              ],
             ),
             GoRoute(
               path: 'community',
               name: 'community',
               builder: (context, state) => const CommunityScreen(),
-              // routes: [
-              //   GoRoute(
-              //     path: 'course-detail',
-              //     name: 'course-detail',
-              //     builder: (context, state) => const CourseDetailScreen(courseId: null,),
-              //   ),
-              // ],
             ),
             GoRoute(
               path: 'quizgame',
@@ -152,9 +146,7 @@ class AppRouter {
                   name: 'mocktest',
                   builder: (context, state) {
                     final quizIndex =
-                        int.tryParse(
-                          state.uri.queryParameters['quizIndex'] ?? '0',
-                        ) ??
+                        int.tryParse(state.uri.queryParameters['quizIndex'] ?? '0') ??
                         0;
                     return MockTestScreen(quizIndex: quizIndex);
                   },
@@ -177,36 +169,35 @@ class AppRouter {
                   builder: (context, state) => const EditProfileScreen(),
                 ),
                 GoRoute(
-                  path: 'video-session',
-                  name: 'video-session',
+                  path: 'live-sessions',
+                  name: 'live-sessions',
                   builder: (context, state) => const LiveSessions(),
-                )
+                ),
               ],
             ),
           ],
         ),
       ],
-      errorBuilder:
-          (context, state) => Scaffold(
-            body: Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Icon(Icons.error_outline, size: 64, color: Colors.red),
-                  const SizedBox(height: 16),
-                  Text(
-                    'Route not found: ${state.uri.path}',
-                    style: const TextStyle(fontSize: 18),
-                  ),
-                  const SizedBox(height: 16),
-                  ElevatedButton(
-                    onPressed: () => context.go('/login'),
-                    child: const Text('Go to login'),
-                  ),
-                ],
+      errorBuilder: (context, state) => Scaffold(
+        body: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Icon(Icons.error_outline, size: 64, color: Colors.red),
+              const SizedBox(height: 16),
+              Text(
+                'Route not found: ${state.uri.path}',
+                style: const TextStyle(fontSize: 18),
               ),
-            ),
+              const SizedBox(height: 16),
+              ElevatedButton(
+                onPressed: () => context.go('/login'),
+                child: const Text('Go to login'),
+              ),
+            ],
           ),
+        ),
+      ),
     );
   }
 }

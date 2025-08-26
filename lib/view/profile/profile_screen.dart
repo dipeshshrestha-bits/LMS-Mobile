@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lms_mobile/core/constant/app_color.dart';
+import 'package:lms_mobile/model/course/course.dart';
 import 'package:lms_mobile/model/user_model/user_model.dart';
 import 'package:lms_mobile/view/profile/setting_screen.dart';
 import 'package:lms_mobile/view_model/auth_view_model.dart';
@@ -8,8 +9,9 @@ import 'package:provider/provider.dart';
 
 class ProfileScreen extends StatelessWidget {
   final User? user;
+  final List<Courses>? courses;
 
-  const ProfileScreen({super.key, this.user});
+  const ProfileScreen({super.key, this.user, this.courses});
 
   void onUpgrade() {}
 
@@ -138,7 +140,6 @@ class ProfileScreen extends StatelessWidget {
           title: "Profile",
           onTap: () {
             context.push('/dashboard/profile/editProfile');
-
           },
         ),
 
@@ -171,7 +172,7 @@ class ProfileScreen extends StatelessWidget {
           icon: Icons.live_tv_outlined,
           title: "Live Sessions",
           onTap: () {
-            context.push('/dashboard/profile/video-session');
+            context.push('/dashboard/profile/live-sessions');
           },
         ),
         buildMenuItem(
