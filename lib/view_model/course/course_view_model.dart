@@ -5,22 +5,26 @@ import 'package:lms_mobile/model/course/course_category_data.dart';
 import 'package:lms_mobile/repository/course/course_repository.dart';
 
 class CourseViewModel extends ChangeNotifier {
+  final CourseRepository _courseRepository = CourseRepository();
+
   bool _isLoading = false;
   bool get isLoading => _isLoading;
 
   String? _errorMessage;
   String? get errorMessage => _errorMessage;
- 
+
   List<CourseItem> _courses = [];
   List<CourseItem> get courses => _courses;
 
   CourseDetail? _courseDetail;
   CourseDetail? get courseDetail => _courseDetail;
 
-  final CourseRepository _courseRepository = CourseRepository();
-
   bool _isDisposed = false;
- 
+
+  // PDF download states
+  final Map<String, bool> _pdfDownloadStates = {};
+  final Map<String, double> _pdfDownloadProgress = {};
+
   @override
   void dispose() {
     _isDisposed = true;
@@ -39,22 +43,18 @@ class CourseViewModel extends ChangeNotifier {
     safeNotifyListeners();
 
     try {
-      print("Fetching courses for category: $categorySlug");
-      
-      final ApiResponse<List<CourseItem>> response = await _courseRepository.getCourses(categorySlug);
+      final ApiResponse<List<CourseItem>> response =
+          await _courseRepository.getCoursesByCategory(categorySlug);
 
       if (response.isSuccess) {
         _courses = response.data ?? [];
-        print("Fetched ${_courses.length} courses");
         _errorMessage = null;
       } else {
         _errorMessage = response.message ?? 'Failed to fetch courses';
-        print("Failed to fetch courses: $_errorMessage");
         _courses = [];
       }
     } catch (e) {
       _errorMessage = 'Error fetching courses: $e';
-      print("Exception in getCoursesByCategory: $e");
       _courses = [];
     } finally {
       _isLoading = false;
@@ -69,22 +69,22 @@ class CourseViewModel extends ChangeNotifier {
     safeNotifyListeners();
 
     try {
-      print("Fetching course detail: $courseSlug");
-      
-      final ApiResponse<CourseDetail> response = await _courseRepository.getCourseDetail(courseSlug);
+      final ApiResponse<CourseDetail> response =
+          await _courseRepository.getCourseDetail(courseSlug);
 
       if (response.isSuccess && response.data != null) {
         _courseDetail = response.data;
-        print("Fetched course detail: ${_courseDetail!.data.course.title}");
         _errorMessage = null;
+
+        // Clear previous download states when loading new course
+        _pdfDownloadStates.clear();
+        _pdfDownloadProgress.clear();
       } else {
         _errorMessage = response.message ?? 'Failed to fetch course detail';
-        print("Failed to fetch course detail: $_errorMessage");
         _courseDetail = null;
       }
     } catch (e) {
       _errorMessage = 'Error fetching course detail: $e';
-      print("Exception in getCourseDetail: $e");
       _courseDetail = null;
     } finally {
       _isLoading = false;
@@ -99,10 +99,18 @@ class CourseViewModel extends ChangeNotifier {
   List<MockExam> get mockExams => _courseDetail?.data.course.mockExams ?? [];
 
   /// Get PDFs from current course detail
-  List<Pdf> get pdfs => _courseDetail?.data.course.pdf ?? [];
-
-  /// Get videos from current course detail
-  Map<String, Video> get videos => _courseDetail?.data.course.video ?? {};
+  List<Pdf> get pdfs {
+    if (_courseDetail?.data.course.pdf == null) return [];
+    return _courseDetail!.data.course.pdf
+        .map((pdf) => Pdf(
+              id: pdf.id,
+              title: pdf.title,
+              description: pdf.description,
+              filePath: pdf.filePath ?? pdf.filePath ?? '',
+               type: 'pdf', // map file_path
+            ))
+        .toList();
+  }
 
   /// Get course by slug from local list
   CourseItem? getCourseItemBySlug(String slug) {
@@ -111,6 +119,51 @@ class CourseViewModel extends ChangeNotifier {
     } catch (e) {
       return null;
     }
+  }
+
+  /// PDF-specific methods
+  Pdf? getPdfById(String pdfId) {
+    final int? id = int.tryParse(pdfId);
+    if (id == null) return null;
+    try {
+      return pdfs.firstWhere((pdf) => pdf.id == id);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  List<Pdf> getPdfsByModule(String moduleId) {
+    return pdfs.where((pdf) => pdf.moduleId == moduleId).toList();
+  }
+
+  String getPdfDownloadUrl(String pdfId) {
+    final pdf = getPdfById(pdfId);
+    return pdf?.filePath ?? '';
+  }
+
+  bool isPdfDownloading(String pdfId) => _pdfDownloadStates[pdfId] ?? false;
+  double getPdfDownloadProgress(String pdfId) => _pdfDownloadProgress[pdfId] ?? 0.0;
+
+  void setPdfDownloadState(String pdfId, bool isDownloading) {
+    _pdfDownloadStates[pdfId] = isDownloading;
+    safeNotifyListeners();
+  }
+
+  void setPdfDownloadProgress(String pdfId, double progress) {
+    _pdfDownloadProgress[pdfId] = progress;
+    safeNotifyListeners();
+  }
+
+  void clearPdfDownloadState(String pdfId) {
+    _pdfDownloadStates.remove(pdfId);
+    _pdfDownloadProgress.remove(pdfId);
+    safeNotifyListeners();
+  }
+
+  void clearAllPdfDownloadStates() {
+    _pdfDownloadStates.clear();
+    _pdfDownloadProgress.clear();
+    safeNotifyListeners();
   }
 
   /// Refresh courses list
@@ -134,6 +187,7 @@ class CourseViewModel extends ChangeNotifier {
     _courses = [];
     _courseDetail = null;
     _errorMessage = null;
+    clearAllPdfDownloadStates();
     safeNotifyListeners();
   }
 }

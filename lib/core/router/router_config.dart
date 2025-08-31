@@ -54,42 +54,42 @@ class AppRouter {
         GoRoute(
           path: '/splash',
           name: 'splash',
-          pageBuilder: (context, state) {
-            return CustomTransitionPage(
-              key: state.pageKey,
-              child: SplashScreen(showOnboarding: true),
-              transitionsBuilder: (
-                context,
-                animation,
-                secondaryAnimation,
-                child,
-              ) {
-                return FadeTransition(opacity: animation, child: child);
-              },
-            );
-          },
+          pageBuilder:
+              (context, state) => CustomTransitionPage(
+                key: state.pageKey,
+                child: SplashScreen(showOnboarding: true),
+                transitionsBuilder: (
+                  context,
+                  animation,
+                  secondaryAnimation,
+                  child,
+                ) {
+                  return FadeTransition(opacity: animation, child: child);
+                },
+              ),
         ),
         GoRoute(
           path: '/onboarding',
           name: 'onboarding',
-          pageBuilder: (context, state) => CustomTransitionPage(
-            key: state.pageKey,
-            child: const Onboarding(),
-            transitionsBuilder: (
-              context,
-              animation,
-              secondaryAnimation,
-              child,
-            ) {
-              return SlideTransition(
-                position: Tween<Offset>(
-                  begin: const Offset(1, 0),
-                  end: Offset.zero,
-                ).animate(animation),
-                child: child,
-              );
-            },
-          ),
+          pageBuilder:
+              (context, state) => CustomTransitionPage(
+                key: state.pageKey,
+                child: const Onboarding(),
+                transitionsBuilder: (
+                  context,
+                  animation,
+                  secondaryAnimation,
+                  child,
+                ) {
+                  return SlideTransition(
+                    position: Tween<Offset>(
+                      begin: const Offset(1, 0),
+                      end: Offset.zero,
+                    ).animate(animation),
+                    child: child,
+                  );
+                },
+              ),
         ),
         GoRoute(
           path: '/login',
@@ -102,9 +102,9 @@ class AppRouter {
           builder: (context, state) => const SignupScreen(),
         ),
         GoRoute(
-          name: 'forget-password',
           path: '/forget-password',
-          builder: (context, state) => ForgetPassword(),
+          name: 'forget-password',
+          builder: (context, state) => const ForgetPassword(),
         ),
         GoRoute(
           path: '/dashboard',
@@ -124,10 +124,10 @@ class AppRouter {
                 GoRoute(
                   path: 'course-detail',
                   name: 'course-detail',
-                  builder: (context, state) => const CourseDetailScreen(
-                    courseSlug: 'category-slug',
-                    courseId: 'courseId',
-                  ),
+                  builder: (context, state) {
+                    final courseSlug = state.uri.queryParameters['slug'] ?? '';
+                    return CourseDetailScreen(courseSlug: courseSlug);
+                  },
                 ),
               ],
             ),
@@ -146,7 +146,9 @@ class AppRouter {
                   name: 'mocktest',
                   builder: (context, state) {
                     final quizIndex =
-                        int.tryParse(state.uri.queryParameters['quizIndex'] ?? '0') ??
+                        int.tryParse(
+                          state.uri.queryParameters['quizIndex'] ?? '0',
+                        ) ??
                         0;
                     return MockTestScreen(quizIndex: quizIndex);
                   },
@@ -178,26 +180,27 @@ class AppRouter {
           ],
         ),
       ],
-      errorBuilder: (context, state) => Scaffold(
-        body: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Icon(Icons.error_outline, size: 64, color: Colors.red),
-              const SizedBox(height: 16),
-              Text(
-                'Route not found: ${state.uri.path}',
-                style: const TextStyle(fontSize: 18),
+      errorBuilder:
+          (context, state) => Scaffold(
+            body: Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(Icons.error_outline, size: 64, color: Colors.red),
+                  const SizedBox(height: 16),
+                  Text(
+                    'Route not found: ${state.uri.path}',
+                    style: const TextStyle(fontSize: 18),
+                  ),
+                  const SizedBox(height: 16),
+                  ElevatedButton(
+                    onPressed: () => context.go('/login'),
+                    child: const Text('Go to login'),
+                  ),
+                ],
               ),
-              const SizedBox(height: 16),
-              ElevatedButton(
-                onPressed: () => context.go('/login'),
-                child: const Text('Go to login'),
-              ),
-            ],
+            ),
           ),
-        ),
-      ),
     );
   }
 }

@@ -39,9 +39,9 @@ class Course {
   final String description;
   final List<Module> module;
   final List<MockExam> mockExams;
-  final List<dynamic> classes; // since it's empty in response
+  final List<CourseClass> classes;
   final List<Pdf> pdf;
-  final Map<String, Video> video;
+  final List<Video> video;
 
   Course({
     required this.id,
@@ -75,11 +75,11 @@ class Course {
       mockExams: (json['mock_exams'] as List)
           .map((e) => MockExam.fromJson(e))
           .toList(),
-      classes: json['classes'] ?? [],
+      classes: (json['classes'] as List)
+          .map((c) => CourseClass.fromJson(c))
+          .toList(),
       pdf: (json['pdf'] as List).map((p) => Pdf.fromJson(p)).toList(),
-      video: (json['video'] as Map<String, dynamic>).map(
-        (key, value) => MapEntry(key, Video.fromJson(value)),
-      ),
+      video: (json['video'] as List).map((v) => Video.fromJson(v)).toList(),
     );
   }
 }
@@ -167,12 +167,33 @@ class MockExam {
   }
 }
 
+class CourseClass {
+  final String title;
+  final String? meetingId;
+  final String? startTime;
+
+  CourseClass({
+    required this.title,
+    this.meetingId,
+    this.startTime,
+  });
+
+  factory CourseClass.fromJson(Map<String, dynamic> json) {
+    return CourseClass(
+      title: json['title'] ?? '',
+      meetingId: json['meeting_id'],
+      startTime: json['start_time'],
+    );
+  }
+}
+
 class Pdf {
   final int id;
   final String title;
   final String type;
   final String? description;
   final String filePath;
+  final String? moduleId;
 
   Pdf({
     required this.id,
@@ -180,6 +201,7 @@ class Pdf {
     required this.type,
     this.description,
     required this.filePath,
+    this.moduleId,
   });
 
   factory Pdf.fromJson(Map<String, dynamic> json) {
@@ -189,8 +211,11 @@ class Pdf {
       type: json['type'],
       description: json['description'],
       filePath: json['file_path'],
+      moduleId: json['module_id'] ?? json['moduleId'],
     );
   }
+
+  String get url => filePath;
 }
 
 class Video {
