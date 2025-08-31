@@ -56,7 +56,7 @@ class CourseCategoryViewModel extends ChangeNotifier {
 
       // Fetch courses for each category
       for (var category in categoriesList) {
-        final ApiResponse<List<CourseItem>> coursesResponse = (await _courseRepository.getCourses(category.slug ?? "")) as ApiResponse<List<CourseItem>>;
+        final ApiResponse<List<CourseItem>> coursesResponse = (await _courseRepository.getCoursesByCategory(category.slug ?? "")) as ApiResponse<List<CourseItem>>;
         
         if (coursesResponse.isSuccess) {
           // Attach courses to this category

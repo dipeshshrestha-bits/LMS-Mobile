@@ -1,56 +1,83 @@
 import 'dart:convert';
-
 import 'package:http/http.dart' as http;
 import 'package:lms_mobile/data/network/api_response.dart';
 import 'package:lms_mobile/model/course/course.dart';
 import 'package:lms_mobile/model/course/course_category_data.dart';
-// Assuming this is where your models are
 
 class CourseRepository {
-  // Get detailed course information by course slug
-  Future<ApiResponse<CourseDetail>> getCourseDetail(String courseSlug) async {
+  final String baseUrl = "https://lms.neptechpal.com.np/api";
+
+  /// Fetch all categories
+  Future<ApiResponse<List<Category>>> getCategories() async {
+    final url = "$baseUrl/course-categories";
+    print("📡 Fetching categories from: $url");
+
     try {
-      final response = await http.get(
-        Uri.parse('https://lms.neptechpal.com.np/api/course/$courseSlug'),
-      );
-      
-      final jsonResponse = json.decode(response.body);
-      
-      return ApiResponse.fromHttpResponse<CourseDetail>(
-        jsonResponse,
-        (data) {
-          // The API response structure matches your CourseDetail model
-          return CourseDetail.fromJson(data);
-        },
-        statusCode: response.statusCode,
-      );
+      final response = await http.get(Uri.parse(url));
+      print("📡 Categories response: ${response.body}");
+
+      if (response.statusCode == 200) {
+        final decoded = json.decode(response.body);
+        final categoriesJson = decoded['data']['categories'] as List;
+        final categories =
+            categoriesJson.map((c) => Category.fromJson(c)).toList();
+        return ApiResponse.success(categories);
+      } else {
+        return ApiResponse.error(
+            "Failed to fetch categories. Code: ${response.statusCode}");
+      }
     } catch (e) {
-      return ApiResponse.error('Network error: $e');
+      return ApiResponse.error("Network error: $e");
     }
   }
 
-  // Optional: Get courses by category slug (if you need this method)
-  Future<ApiResponse<List<CourseItem>>> getCourses(String categorySlug) async {
+  /// Fetch courses by category slug
+  Future<ApiResponse<List<CourseItem>>> getCoursesByCategory(
+      String categorySlug) async {
+    final url = "$baseUrl/courses/list?category=$categorySlug";
+    print("📡 Fetching courses from: $url");
+
     try {
-      final response = await http.get(
-        Uri.parse('https://lms.neptechpal.com.np/api/courses/list?category=$categorySlug'),
-      );
-      
-      final jsonResponse = json.decode(response.body);
-      
-      return ApiResponse.fromHttpResponse<List<CourseItem>>(
-        jsonResponse,
-        (data) {
-          if (data['courses'] is List) {
-            final courses = data['courses'] as List;
-            return courses.map((item) => CourseItem.fromJson(item)).toList();
-          }
-          return [];
-        },
-        statusCode: response.statusCode,
-      );
+      final response = await http.get(Uri.parse(url));
+      print("📡 Courses response: ${response.body}");
+
+      if (response.statusCode == 200) {
+        final decoded = json.decode(response.body);
+        if (decoded['data'] != null && decoded['data']['courses'] != null) {
+          final coursesJson = decoded['data']['courses'] as List;
+          final courses =
+              coursesJson.map((item) => CourseItem.fromJson(item)).toList();
+          return ApiResponse.success(courses);
+        }
+        return ApiResponse.success([]);
+      } else {
+        return ApiResponse.error(
+            "Failed to load courses. Code: ${response.statusCode}");
+      }
     } catch (e) {
-      return ApiResponse.error('Network error: $e');
+      return ApiResponse.error("Network error: $e");
+    }
+  }
+
+  /// Fetch course detail (with pdf, video, mock exams etc.)
+  Future<ApiResponse<CourseDetail>> getCourseDetail(String courseSlug) async {
+    final url = "$baseUrl/course/$courseSlug";
+    print("📡 Fetching course detail from: $url");
+
+    try {
+      final response = await http.get(Uri.parse(url));
+      print("📡 Course detail response (${response.statusCode}): ${response.body}");
+
+      if (response.statusCode == 200) {
+        final decoded = json.decode(response.body);
+        final detail = CourseDetail.fromJson(decoded);
+        return ApiResponse.success(detail);
+      } else {
+        return ApiResponse.error(
+            "Failed to load course detail. Code: ${response.statusCode}");
+      }
+    } catch (e) {
+      return ApiResponse.error("Network error: $e");
     }
   }
 }
