@@ -1,7 +1,7 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:lms_mobile/data/network/api_response.dart';
+import 'package:lms_mobile/data/network/network_api_service.dart';
 import 'package:video_player/video_player.dart';
-import 'package:http/http.dart' as http;
 import 'package:lms_mobile/model/video/video_model.dart';
 import 'package:lms_mobile/core/constant/app_color.dart';
 
@@ -28,11 +28,18 @@ class _LiveSessionsState extends State<LiveSessions> {
   }
 
   Future<void> fetchVideos() async {
-    try {
-      final response = await http.get(Uri.parse(courseUrl));
+    setState(() {
+      loading = true;
+      errorMessage = null;
+    });
 
-      if (response.statusCode == 200) {
-        final Map<String, dynamic> jsonData = json.decode(response.body);
+    final networkService = NetworkApiService();
+
+    try {
+      final response = await networkService.getResponse(courseUrl);
+
+      if (response.status == Status.success) {
+        final jsonData = response.data as Map<String, dynamic>;
         final courseJson = jsonData["data"]["course"];
         final videoJson = courseJson["video"] ?? [];
 
@@ -49,7 +56,7 @@ class _LiveSessionsState extends State<LiveSessions> {
       } else {
         setState(() {
           loading = false;
-          errorMessage = "Failed to fetch videos";
+          errorMessage = response.message ?? "Failed to fetch videos";
         });
       }
     } catch (e) {
