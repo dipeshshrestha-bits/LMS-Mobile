@@ -204,9 +204,42 @@ class _LiveSessionsState extends State<LiveSessions> {
                         itemCount: videos.length,
                         itemBuilder: (context, index) {
                           final video = videos[index];
-                          return ListTile(
-                            title: Text(video.title ?? "Untitled"),
-                            onTap: () => initializeVideo(video),
+                          return Card(
+                            margin: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 6,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            color: Colors.white,
+                            child: ListTile(
+                              contentPadding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 8,
+                              ),
+                              leading: Container(
+                                width: 60,
+                                height: 60,
+                                decoration: BoxDecoration(
+                                  color: Colors.grey[300],
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                                child: const Icon(
+                                  Icons.play_circle_fill,
+                                  color: Colors.blue,
+                                  size: 40,
+                                ), // Video logo/icon
+                              ),
+                              title: Text(
+                                video.title ?? "Untitled",
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 16,
+                                ),
+                              ),
+                              onTap: () => initializeVideo(video),
+                            ),
                           );
                         },
                       ),
