@@ -93,14 +93,14 @@ class _LiveSessionsState extends State<LiveSessions> {
   void seekForward() {
     if (_controller == null) return;
     final newPosition =
-        _controller!.value.position + const Duration(seconds: 10);
+        _controller!.value.position + const Duration(seconds: 5);
     _controller!.seekTo(newPosition);
   }
 
   void seekBackward() {
     if (_controller == null) return;
     final newPosition =
-        _controller!.value.position - const Duration(seconds: 10);
+        _controller!.value.position - const Duration(seconds: 5);
     _controller!.seekTo(newPosition);
   }
 
@@ -160,7 +160,7 @@ class _LiveSessionsState extends State<LiveSessions> {
                               children: [
                                 IconButton(
                                   icon: Icon(
-                                    Icons.replay_10,
+                                    Icons.replay_5,
                                     color: Colors.white,
                                     size: 35,
                                   ),
@@ -178,7 +178,7 @@ class _LiveSessionsState extends State<LiveSessions> {
                                 ),
                                 IconButton(
                                   icon: Icon(
-                                    Icons.forward_10,
+                                    Icons.forward_5,
                                     color: Colors.white,
                                     size: 35,
                                   ),
