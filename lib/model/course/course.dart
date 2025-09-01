@@ -37,11 +37,11 @@ class Course {
   final String highlightTag;
   final String category;
   final String description;
-  final List<Module> module;
+  final List<Module> modules;
   final List<MockExam> mockExams;
-  final List<CourseClass> classes;
-  final List<Pdf> pdf;
-  final List<Video> video;
+  final List<dynamic> classes; // Changed to dynamic as JSON shows empty array
+  final List<Pdf> pdfs;
+  final List<Video> videos;
 
   Course({
     required this.id,
@@ -52,11 +52,11 @@ class Course {
     required this.highlightTag,
     required this.category,
     required this.description,
-    required this.module,
+    required this.modules,
     required this.mockExams,
     required this.classes,
-    required this.pdf,
-    required this.video,
+    required this.pdfs,
+    required this.videos,
   });
 
   factory Course.fromJson(Map<String, dynamic> json) {
@@ -69,17 +69,15 @@ class Course {
       highlightTag: json['highlight_tag'],
       category: json['category'],
       description: json['description'],
-      module: (json['module'] as List)
+      modules: (json['module'] as List)
           .map((m) => Module.fromJson(m))
           .toList(),
       mockExams: (json['mock_exams'] as List)
           .map((e) => MockExam.fromJson(e))
           .toList(),
-      classes: (json['classes'] as List)
-          .map((c) => CourseClass.fromJson(c))
-          .toList(),
-      pdf: (json['pdf'] as List).map((p) => Pdf.fromJson(p)).toList(),
-      video: (json['video'] as List).map((v) => Video.fromJson(v)).toList(),
+      classes: json['classes'] as List<dynamic>,
+      pdfs: (json['pdf'] as List).map((p) => Pdf.fromJson(p)).toList(),
+      videos: (json['video'] as List).map((v) => Video.fromJson(v)).toList(),
     );
   }
 }
@@ -167,33 +165,12 @@ class MockExam {
   }
 }
 
-class CourseClass {
-  final String title;
-  final String? meetingId;
-  final String? startTime;
-
-  CourseClass({
-    required this.title,
-    this.meetingId,
-    this.startTime,
-  });
-
-  factory CourseClass.fromJson(Map<String, dynamic> json) {
-    return CourseClass(
-      title: json['title'] ?? '',
-      meetingId: json['meeting_id'],
-      startTime: json['start_time'],
-    );
-  }
-}
-
 class Pdf {
   final int id;
   final String title;
   final String type;
   final String? description;
   final String filePath;
-  final String? moduleId;
 
   Pdf({
     required this.id,
@@ -201,7 +178,6 @@ class Pdf {
     required this.type,
     this.description,
     required this.filePath,
-    this.moduleId,
   });
 
   factory Pdf.fromJson(Map<String, dynamic> json) {
@@ -211,25 +187,22 @@ class Pdf {
       type: json['type'],
       description: json['description'],
       filePath: json['file_path'],
-      moduleId: json['module_id'] ?? json['moduleId'],
     );
   }
-
-  String get url => filePath;
 }
 
 class Video {
   final int id;
   final String title;
   final String type;
-  final String description;
+  final String? description;
   final String filePath;
 
   Video({
     required this.id,
     required this.title,
     required this.type,
-    required this.description,
+    this.description,
     required this.filePath,
   });
 
