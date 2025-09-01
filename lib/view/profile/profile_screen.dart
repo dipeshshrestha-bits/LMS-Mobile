@@ -159,7 +159,9 @@ class ProfileScreen extends StatelessWidget {
         buildMenuItem(
           icon: Icons.bookmark_border_outlined,
           title: "Bookmarks",
-          onTap: () {},
+          onTap: () {
+            context.push('/dashboard/profile/pdf-screen');
+          },
         ),
 
         buildMenuItem(
