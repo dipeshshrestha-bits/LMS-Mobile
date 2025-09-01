@@ -127,7 +127,7 @@ class AppRouter {
                   name: 'course-detail',
                   builder: (context, state) {
                     final courseSlug = state.uri.queryParameters['slug'] ?? '';
-                    return CourseDetailScreen(courseSlug: courseSlug);
+                    return CourseDetailScreen(courseId: 'courseId', courseSlug: courseSlug);
                   },
                 ),
               ],

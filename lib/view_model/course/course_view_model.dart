@@ -82,6 +82,11 @@ class CourseViewModel extends ChangeNotifier {
       } else {
         _errorMessage = response.message ?? 'Failed to fetch course detail';
         _courseDetail = null;
+        
+        // Specific handling for 404 errors
+        if (response.message?.contains('404') ?? false) {
+          _errorMessage = 'Course not found. Please check the course URL.';
+        }
       }
     } catch (e) {
       _errorMessage = 'Error fetching course detail: $e';
@@ -93,24 +98,16 @@ class CourseViewModel extends ChangeNotifier {
   }
 
   /// Get modules from current course detail
-  List<Module> get modules => _courseDetail?.data.course.module ?? [];
+  List<Module> get modules => _courseDetail?.data.course.modules ?? [];
 
   /// Get mock exams from current course detail
   List<MockExam> get mockExams => _courseDetail?.data.course.mockExams ?? [];
 
   /// Get PDFs from current course detail
-  List<Pdf> get pdfs {
-    if (_courseDetail?.data.course.pdf == null) return [];
-    return _courseDetail!.data.course.pdf
-        .map((pdf) => Pdf(
-              id: pdf.id,
-              title: pdf.title,
-              description: pdf.description,
-              filePath: pdf.filePath ?? pdf.filePath ?? '',
-               type: 'pdf', // map file_path
-            ))
-        .toList();
-  }
+  List<Pdf> get pdfs => _courseDetail?.data.course.pdfs ?? [];
+
+  /// Get videos from current course detail
+  List<Video> get videos => _courseDetail?.data.course.videos ?? [];
 
   /// Get course by slug from local list
   CourseItem? getCourseItemBySlug(String slug) {
@@ -130,10 +127,6 @@ class CourseViewModel extends ChangeNotifier {
     } catch (e) {
       return null;
     }
-  }
-
-  List<Pdf> getPdfsByModule(String moduleId) {
-    return pdfs.where((pdf) => pdf.moduleId == moduleId).toList();
   }
 
   String getPdfDownloadUrl(String pdfId) {
