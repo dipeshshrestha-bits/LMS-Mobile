@@ -37,7 +37,7 @@ class _HomeScreenState extends State<HomeScreen>
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!courseViewModel.isLoading && courseViewModel.courses.isEmpty) {
-        context.read<CourseViewModel>().getCoursesByCategory("all");
+        context.read<CourseViewModel>().getCourseDetail("all");
       }
     });
 
