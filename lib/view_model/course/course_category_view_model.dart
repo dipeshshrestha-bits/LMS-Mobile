@@ -4,7 +4,6 @@ import 'package:lms_mobile/model/course/course_category_data.dart';
 import 'package:lms_mobile/repository/course/course_category_repo.dart';
 import 'package:lms_mobile/repository/course/course_repository.dart';
 
-
 class CourseCategoryViewModel extends ChangeNotifier {
   bool _isLoading = false;
   bool get isLoading => _isLoading;
@@ -38,10 +37,13 @@ class CourseCategoryViewModel extends ChangeNotifier {
 
     try {
       // Fetch categories
-      final ApiResponse<CategoriesData> categoryResponse = await _courseCategoryRepo.getCourseCategories();
-      
+      final ApiResponse<CategoriesData> categoryResponse =
+          await _courseCategoryRepo.getCourseCategories();
+
       if (!categoryResponse.isSuccess) {
-        throw Exception('Failed to fetch categories: ${categoryResponse.message}');
+        throw Exception(
+          'Failed to fetch categories: ${categoryResponse.message}',
+        );
       }
 
       // FIXED: Access categories through data.categories (nested structure)
@@ -56,17 +58,21 @@ class CourseCategoryViewModel extends ChangeNotifier {
 
       // Fetch courses for each category
       for (var category in categoriesList) {
-        final ApiResponse<List<CourseItem>> coursesResponse = (await _courseRepository.getCoursesByCategory(category.slug ?? "")) as ApiResponse<List<CourseItem>>;
-        
+        final ApiResponse<List<CourseItem>> coursesResponse =
+            (await _courseRepository.getCoursesByCategory(category.slug ?? ""))
+                as ApiResponse<List<CourseItem>>;
+
         if (coursesResponse.isSuccess) {
           // Attach courses to this category
           category.courses = coursesResponse.data ?? [];
         } else {
           // If fetching courses fails for one category, continue with others
           category.courses = [];
-          print('Failed to fetch courses for category ${category.slug}: ${coursesResponse.message}');
+          print(
+            'Failed to fetch courses for category ${category.slug}: ${coursesResponse.message}',
+          );
         }
-        
+
         // Add a small delay to avoid overwhelming the API
         await Future.delayed(const Duration(milliseconds: 100));
       }
@@ -103,9 +109,7 @@ class CourseCategoryViewModel extends ChangeNotifier {
   /// Get category by slug
   Category? getCategoryBySlug(String slug) {
     try {
-      return _categories.firstWhere(
-        (cat) => cat.slug == slug,
-      );
+      return _categories.firstWhere((cat) => cat.slug == slug);
     } catch (e) {
       return null;
     }
