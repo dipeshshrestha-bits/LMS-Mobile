@@ -84,53 +84,17 @@ class CourseRepository {
     }
   }
 
-  Future<ApiResponse<CourseDetail>> getCourseDetail(String courseSlug) async {
-    final List<String> endpoints = [
-      "$baseUrl/courses/list",
-      "$baseUrl/courses/$courseSlug",
-      "$baseUrl/courses/detail",
-    ];
+  Future<Course> getCourseDetail(String slug) async {
+    final ApiResponse<dynamic> response = await _networkApiService.getResponse(
+      "$baseUrl/course/$slug",
+    );
 
-    ApiResponse<CourseDetail>? lastResponse;
-
-    for (final url in endpoints) {
-      print("Trying course detail endpoint: $url");
-
-      try {
-        final response = await http.get(Uri.parse(url));
-        print("Course detail response status: ${response.statusCode}");
-
-        if (response.statusCode == 200) {
-          final decoded = json.decode(response.body);
-
-          if (decoded['data'] != null && decoded['data']['course'] != null) {
-            final detail = CourseDetail.fromJson(decoded);
-            return ApiResponse.success(detail);
-          } else if (decoded['course'] != null) {
-            final modifiedJson = {
-              'status': 200,
-              'data': {'course': decoded['course']},
-              'message': 'Course details fetched successfully',
-            };
-            final detail = CourseDetail.fromJson(modifiedJson);
-            return ApiResponse.success(detail);
-          }
-        }
-
-        lastResponse = ApiResponse.error(
-          "Failed to load course detail. Code: ${response.statusCode}",
-        );
-
-        if (response.statusCode != 404) {
-          break;
-        }
-      } catch (e) {
-        print("Error with endpoint $url: $e");
-        lastResponse = ApiResponse.error("Network error: $e");
-      }
+    if (response.status == Status.success) {
+      final courseDetail = CourseDetail.fromJson(response.data);
+      return courseDetail.data.course; // return Course
+    } else {
+      throw Exception(response.message ?? "Failed to fetch course");
     }
-
-    return lastResponse ?? ApiResponse.error("All endpoints failed");
   }
 
   Future<List<Pdf>> fetchPdf(String courseUrl) async {

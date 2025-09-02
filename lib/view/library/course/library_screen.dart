@@ -55,10 +55,9 @@ class CategoryScreen extends StatelessWidget {
                           final course = courses[courseIndex];
                           return InkWell(
                             onTap: () {
-                              // Navigate to course detail with slug
-                              context.push(
-                                '/dashboard/library/course-detail',
-                                extra: course.slug,
+                              context.goNamed(
+                                'course-detail',
+                                extra: course.slug, 
                               );
                             },
                             child: Container(
