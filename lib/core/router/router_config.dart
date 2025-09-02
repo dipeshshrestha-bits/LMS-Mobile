@@ -8,6 +8,7 @@ import 'package:lms_mobile/view/dashboard/dashboard.dart';
 import 'package:lms_mobile/view/home/home_screen.dart';
 import 'package:lms_mobile/view/library/course/course_detail_screen.dart';
 import 'package:lms_mobile/view/library/course/library_screen.dart';
+import 'package:lms_mobile/view/library/video_player_screen.dart';
 import 'package:lms_mobile/view/mock_test_screen/mock_test_screen.dart';
 import 'package:lms_mobile/view/mock_test_screen/quiz_game_screen.dart';
 import 'package:lms_mobile/view/onboarding/onboarding_screen.dart';
@@ -111,12 +112,12 @@ class AppRouter {
           builder: (context, state) => CurvedDashboardScreen(),
           routes: [
             GoRoute(
-              path: 'home',
+              path: '/home',
               name: 'home',
               builder: (context, state) => const HomeScreen(),
             ),
             GoRoute(
-              path: 'library',
+              path: '/library',
               name: 'library',
               builder: (context, state) => const CategoryScreen(),
               routes: [
@@ -128,20 +129,30 @@ class AppRouter {
                     return CourseDetailScreen(courseSlug: courseSlug);
                   },
                 ),
+
+                GoRoute(
+                  path: '/video/:videoUrl',
+                  builder: (context, state) {
+                    final videoUrl = Uri.decodeComponent(
+                      state.pathParameters['videoUrl']!,
+                    );
+                    return VideoPlayerScreen(videoUrl: videoUrl);
+                  },
+                ),
               ],
             ),
             GoRoute(
-              path: 'community',
+              path: '/community',
               name: 'community',
               builder: (context, state) => const CommunityScreen(),
             ),
             GoRoute(
-              path: 'quizgame',
+              path: '/quizgame',
               name: 'quizgame',
               builder: (context, state) => const QuizGame(),
               routes: [
                 GoRoute(
-                  path: 'mocktest',
+                  path: '/mocktest',
                   name: 'mocktest',
                   builder: (context, state) {
                     final quizIndex =
@@ -155,21 +166,20 @@ class AppRouter {
               ],
             ),
             GoRoute(
-              path: 'profile',
+              path: '/profile',
               name: 'profile',
               builder: (context, state) => const ProfileScreen(),
               routes: [
                 GoRoute(
-                  path: 'settings',
+                  path: '/settings',
                   name: 'settings',
                   builder: (context, state) => const SettingScreen(),
                 ),
                 GoRoute(
-                  path: 'editProfile',
+                  path: '/editProfile',
                   name: 'editProfile',
                   builder: (context, state) => const EditProfileScreen(),
                 ),
-               
               ],
             ),
           ],

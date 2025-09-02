@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lms_mobile/model/course/course_detail.dart';
 import 'package:lms_mobile/repository/course/course_detail_repository.dart';
+import 'package:lms_mobile/view/library/video_player_screen.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class CourseDetailScreen extends StatefulWidget {
@@ -74,7 +76,7 @@ class _CourseDetailScreenState extends State<CourseDetailScreen>
                     backgroundColor: Colors.white.withOpacity(0.7),
                     child: IconButton(
                       icon: const Icon(Icons.arrow_back, color: Colors.black),
-                      onPressed: () => Navigator.pop(context),
+                      onPressed: () => context.go('/dashboard/library'),
                     ),
                   ),
                 ),
@@ -88,7 +90,7 @@ class _CourseDetailScreenState extends State<CourseDetailScreen>
                       Text(
                         course.title,
                         style: const TextStyle(
-                          fontSize: 20,
+                          fontSize: 25,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -107,11 +109,11 @@ class _CourseDetailScreenState extends State<CourseDetailScreen>
                             labelColor: Colors.blue,
                             unselectedLabelColor: Colors.black,
                             tabs: const [
-                              Tab(text: "Details"),
+                              Tab(text: "Detail"),
+                              Tab(text: "Pdfs"),
+                              Tab(text: "Videos"),
                               Tab(text: "Mock Test"),
                               Tab(text: "Quizzes"),
-                              Tab(text: "PDFs"),
-                              Tab(text: "Videos"),
                             ],
                           ),
                         ),
@@ -126,44 +128,34 @@ class _CourseDetailScreenState extends State<CourseDetailScreen>
                           children: [
                             // Details Tab
                             SingleChildScrollView(
-                              child: Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Text(course.description),
-                              ),
+                              child: Text(course.description),
                             ),
-
-                            // Mock Test Tab
-                            ListView.builder(
-                              itemCount: course.mockExams.length,
-                              itemBuilder: (context, index) {
-                                final exam = course.mockExams[index];
-                                return ListTile(
-                                  title: Text(exam.title),
-                                  subtitle: Text(
-                                      "${exam.totalMarks} marks, ${exam.duration} hrs"),
-                                );
-                              },
-                            ),
-
-                            // Quizzes Tab
-                            const Center(child: Text("Quizzes content here")),
 
                             // PDFs Tab
                             ListView.builder(
+                              shrinkWrap: true,
+                              scrollDirection: Axis.vertical,
                               itemCount: course.pdfs.length,
                               itemBuilder: (context, index) {
                                 final pdf = course.pdfs[index];
                                 return Card(
-                                  margin: const EdgeInsets.all(8.0),
                                   child: ListTile(
                                     leading: const Icon(
                                       Icons.picture_as_pdf,
                                       color: Colors.red,
                                     ),
-                                    title: Text(pdf.title),
-                                    subtitle: pdf.description != null
-                                        ? Text(pdf.description!)
-                                        : null,
+                                    title: Text(
+                                      pdf.title,
+                                      style: TextStyle(
+                                        color: Colors.black,
+                                        fontSize: 20,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                    ),
+                                    subtitle:
+                                        pdf.description != null
+                                            ? Text(pdf.description!)
+                                            : null,
                                     onTap: () => _openFile(pdf.filePath),
                                   ),
                                 );
@@ -176,21 +168,38 @@ class _CourseDetailScreenState extends State<CourseDetailScreen>
                               itemBuilder: (context, index) {
                                 final video = course.videos[index];
                                 return Card(
-                                  margin: const EdgeInsets.all(8.0),
                                   child: ListTile(
                                     leading: const Icon(
                                       Icons.video_library,
                                       color: Colors.blue,
                                     ),
-                                    title: Text(video.title),
-                                    subtitle: video.description != null
-                                        ? Text(video.description!)
-                                        : null,
-                                    onTap: () => _openFile(video.filePath),
+                                    title: Text(
+                                      video.title,
+                                      style: const TextStyle(
+                                        color: Colors.black,
+                                        fontSize: 20,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                    ),
+                                    subtitle:
+                                        video.description != null
+                                            ? Text(video.description!)
+                                            : null,
+                                    onTap: () {
+                                      final encodedUrl = Uri.encodeComponent(
+                                        video.filePath,
+                                      );
+                                      context.go('/dashboard/library/video/$encodedUrl');
+                                    },
                                   ),
                                 );
                               },
                             ),
+
+                            // Mock Test
+                            const Center(child: Text("Quizzes content here")),
+                            // Quizzes Tab
+                            const Center(child: Text("Quizzes content here")),
                           ],
                         ),
                       ),
