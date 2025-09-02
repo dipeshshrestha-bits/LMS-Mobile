@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:lms_mobile/model/course/course.dart';
-import 'package:lms_mobile/repository/course/course_repository.dart';
+import 'package:lms_mobile/model/course/course_detail.dart';
+import 'package:lms_mobile/repository/course/course_detail_repository.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class CourseDetailScreen extends StatefulWidget {

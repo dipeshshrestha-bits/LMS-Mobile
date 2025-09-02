@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lms_mobile/core/constant/app_color.dart';
-import 'package:lms_mobile/model/course/course.dart';
+import 'package:lms_mobile/model/course/course_detail.dart';
 import 'package:lms_mobile/model/user_model/user_model.dart';
 import 'package:lms_mobile/view_model/auth_view_model.dart';
 import 'package:provider/provider.dart';

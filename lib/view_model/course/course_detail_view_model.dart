@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:lms_mobile/model/course/course.dart';
+import 'package:lms_mobile/model/course/course_detail.dart';
 import 'package:lms_mobile/model/course/course_category_data.dart';
-import 'package:lms_mobile/repository/course/course_repository.dart';
+import 'package:lms_mobile/repository/course/course_detail_repository.dart';
 
 class CourseViewModel extends ChangeNotifier {
   final CourseRepository _courseRepository = CourseRepository();
@@ -20,6 +20,8 @@ class CourseViewModel extends ChangeNotifier {
 
   bool _isDisposed = false;
 
+  
+
   // PDF download states
   final Map<String, bool> _pdfDownloadStates = {};
   final Map<String, double> _pdfDownloadProgress = {};
@@ -33,6 +35,8 @@ class CourseViewModel extends ChangeNotifier {
   void safeNotifyListeners() {
     if (!_isDisposed) notifyListeners();
   }
+
+  
 
   /// Fetch courses by category slug
   Future<void> getCoursesByCategory(String categorySlug) async {
@@ -162,6 +166,8 @@ class CourseViewModel extends ChangeNotifier {
     _errorMessage = null;
     safeNotifyListeners();
   }
+
+  
 
   /// Clear all data
   void clearData() {

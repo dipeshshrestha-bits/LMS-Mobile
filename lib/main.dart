@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:lms_mobile/core/router/router_config.dart';
 
 import 'package:lms_mobile/core/services/shared_preference_services.dart';
+import 'package:lms_mobile/repository/course/course_list_repository.dart';
 
 import 'package:lms_mobile/repository/mock_test_respostory.dart';
 import 'package:lms_mobile/view_model/auth_view_model.dart';
 import 'package:lms_mobile/view_model/course/course_category_view_model.dart';
-import 'package:lms_mobile/view_model/course/course_view_model.dart' hide CourseCategoryViewModel;
+import 'package:lms_mobile/view_model/course/course_detail_view_model.dart' hide CourseCategoryViewModel;
+import 'package:lms_mobile/view_model/course/course_list_view_model.dart';
 
 import 'package:provider/provider.dart';
 
@@ -39,6 +41,7 @@ class MyApp extends StatelessWidget {
         // CourseProvider (global)
         ChangeNotifierProvider(create: (_) => QuizProvider()),
         ChangeNotifierProvider(create: (_) => CourseCategoryViewModel()),
+        ChangeNotifierProvider(create: (_)=> CourseListViewModel(repository:CourseListRepository())),
       ],
       child: MaterialApp.router(
         title: 'LMS App',

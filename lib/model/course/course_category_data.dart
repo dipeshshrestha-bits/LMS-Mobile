@@ -1,4 +1,4 @@
-import 'package:lms_mobile/model/course/course.dart';
+import 'package:lms_mobile/model/course/course_detail.dart';
 
 // Main response wrapper for categories
 class CategoriesData {

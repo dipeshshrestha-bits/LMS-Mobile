@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/core/constant/app_color.dart';
-import 'package:lms_mobile/model/course/course.dart';
 import 'package:lms_mobile/model/course/course_category_data.dart';
 import 'package:lms_mobile/view_model/auth_view_model.dart';
-import 'package:lms_mobile/view_model/course/course_view_model.dart';
+import 'package:lms_mobile/view_model/course/course_list_view_model.dart';
 import 'package:provider/provider.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -21,6 +20,14 @@ class _HomeScreenState extends State<HomeScreen>
   void initState() {
     super.initState();
     tabController = TabController(length: 4, vsync: this);
+
+    // Fetch courses after the first frame
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final courseVM = context.read<CourseListViewModel>();
+      if (!courseVM.loading && courseVM.courses.isEmpty) {
+        courseVM.fetchAllCourses();
+      }
+    });
   }
 
   @override
@@ -33,13 +40,7 @@ class _HomeScreenState extends State<HomeScreen>
   Widget build(BuildContext context) {
     final userProvider = Provider.of<AuthProvider>(context);
     final userName = userProvider.user?.name;
-    final courseViewModel = Provider.of<CourseViewModel>(context);
-
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!courseViewModel.isLoading && courseViewModel.courses.isEmpty) {
-        context.read<CourseViewModel>().getCourseDetail("all");
-      }
-    });
+    final courseVM = Provider.of<CourseListViewModel>(context);
 
     return Scaffold(
       appBar: AppBar(toolbarHeight: 1),
@@ -242,9 +243,7 @@ class _HomeScreenState extends State<HomeScreen>
                       child: TabBar(
                         controller: tabController,
                         isScrollable: false,
-                        labelPadding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                        ),
+                        labelPadding: const EdgeInsets.symmetric(horizontal: 10),
                         tabs: const [
                           Tab(
                             child: Text(
@@ -287,129 +286,127 @@ class _HomeScreenState extends State<HomeScreen>
                     ),
                   ),
                 ),
-                Consumer<CourseViewModel>(
-                  builder: (context, courseViewModel, child) {
+
+                // TabBarView
+                Consumer<CourseListViewModel>(
+                  builder: (context, courseVM, child) {
                     return SizedBox(
                       height: 240,
-                      
-                      // height: 240 * courseViewModel.courses.length.toDouble(),
                       child: TabBarView(
                         controller: tabController,
                         children: [
-                          ListView.builder(
-                            scrollDirection: Axis.vertical,
-                            // physics: const NeverScrollableScrollPhysics(),
-                            itemCount: courseViewModel.courses.length,
-                            itemBuilder: (context, index) {
-                              CourseItem course = courseViewModel.courses[index];
-                              return Padding(
-                                padding: const EdgeInsets.only(
-                                  top: 10,
-                                  left: 10,
-                                  right: 10,
-                                ),
-                                child: Container(
-                                  height: 120,
-                                  width: 400,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(12),
-                                    border: Border.all(
-                                      width: 0.25,
-                                      color: Colors.blue,
-                                    ),
-                                  ),
-                                  child: Row(
-                                    children: [
-                                      const SizedBox(width: 10),
-                                      Container(
-                                        height: 100,
-                                        width: 100,
-                                        decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(12),
-                                        ),
-                                        child: course.thumbnail != null
-                                            ? Image.network(
-                                                course.thumbnail!,
-                                                fit: BoxFit.cover,
-                                              )
-                                            : Image.asset(
-                                                "assets/demo.png",
-                                                fit: BoxFit.cover,
-                                              ),
-                                      ),
-                                      const SizedBox(width: 10),
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          mainAxisAlignment: MainAxisAlignment.center,
-                                          children: [
-                                            Text(
-                                              course.title ?? "No Title",
-                                              style: TextStyle(
-                                                color: AppColor.primary,
-                                                fontSize: 15,
-                                                fontWeight: FontWeight.w500,
-                                              ),
+                          // ALL courses tab
+                          courseVM.loading
+                              ? const Center(child: CircularProgressIndicator())
+                              : courseVM.error != null
+                                  ? Center(
+                                      child: Text(courseVM.error!),
+                                    )
+                                  : ListView.builder(
+                                      scrollDirection: Axis.vertical,
+                                      itemCount: courseVM.courses.length,
+                                      itemBuilder: (context, index) {
+                                        final course = courseVM.courses[index];
+                                        return Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 10, vertical: 5),
+                                          child: Container(
+                                            height: 120,
+                                            width: double.infinity,
+                                            decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(12),
+                                              border: Border.all(
+                                                  width: 0.25, color: Colors.blue),
                                             ),
-                                            // const SizedBox(height: 5),
-                                            // Text(
-                                            //   course.description ?? "No description available",
-                                            //   style: const TextStyle(
-                                            //     color: Colors.black,
-                                            //     fontSize: 12,
-                                            //   ),
-                                            //   maxLines: 2,
-                                            //   overflow: TextOverflow.ellipsis,
-                                            // ),
-                                            const SizedBox(height: 5),
-                                            Text(
-                                              "Rs ${course.price ?? '0'}",
-                                              style: TextStyle(
-                                                color: AppColor.primary,
-                                                fontWeight: FontWeight.bold,
-                                              ),
-                                            ),
-                                            const SizedBox(height: 5),
-                                            Row(
-                                              children: const [
-                                                Icon(
-                                                  Icons.lock_clock,
-                                                  color: Colors.black87,
-                                                  size: 16,
-                                                ),
-                                                SizedBox(width: 5),
-                                                Text(
-                                                  "45 min",
-                                                  style: TextStyle(
-                                                    color: Colors.black54,
-                                                    fontSize: 12,
+                                            child: Row(
+                                              children: [
+                                                const SizedBox(width: 10),
+                                                Container(
+                                                  height: 100,
+                                                  width: 100,
+                                                  decoration: BoxDecoration(
+                                                    borderRadius:
+                                                        BorderRadius.circular(12),
                                                   ),
+                                                  child: course.thumbnail != null
+                                                      ? Image.network(
+                                                          course.thumbnail!,
+                                                          fit: BoxFit.cover,
+                                                        )
+                                                      : Image.asset(
+                                                          "assets/demo.png",
+                                                          fit: BoxFit.cover,
+                                                        ),
                                                 ),
-                                                SizedBox(width: 20),
-                                                Icon(
-                                                  Icons.video_camera_back,
-                                                  color: Colors.black87,
-                                                  size: 16,
-                                                ),
-                                                SizedBox(width: 5),
-                                                Text(
-                                                  "26 Classes",
-                                                  style: TextStyle(
-                                                    color: Colors.black54,
-                                                    fontSize: 12,
+                                                const SizedBox(width: 10),
+                                                Expanded(
+                                                  child: Column(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment.start,
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment.center,
+                                                    children: [
+                                                      Text(
+                                                        course.title ?? "No Title",
+                                                        style: TextStyle(
+                                                          color: AppColor.primary,
+                                                          fontSize: 15,
+                                                          fontWeight:
+                                                              FontWeight.w500,
+                                                        ),
+                                                      ),
+                                                      const SizedBox(height: 5),
+                                                      Text(
+                                                        "Rs ${course.price ?? '0'}",
+                                                        style: TextStyle(
+                                                          color: AppColor.primary,
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                        ),
+                                                      ),
+                                                      const SizedBox(height: 5),
+                                                      Row(
+                                                        children: const [
+                                                          Icon(
+                                                            Icons.lock_clock,
+                                                            color: Colors.black87,
+                                                            size: 16,
+                                                          ),
+                                                          SizedBox(width: 5),
+                                                          Text(
+                                                            "45 min",
+                                                            style: TextStyle(
+                                                              color: Colors.black54,
+                                                              fontSize: 12,
+                                                            ),
+                                                          ),
+                                                          SizedBox(width: 20),
+                                                          Icon(
+                                                            Icons.video_camera_back,
+                                                            color: Colors.black87,
+                                                            size: 16,
+                                                          ),
+                                                          SizedBox(width: 5),
+                                                          Text(
+                                                            "26 Classes",
+                                                            style: TextStyle(
+                                                              color: Colors.black54,
+                                                              fontSize: 12,
+                                                            ),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ],
                                                   ),
                                                 ),
                                               ],
                                             ),
-                                          ],
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              );
-                            },
-                          ),
+                                          ),
+                                        );
+                                      },
+                                    ),
+                          // Other tabs remain the same
                           const Center(child: Text("Trending Content")),
                           const Center(child: Text("Top Rated Content")),
                           const Center(child: Text("Newly Added Content")),
@@ -419,6 +416,7 @@ class _HomeScreenState extends State<HomeScreen>
                   },
                 ),
 
+                // Everything below tabs remains unchanged
                 const SizedBox(height: 20),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -458,9 +456,7 @@ class _HomeScreenState extends State<HomeScreen>
                           width: 300,
                           decoration: BoxDecoration(
                             border: Border.all(
-                              width: 0.25,
-                              color: Colors.black87,
-                            ),
+                                width: 0.25, color: Colors.black87),
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Column(
@@ -538,7 +534,6 @@ class _HomeScreenState extends State<HomeScreen>
                 ),
 
                 const SizedBox(height: 15),
-
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: Row(
@@ -564,7 +559,6 @@ class _HomeScreenState extends State<HomeScreen>
                   ),
                 ),
                 const SizedBox(height: 10),
-
                 Padding(
                   padding: const EdgeInsets.only(left: 20, right: 20),
                   child: Card(
