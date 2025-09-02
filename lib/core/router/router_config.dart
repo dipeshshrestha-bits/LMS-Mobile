@@ -123,11 +123,11 @@ class AppRouter {
               builder: (context, state) => const CategoryScreen(),
               routes: [
                 GoRoute(
-                  path: 'course-detail',
+                  path: '/course-detail',
                   name: 'course-detail',
                   builder: (context, state) {
-                    final courseSlug = state.uri.queryParameters['slug'] ?? '';
-                    return CourseDetailScreen(courseId: 'courseId', courseSlug: courseSlug);
+                    final courseSlug = state.extra as String? ?? '';
+                    return CourseDetailScreen(courseSlug: courseSlug);
                   },
                 ),
               ],

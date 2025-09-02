@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:lms_mobile/data/network/api_response.dart';
 import 'package:lms_mobile/model/course/course.dart';
 import 'package:lms_mobile/model/course/course_category_data.dart';
 import 'package:lms_mobile/repository/course/course_repository.dart';
@@ -16,8 +15,8 @@ class CourseViewModel extends ChangeNotifier {
   List<CourseItem> _courses = [];
   List<CourseItem> get courses => _courses;
 
-  CourseDetail? _courseDetail;
-  CourseDetail? get courseDetail => _courseDetail;
+  Course? _course;
+  Course? get course => _course;
 
   bool _isDisposed = false;
 
@@ -39,12 +38,11 @@ class CourseViewModel extends ChangeNotifier {
   Future<void> getCoursesByCategory(String categorySlug) async {
     _isLoading = true;
     _errorMessage = null;
-    _courseDetail = null;
+    _course = null;
     safeNotifyListeners();
 
     try {
-      final ApiResponse<List<CourseItem>> response =
-          await _courseRepository.getCoursesByCategory(categorySlug);
+      final response = await _courseRepository.getCoursesByCategory(categorySlug);
 
       if (response.isSuccess) {
         _courses = response.data ?? [];
@@ -69,45 +67,35 @@ class CourseViewModel extends ChangeNotifier {
     safeNotifyListeners();
 
     try {
-      final ApiResponse<CourseDetail> response =
-          await _courseRepository.getCourseDetail(courseSlug);
+      // UPDATED: getCourseDetail now returns a Course, not ApiResponse<CourseDetail>
+      final fetchedCourse = await _courseRepository.getCourseDetail(courseSlug);
 
-      if (response.isSuccess && response.data != null) {
-        _courseDetail = response.data;
-        _errorMessage = null;
+      _course = fetchedCourse;
+      _errorMessage = null;
 
-        // Clear previous download states when loading new course
-        _pdfDownloadStates.clear();
-        _pdfDownloadProgress.clear();
-      } else {
-        _errorMessage = response.message ?? 'Failed to fetch course detail';
-        _courseDetail = null;
-        
-        // Specific handling for 404 errors
-        if (response.message?.contains('404') ?? false) {
-          _errorMessage = 'Course not found. Please check the course URL.';
-        }
-      }
+      // Clear previous download states when loading new course
+      _pdfDownloadStates.clear();
+      _pdfDownloadProgress.clear();
     } catch (e) {
       _errorMessage = 'Error fetching course detail: $e';
-      _courseDetail = null;
+      _course = null;
     } finally {
       _isLoading = false;
       safeNotifyListeners();
     }
   }
 
-  /// Get modules from current course detail
-  List<Module> get modules => _courseDetail?.data.course.modules ?? [];
+  /// Get modules from current course
+  List<Module> get modules => _course?.modules ?? [];
 
-  /// Get mock exams from current course detail
-  List<MockExam> get mockExams => _courseDetail?.data.course.mockExams ?? [];
+  /// Get mock exams from current course
+  List<MockExam> get mockExams => _course?.mockExams ?? [];
 
-  /// Get PDFs from current course detail
-  List<Pdf> get pdfs => _courseDetail?.data.course.pdfs ?? [];
+  /// Get PDFs from current course
+  List<Pdf> get pdfs => _course?.pdfs ?? [];
 
-  /// Get videos from current course detail
-  List<Video> get videos => _courseDetail?.data.course.videos ?? [];
+  /// Get videos from current course
+  List<Video> get videos => _course?.videos ?? [];
 
   /// Get course by slug from local list
   CourseItem? getCourseItemBySlug(String slug) {
@@ -178,7 +166,7 @@ class CourseViewModel extends ChangeNotifier {
   /// Clear all data
   void clearData() {
     _courses = [];
-    _courseDetail = null;
+    _course = null;
     _errorMessage = null;
     clearAllPdfDownloadStates();
     safeNotifyListeners();
