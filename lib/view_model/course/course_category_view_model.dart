@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lms_mobile/data/network/api_response.dart';
 import 'package:lms_mobile/model/course/course_category_data.dart';
 import 'package:lms_mobile/repository/course/course_category_repo.dart';
-import 'package:lms_mobile/repository/course/course_repository.dart';
+import 'package:lms_mobile/repository/course/course_detail_repository.dart';
 
 class CourseCategoryViewModel extends ChangeNotifier {
   bool _isLoading = false;

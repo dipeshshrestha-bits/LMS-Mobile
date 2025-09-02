@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:lms_mobile/data/network/api_response.dart';
 import 'package:lms_mobile/data/network/network_api_service.dart';
-import 'package:lms_mobile/model/course/course.dart';
+import 'package:lms_mobile/model/course/course_detail.dart';
 import 'package:lms_mobile/model/course/course_category_data.dart';
 
 class CourseRepository {
@@ -136,4 +136,7 @@ class CourseRepository {
 
     return [];
   }
+
+
+  
 }
