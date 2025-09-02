@@ -7,16 +7,14 @@ import 'package:lms_mobile/model/course/course_category_data.dart';
 
 class CourseRepository {
   final String baseUrl = "https://lms.neptechpal.com.np/api";
+  final NetworkApiService _networkApiService = NetworkApiService();
 
   Future<ApiResponse<List<Category>>> getCategories() async {
     final url = "$baseUrl/course-categories";
-    print("Fetching categories from: $url");    
+    print("Fetching categories from: $url");
 
     try {
-      final networkService = NetworkApiService();
-
-      // Call getResponse
-      final response = await networkService.getResponse(url);
+      final response = await _networkApiService.getResponse(url);
 
       if (response.status == Status.success) {
         final data = response.data;
@@ -55,12 +53,11 @@ class CourseRepository {
 
     try {
       final response = await http.get(Uri.parse(url));
-      print("📡 Courses response status: ${response.statusCode}");
+      print("Courses response status: ${response.statusCode}");
 
       if (response.statusCode == 200) {
         final decoded = json.decode(response.body);
 
-        // Handle different response structures
         if (decoded['data'] != null && decoded['data']['courses'] != null) {
           final coursesJson = decoded['data']['courses'] as List;
           final courses =
@@ -134,5 +131,45 @@ class CourseRepository {
     }
 
     return lastResponse ?? ApiResponse.error("All endpoints failed");
+  }
+
+  Future<List<Pdf>> fetchPdf(String courseUrl) async {
+    final apiResponse = await _networkApiService.getResponse(courseUrl);
+
+    if (apiResponse.status == Status.success) {
+      try {
+        final courseJson = apiResponse.data["data"]["course"];
+        final pdfJson = courseJson["pdf"] ?? [];
+
+        if (pdfJson is List && pdfJson.isNotEmpty) {
+          return pdfJson.map((p) => Pdf.fromJson(p)).toList();
+        } else if (pdfJson is Map<String, dynamic>) {
+          return pdfJson.values.map((v) => Pdf.fromJson(v)).toList();
+        }
+      } catch (e) {
+        print("Failed to parse pdf: $e");
+      }
+    } else {
+      print("Error fetching pdf: ${apiResponse.message}");
+    }
+
+    return [];
+  }
+
+  Future<List<Video>> fetchVideos(String courseUrl) async {
+    final apiResponse = await _networkApiService.getResponse(courseUrl);
+
+    if (apiResponse.status == Status.success) {
+      try {
+        final courseDetail = CourseDetail.fromJson(apiResponse.data);
+        return courseDetail.data.course.videos;
+      } catch (e) {
+        print("Failed to parse videos: $e");
+      }
+    } else {
+      print("Error fetching videos: ${apiResponse.message}");
+    }
+
+    return [];
   }
 }

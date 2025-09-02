@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/data/network/api_response.dart';
 import 'package:lms_mobile/data/network/network_api_service.dart';
+import 'package:lms_mobile/model/course/course.dart';
 import 'package:video_player/video_player.dart';
-import 'package:lms_mobile/model/video/video_model.dart';
 import 'package:lms_mobile/core/constant/app_color.dart';
 
 class LiveSessions extends StatefulWidget {
@@ -15,7 +15,7 @@ class LiveSessions extends StatefulWidget {
 class _LiveSessionsState extends State<LiveSessions> {
   final String courseUrl = "https://lms.neptechpal.com.np/api/course/nasu-1st";
 
-  List<VideoItem> videos = [];
+  List<Video> videos = [];
   VideoPlayerController? _controller;
   bool loading = true;
   String? errorMessage;
@@ -39,12 +39,10 @@ class _LiveSessionsState extends State<LiveSessions> {
       final response = await networkService.getResponse(courseUrl);
 
       if (response.status == Status.success) {
-        final jsonData = response.data as Map<String, dynamic>;
-        final courseJson = jsonData["data"]["course"];
-        final videoJson = courseJson["video"] ?? [];
+        final courseDetail = CourseDetail.fromJson(response.data);
+        videos = courseDetail.data.course.videos;
 
-        if (videoJson is List && videoJson.isNotEmpty) {
-          videos = videoJson.map((v) => VideoItem.fromJson(v)).toList();
+        if (videos.isNotEmpty) {
           loading = false;
           setState(() {});
         } else {
@@ -67,16 +65,14 @@ class _LiveSessionsState extends State<LiveSessions> {
     }
   }
 
-  Future<void> initializeVideo(VideoItem video) async {
+  Future<void> initializeVideo(Video video) async {
     try {
       if (_controller != null) {
         await _controller!.pause();
         await _controller!.dispose();
       }
 
-      _controller = VideoPlayerController.networkUrl(
-        Uri.parse(video.filePath!),
-      );
+      _controller = VideoPlayerController.networkUrl(Uri.parse(video.filePath));
       await _controller!.initialize();
       setState(() {});
     } catch (e) {
@@ -166,7 +162,7 @@ class _LiveSessionsState extends State<LiveSessions> {
                             child: Row(
                               children: [
                                 IconButton(
-                                  icon: Icon(
+                                  icon: const Icon(
                                     Icons.replay_5,
                                     color: Colors.white,
                                     size: 35,
@@ -184,7 +180,7 @@ class _LiveSessionsState extends State<LiveSessions> {
                                   onPressed: togglePlayPause,
                                 ),
                                 IconButton(
-                                  icon: Icon(
+                                  icon: const Icon(
                                     Icons.forward_5,
                                     color: Colors.white,
                                     size: 35,
@@ -236,10 +232,10 @@ class _LiveSessionsState extends State<LiveSessions> {
                                   Icons.play_circle_fill,
                                   color: Colors.blue,
                                   size: 40,
-                                ), // Video logo/icon
+                                ),
                               ),
                               title: Text(
-                                video.title ?? "Untitled",
+                                video.title,
                                 style: const TextStyle(
                                   fontWeight: FontWeight.bold,
                                   fontSize: 16,

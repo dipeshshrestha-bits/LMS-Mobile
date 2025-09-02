@@ -39,7 +39,7 @@ class Course {
   final String description;
   final List<Module> modules;
   final List<MockExam> mockExams;
-  final List<dynamic> classes; // Changed to dynamic as JSON shows empty array
+  final List<dynamic> classes;
   final List<Pdf> pdfs;
   final List<Video> videos;
 
@@ -76,8 +76,84 @@ class Course {
           .map((e) => MockExam.fromJson(e))
           .toList(),
       classes: json['classes'] as List<dynamic>,
-      pdfs: (json['pdf'] as List).map((p) => Pdf.fromJson(p)).toList(),
-      videos: (json['video'] as List).map((v) => Video.fromJson(v)).toList(),
+      pdfs: _parsePdfItems(json['pdf']),
+      videos: _parseVideoItems(json['video']),
+    );
+  }
+
+  static List<Pdf> _parsePdfItems(dynamic pdfData) {
+    if (pdfData == null) return [];
+
+    if (pdfData is List) {
+      return pdfData.map((v) => Pdf.fromJson(v)).toList();
+    } else if (pdfData is Map<String, dynamic>) {
+      return pdfData.values.map((v) => Pdf.fromJson(v)).toList();
+    }
+
+    return [];
+  }
+
+  static List<Video> _parseVideoItems(dynamic videoData) {
+    if (videoData == null) return [];
+
+    if (videoData is List) {
+      return videoData.map((v) => Video.fromJson(v)).toList();
+    } else if (videoData is Map<String, dynamic>) {
+      return videoData.values.map((v) => Video.fromJson(v)).toList();
+    }
+
+    return [];
+  }
+}
+
+class Pdf {
+  final int id;
+  final String title;
+  final String type;
+  final String? description;
+  final String filePath;
+
+  Pdf({
+    required this.id,
+    required this.title,
+    required this.type,
+    this.description,
+    required this.filePath,
+  });
+
+  factory Pdf.fromJson(Map<String, dynamic> json) {
+    return Pdf(
+      id: json['id'],
+      title: json['title'],
+      type: json['type'],
+      description: json['description'],
+      filePath: json['file_path'],
+    );
+  }
+}
+
+class Video {
+  final int id;
+  final String title;
+  final String type;
+  final String? description;
+  final String filePath;
+
+  Video({
+    required this.id,
+    required this.title,
+    required this.type,
+    this.description,
+    required this.filePath,
+  });
+
+  factory Video.fromJson(Map<String, dynamic> json) {
+    return Video(
+      id: json['id'],
+      title: json['title'],
+      type: json['type'],
+      description: json['description'],
+      filePath: json['file_path'],
     );
   }
 }
@@ -161,58 +237,6 @@ class MockExam {
       slug: json['slug'],
       duration: json['duration'],
       totalMarks: json['total_marks'],
-    );
-  }
-}
-
-class Pdf {
-  final int id;
-  final String title;
-  final String type;
-  final String? description;
-  final String filePath;
-
-  Pdf({
-    required this.id,
-    required this.title,
-    required this.type,
-    this.description,
-    required this.filePath,
-  });
-
-  factory Pdf.fromJson(Map<String, dynamic> json) {
-    return Pdf(
-      id: json['id'],
-      title: json['title'],
-      type: json['type'],
-      description: json['description'],
-      filePath: json['file_path'],
-    );
-  }
-}
-
-class Video {
-  final int id;
-  final String title;
-  final String type;
-  final String? description;
-  final String filePath;
-
-  Video({
-    required this.id,
-    required this.title,
-    required this.type,
-    this.description,
-    required this.filePath,
-  });
-
-  factory Video.fromJson(Map<String, dynamic> json) {
-    return Video(
-      id: json['id'],
-      title: json['title'],
-      type: json['type'],
-      description: json['description'],
-      filePath: json['file_path'],
     );
   }
 }
