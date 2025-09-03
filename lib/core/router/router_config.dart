@@ -8,6 +8,7 @@ import 'package:lms_mobile/view/dashboard/dashboard.dart';
 import 'package:lms_mobile/view/home/home_screen.dart';
 import 'package:lms_mobile/view/library/course/course_detail_screen.dart';
 import 'package:lms_mobile/view/library/course/library_screen.dart';
+import 'package:lms_mobile/view/library/pdf_view_screen.dart';
 import 'package:lms_mobile/view/library/video_player_screen.dart';
 import 'package:lms_mobile/view/mock_test_screen/mock_test_screen.dart';
 import 'package:lms_mobile/view/mock_test_screen/quiz_game_screen.dart';
@@ -137,6 +138,14 @@ class AppRouter {
                       state.pathParameters['videoUrl']!,
                     );
                     return VideoPlayerScreen(videoUrl: videoUrl);
+                  },
+                ),
+
+                GoRoute(
+                  path: '/pdf-viewer',
+                  builder: (context, state) {
+                    final url = state.extra as String;
+                    return PdfViewerScreen(url: url);
                   },
                 ),
               ],
