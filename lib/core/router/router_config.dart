@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lms_mobile/view/auth/forget_password.dart';
+import 'package:lms_mobile/view/auth/forgetPassword/forget_password.dart';
+
 import 'package:lms_mobile/view/auth/login_screen.dart';
 import 'package:lms_mobile/view/auth/signup_screen.dart';
 import 'package:lms_mobile/view/community/community_screen.dart';
