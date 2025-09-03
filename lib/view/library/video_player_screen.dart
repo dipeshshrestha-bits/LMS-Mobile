@@ -1,8 +1,8 @@
-import 'package:chewie/chewie.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:go_router/go_router.dart';
 import 'package:video_player/video_player.dart';
+import 'package:chewie/chewie.dart';
+import 'package:go_router/go_router.dart';
 
 class VideoPlayerScreen extends StatefulWidget {
   final String videoUrl;
@@ -21,7 +21,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
   void initState() {
     super.initState();
 
-    // Allow all orientations when opening this screen
+    // Allow all orientations when this screen is opened
     SystemChrome.setPreferredOrientations([
       DeviceOrientation.portraitUp,
       DeviceOrientation.portraitDown,
@@ -31,23 +31,31 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
 
     _controller = VideoPlayerController.network(widget.videoUrl)
       ..initialize().then((_) {
-        setState(() {
-          _chewieController = ChewieController(
-            videoPlayerController: _controller,
-            autoPlay: true,
-            looping: false,
-            allowFullScreen: true,
-            deviceOrientationsAfterFullScreen: [
-              DeviceOrientation.portraitUp, // restore portrait after exiting fullscreen
-            ],
-          );
-        });
+        _chewieController = ChewieController(
+          videoPlayerController: _controller,
+          autoPlay: true,
+          looping: false,
+          allowFullScreen: true,
+          fullScreenByDefault: false,
+          deviceOrientationsOnEnterFullScreen: [
+            DeviceOrientation.landscapeRight,
+            DeviceOrientation.landscapeLeft,
+          ],
+          deviceOrientationsAfterFullScreen: [
+            DeviceOrientation.portraitUp,
+          ],
+        );
+
+        // Optional: Auto enter fullscreen + landscape
+        // _chewieController!.enterFullScreen();
+
+        setState(() {});
       });
   }
 
   @override
   void dispose() {
-    // Restore portrait-only orientation when leaving the screen
+    // Lock back to portrait-only when leaving this screen
     SystemChrome.setPreferredOrientations([
       DeviceOrientation.portraitUp,
     ]);
@@ -63,7 +71,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
       appBar: AppBar(
         title: const Text("Video Player"),
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black, size: 30),
+          icon: const Icon(Icons.arrow_back, size: 30),
           onPressed: () => context.pop(),
         ),
       ),
