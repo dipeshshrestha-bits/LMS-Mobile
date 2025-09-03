@@ -156,7 +156,12 @@ class _CourseDetailScreenState extends State<CourseDetailScreen>
                                         pdf.description != null
                                             ? Text(pdf.description!)
                                             : null,
-                                    onTap: () => _openFile(pdf.filePath),
+                                    onTap: () {
+                                      context.push(
+                                        '/dashboard/library/pdf-viewer',
+                                        extra: pdf.filePath,
+                                      );
+                                    },
                                   ),
                                 );
                               },
@@ -189,7 +194,9 @@ class _CourseDetailScreenState extends State<CourseDetailScreen>
                                       final encodedUrl = Uri.encodeComponent(
                                         video.filePath,
                                       );
-                                      context.go('/dashboard/library/video/$encodedUrl');
+                                      context.go(
+                                        '/dashboard/library/video/$encodedUrl',
+                                      );
                                     },
                                   ),
                                 );
