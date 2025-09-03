@@ -55,7 +55,7 @@ class CategoryScreen extends StatelessWidget {
                           final course = courses[courseIndex];
                           return InkWell(
                             onTap: () {
-                              context.goNamed(
+                              context.pushNamed(
                                 'course-detail',
                                 extra: course.slug, 
                               );
