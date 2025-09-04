@@ -61,14 +61,14 @@ class Category {
   Category.fromJson(Map<String, dynamic> json) {
     title = json['title'];
     slug = (json['slug'] ?? '').trim().toLowerCase();
-    
+
     if (json['sub-category'] != null) {
       subCategory = <SubCategory>[];
       json['sub-category'].forEach((v) {
         subCategory!.add(SubCategory.fromJson(v));
       });
     }
-    
+
     if (json['courses'] != null) {
       courses = <CourseItem>[];
       json['courses'].forEach((v) {
@@ -159,4 +159,14 @@ class CourseItem {
     data['description'] = description;
     return data;
   }
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is CourseItem &&
+          runtimeType == other.runtimeType &&
+          slug == other.slug;
+
+  @override
+  int get hashCode => slug.hashCode;
 }
