@@ -1,49 +1,52 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_zoom_videosdk/native/zoom_videosdk.dart';
 import 'package:lms_mobile/core/router/router_config.dart';
-
 import 'package:lms_mobile/core/services/shared_preference_services.dart';
 import 'package:lms_mobile/repository/course/course_list_repository.dart';
-
 import 'package:lms_mobile/repository/mock_test_respostory.dart';
 import 'package:lms_mobile/view_model/auth_view_model.dart';
 import 'package:lms_mobile/view_model/cart/cart_view_model.dart';
 import 'package:lms_mobile/view_model/course/course_category_view_model.dart';
-import 'package:lms_mobile/view_model/course/course_detail_view_model.dart' hide CourseCategoryViewModel;
+import 'package:lms_mobile/view_model/course/course_detail_view_model.dart';
 import 'package:lms_mobile/view_model/course/course_list_view_model.dart';
-
 import 'package:provider/provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SharedPreferenceServices.init();
 
-  // Load Auth data before app starts
   final authProvider = AuthProvider();
   await authProvider.loadUserFromPrefs();
 
-  // Setup Router with auth state
   AppRouter.configure(authProvider);
 
-  runApp(MyApp(authProvider: authProvider));
+  InitConfig initConfig = InitConfig(
+    domain: "zoom.us",
+    enableLog: true,
+  );
+  ZoomVideoSdk zoom = ZoomVideoSdk();
+  await zoom.initSdk(initConfig);
+
+  runApp(MyApp(authProvider: authProvider, zoom: zoom));
 }
 
 class MyApp extends StatelessWidget {
   final AuthProvider authProvider;
+  final ZoomVideoSdk zoom;
 
-  const MyApp({super.key, required this.authProvider});
+  const MyApp({super.key, required this.authProvider, required this.zoom});
 
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        // AuthProvider
         ChangeNotifierProvider.value(value: authProvider),
         ChangeNotifierProvider(create: (_) => CourseViewModel()),
-        // CourseProvider (global)
         ChangeNotifierProvider(create: (_) => QuizProvider()),
         ChangeNotifierProvider(create: (_) => CourseCategoryViewModel()),
-        ChangeNotifierProvider(create: (_)=> CourseListViewModel(repository:CourseListRepository())),
-         ChangeNotifierProvider(create: (_) => CartViewModel()),
+        ChangeNotifierProvider(
+            create: (_) => CourseListViewModel(repository: CourseListRepository())),
+        ChangeNotifierProvider(create: (_) => CartViewModel()),
       ],
       child: MaterialApp.router(
         title: 'LMS App',

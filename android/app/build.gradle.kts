@@ -6,24 +6,30 @@ plugins {
 
 android {
     namespace = "com.example.lms_mobile" 
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 36
     ndkVersion = "27.0.12077973"
 
     defaultConfig {
         applicationId = "com.example.lms_mobile"
-        minSdk = flutter.minSdkVersion
-        targetSdk = flutter.targetSdkVersion
-        versionCode = flutter.versionCode
-        versionName = flutter.versionName
+        minSdk = 26
+        targetSdk = 36
+        versionCode = 1
+        versionName = "1.0"
     }
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 
     kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_11.toString()
+        jvmTarget = "17"
+    }
+
+    packagingOptions {
+        jniLibs {
+            pickFirsts.add("**/libc++_shared.so")
+        }
     }
 
     buildTypes {
@@ -33,6 +39,14 @@ android {
         }
     }
 }
+
+dependencies {
+    implementation("us.zoom.videosdk:zoomvideosdk-core:2.1.10")
+    implementation("us.zoom.videosdk:zoomvideosdk-videoeffects:2.1.10")
+    implementation("us.zoom.videosdk:zoomvideosdk-annotation:2.1.10")
+}
+
+
 
 flutter {
     source = "../.."
