@@ -93,7 +93,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
   }
 }
 
-// Dummy Payment Screens (Replace with real integration)
+
 class EsewaPaymentScreen extends StatelessWidget {
   const EsewaPaymentScreen({super.key});
 
