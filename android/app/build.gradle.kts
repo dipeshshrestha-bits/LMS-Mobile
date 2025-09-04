@@ -39,6 +39,14 @@ android {
     }
 }
 
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
+    implementation "us.zoom.videosdk:zoomvideosdk-core:2.1.10"
+    implementation "us.zoom.videosdk:zoomvideosdk-videoeffects:2.1.10"
+    implementation "us.zoom.videosdk:zoomvideosdk-annotation:2.1.10"
+}
+
+
 flutter {
     source = "../.."
 }
