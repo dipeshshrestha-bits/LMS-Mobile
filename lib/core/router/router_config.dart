@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lms_mobile/view/auth/forgetPassword/forget_password.dart';
-
 import 'package:lms_mobile/view/auth/login_screen.dart';
 import 'package:lms_mobile/view/auth/signup_screen.dart';
+import 'package:lms_mobile/view/cart/cart_screen.dart';
+import 'package:lms_mobile/view/cart/payment_screen.dart';
 import 'package:lms_mobile/view/community/community_screen.dart';
 import 'package:lms_mobile/view/dashboard/dashboard.dart';
 import 'package:lms_mobile/view/home/home_screen.dart';
@@ -124,6 +125,17 @@ class AppRouter {
               builder: (context, state) => const CategoryScreen(),
               routes: [
                 GoRoute(
+                  path: '/cart',
+                  name: 'cart',
+                  builder: (context, state) => const CartScreen(),
+                ),
+
+                GoRoute(
+                  path: '/payment',
+                  name: 'payment',
+                  builder: (context, state) => const PaymentScreen(),
+                ),
+                GoRoute(
                   path: '/course-detail',
                   name: 'course-detail',
                   builder: (context, state) {
@@ -175,6 +187,7 @@ class AppRouter {
                 ),
               ],
             ),
+
             GoRoute(
               path: '/profile',
               name: 'profile',
