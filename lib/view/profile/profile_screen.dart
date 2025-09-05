@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lms_mobile/core/constant/app_color.dart';
+import 'package:lms_mobile/core/services/zoom_service.dart';
 import 'package:lms_mobile/model/course/course_detail.dart';
 import 'package:lms_mobile/model/user_model/user_model.dart';
 import 'package:lms_mobile/view_model/auth_view_model.dart';
@@ -173,9 +174,33 @@ class ProfileScreen extends StatelessWidget {
           icon: Icons.live_tv_outlined,
           title: "Live Sessions",
           onTap: () {
-            context.push('/dashboard/profile/live-sessions');
+            final zoomService = ZoomService();
+
+            final sessionName = "FlutterLiveSession";
+            final sessionPassword = "123456";
+            final displayName = "John Doe";
+
+            final jwtToken = zoomService.generateJwt(
+              sessionName,
+              1, 
+            );
+
+            print('Generated JWT: $jwtToken');
+            print('Session Name: $sessionName');
+
+           
+            context.goNamed(
+              'zoom-video',
+              extra: {
+                'sessionName': sessionName,
+                'sessionPassword': sessionPassword,
+                'jwtToken': jwtToken,
+                'displayName': displayName,
+              },
+            );
           },
         ),
+
         buildMenuItem(
           icon: Icons.privacy_tip_outlined,
           title: "Privacy Policy",
