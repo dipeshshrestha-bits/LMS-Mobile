@@ -20,21 +20,21 @@ void main() async {
 
   AppRouter.configure(authProvider);
 
-  InitConfig initConfig = InitConfig(
-    domain: "zoom.us",
-    enableLog: true,
-  );
-  ZoomVideoSdk zoom = ZoomVideoSdk();
-  await zoom.initSdk(initConfig);
+  // InitConfig initConfig = InitConfig(
+  //   domain: "zoom.us",
+  //   enableLog: true,
+  // );
+  // ZoomVideoSdk zoom = ZoomVideoSdk();
+  // await zoom.initSdk(initConfig);
 
-  runApp(MyApp(authProvider: authProvider, zoom: zoom));
+  runApp(MyApp(authProvider: authProvider));
 }
 
 class MyApp extends StatelessWidget {
   final AuthProvider authProvider;
-  final ZoomVideoSdk zoom;
+  // final ZoomVideoSdk zoom;
 
-  const MyApp({super.key, required this.authProvider, required this.zoom});
+  const MyApp({super.key, required this.authProvider});
 
   @override
   Widget build(BuildContext context) {
