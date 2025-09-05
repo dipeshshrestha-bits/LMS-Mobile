@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:lms_mobile/view/cart/khalti_payment_screen';
+import 'package:lms_mobile/view/cart/khalti_payment_screen.dart';
 
 enum PaymentMethod { esewa, khalti, imepay }
 
@@ -105,16 +107,16 @@ class EsewaPaymentScreen extends StatelessWidget {
   }
 }
 
-class KhaltiPaymentScreen extends StatelessWidget {
-  const KhaltiPaymentScreen({super.key});
+// class KhaltiPaymentScreen extends StatelessWidget {
+//   const KhaltiPaymentScreen({super.key});
 
-  @override
-  Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(child: Text("Redirecting to Khalti Payment...")),
-    );
-  }
-}
+//   @override
+//   Widget build(BuildContext context) {
+//     return const Scaffold(
+//       body: Center(child: Text("Redirecting to Khalti Payment...")),
+//     );
+//   }
+// }
 
 class ImePayPaymentScreen extends StatelessWidget {
   const ImePayPaymentScreen({super.key});
