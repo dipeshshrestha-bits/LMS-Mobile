@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_zoom_videosdk/native/zoom_videosdk.dart';
 import 'package:lms_mobile/core/router/router_config.dart';
 import 'package:lms_mobile/core/services/shared_preference_services.dart';
 import 'package:lms_mobile/repository/course/course_list_repository.dart';
@@ -18,16 +17,13 @@ void main() async {
   final authProvider = AuthProvider();
   await authProvider.loadUserFromPrefs();
   AppRouter.configure(authProvider);
-  InitConfig initConfig = InitConfig(domain: "zoom.us", enableLog: true);
-  ZoomVideoSdk zoom = ZoomVideoSdk();
-  await zoom.initSdk(initConfig);
-  runApp(MyApp(authProvider: authProvider, zoom: zoom));
+  runApp(MyApp(authProvider: authProvider));
 }
 
 class MyApp extends StatelessWidget {
   final AuthProvider authProvider;
-  final ZoomVideoSdk zoom;
-  const MyApp({super.key, required this.authProvider, required this.zoom});
+
+  const MyApp({super.key, required this.authProvider});
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
@@ -42,6 +38,7 @@ class MyApp extends StatelessWidget {
         ),
         ChangeNotifierProvider(create: (_) => CartViewModel()),
         ChangeNotifierProvider(create: (_) => ZoomViewModel()),
+
       ],
       child: MaterialApp.router(
         title: 'LMS App',
