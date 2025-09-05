@@ -173,9 +173,23 @@ class ProfileScreen extends StatelessWidget {
           icon: Icons.live_tv_outlined,
           title: "Live Sessions",
           onTap: () {
-            context.push('/dashboard/profile/live-sessions');
+            final sessionName = "FlutterLiveSession";
+            final sessionPassword = "123456";
+            final jwtToken = "<GENERATED_JWT_TOKEN>";
+            final displayName = "John Doe";
+
+            context.goNamed(
+              'zoom-video',
+              extra: {
+                'sessionName': sessionName,
+                'sessionPassword': sessionPassword,
+                'jwtToken': jwtToken,
+                'displayName': displayName,
+              },
+            );
           },
         ),
+
         buildMenuItem(
           icon: Icons.privacy_tip_outlined,
           title: "Privacy Policy",
