@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_zoom_videosdk/native/zoom_videosdk.dart';
 import 'package:lms_mobile/core/router/router_config.dart';
 import 'package:lms_mobile/core/services/shared_preference_services.dart';
 import 'package:lms_mobile/repository/course/course_list_repository.dart';
@@ -9,7 +8,9 @@ import 'package:lms_mobile/view_model/cart/cart_view_model.dart';
 import 'package:lms_mobile/view_model/course/course_category_view_model.dart';
 import 'package:lms_mobile/view_model/course/course_detail_view_model.dart';
 import 'package:lms_mobile/view_model/course/course_list_view_model.dart';
+import 'package:lms_mobile/view_model/zoom/zoom_view_model.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_zoom_videosdk/zoom_videosdk.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -20,19 +21,19 @@ void main() async {
 
   AppRouter.configure(authProvider);
 
-  // InitConfig initConfig = InitConfig(
-  //   domain: "zoom.us",
-  //   enableLog: true,
-  // );
-  // ZoomVideoSdk zoom = ZoomVideoSdk();
-  // await zoom.initSdk(initConfig);
+  // Initialize Zoom SDK
+  InitConfig initConfig = InitConfig(
+    domain: "zoom.us",
+    enableLog: true,
+  );
+  ZoomVideoSdk zoom = ZoomVideoSdk();
+  await zoom.initSdk(initConfig);
 
   runApp(MyApp(authProvider: authProvider));
 }
 
 class MyApp extends StatelessWidget {
   final AuthProvider authProvider;
-  // final ZoomVideoSdk zoom;
 
   const MyApp({super.key, required this.authProvider});
 
@@ -45,8 +46,12 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => QuizProvider()),
         ChangeNotifierProvider(create: (_) => CourseCategoryViewModel()),
         ChangeNotifierProvider(
-            create: (_) => CourseListViewModel(repository: CourseListRepository())),
+          create: (_) => CourseListViewModel(
+            repository: CourseListRepository(),
+          ),
+        ),
         ChangeNotifierProvider(create: (_) => CartViewModel()),
+        ChangeNotifierProvider(create: (_) => ZoomViewModel()),
       ],
       child: MaterialApp.router(
         title: 'LMS App',
