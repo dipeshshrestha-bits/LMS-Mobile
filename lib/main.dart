@@ -11,12 +11,24 @@ import 'package:lms_mobile/view_model/course/course_list_view_model.dart';
 import 'package:lms_mobile/view_model/zoom/zoom_view_model.dart';
 import 'package:provider/provider.dart';
 
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SharedPreferenceServices.init();
+
   final authProvider = AuthProvider();
   await authProvider.loadUserFromPrefs();
+
   AppRouter.configure(authProvider);
+
+  // // Initialize Zoom SDK
+  // InitConfig initConfig = InitConfig(
+  //   domain: "zoom.us",
+  //   enableLog: true,
+  // );
+  // ZoomVideoSdk zoom = ZoomVideoSdk();
+  // await zoom.initSdk(initConfig);
+
   runApp(MyApp(authProvider: authProvider));
 }
 
@@ -24,6 +36,7 @@ class MyApp extends StatelessWidget {
   final AuthProvider authProvider;
 
   const MyApp({super.key, required this.authProvider});
+
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
@@ -33,12 +46,12 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => QuizProvider()),
         ChangeNotifierProvider(create: (_) => CourseCategoryViewModel()),
         ChangeNotifierProvider(
-          create:
-              (_) => CourseListViewModel(repository: CourseListRepository()),
+          create: (_) => CourseListViewModel(
+            repository: CourseListRepository(),
+          ),
         ),
         ChangeNotifierProvider(create: (_) => CartViewModel()),
         ChangeNotifierProvider(create: (_) => ZoomViewModel()),
-
       ],
       child: MaterialApp.router(
         title: 'LMS App',
