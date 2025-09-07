@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lms_mobile/core/constant/app_color.dart';
-import 'package:lms_mobile/core/services/zoom_service.dart';
+import 'package:lms_mobile/main.dart';
 import 'package:lms_mobile/model/course/course_detail.dart';
 import 'package:lms_mobile/model/user_model/user_model.dart';
 import 'package:lms_mobile/view_model/auth_view_model.dart';
+import 'package:lms_mobile/view_model/zoom/zoom_view_model.dart';
 import 'package:provider/provider.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -50,7 +51,6 @@ class ProfileScreen extends StatelessWidget {
   Widget buildProfileHeader(String? userName, String? email) {
     return Column(
       children: [
-        // Profile Picture
         Container(
           width: 100,
           height: 100,
@@ -174,21 +174,18 @@ class ProfileScreen extends StatelessWidget {
           icon: Icons.live_tv_outlined,
           title: "Live Sessions",
           onTap: () {
-            final zoomService = ZoomService();
-
             final sessionName = "FlutterLiveSession";
             final sessionPassword = "123456";
             final displayName = "John Doe";
 
-            final jwtToken = zoomService.generateJwt(
+            final jwtToken = context.read<ZoomViewModel>().generateJwtToken(
               sessionName,
-              1, 
+              1, // participant
             );
 
             print('Generated JWT: $jwtToken');
             print('Session Name: $sessionName');
 
-           
             context.goNamed(
               'zoom-video',
               extra: {

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:lms_mobile/view/cart/khalti_payment_screen';
 import 'package:lms_mobile/view/cart/khalti_payment_screen.dart';
 
 enum PaymentMethod { esewa, khalti, imepay }
