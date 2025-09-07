@@ -29,7 +29,12 @@ class _PaymentScreenState extends State<PaymentScreen> {
         // Redirect to Khalti payment page/screen
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (_) => const KhaltiPaymentScreen()),
+          MaterialPageRoute(
+            builder: (_) => const KhaltiSDKDemo(
+              pidx: 'ZyzCEMLFz2QYFYfERGh8LE',
+              amount: 500,
+            ),
+          ),
         );
         break;
 
@@ -40,8 +45,8 @@ class _PaymentScreenState extends State<PaymentScreen> {
           MaterialPageRoute(builder: (_) => const ImePayPaymentScreen()),
         );
         break;
+
       case null:
-        // TODO: Handle this case.
         throw UnimplementedError();
     }
   }
@@ -69,9 +74,21 @@ class _PaymentScreenState extends State<PaymentScreen> {
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            _buildPaymentTile(PaymentMethod.esewa, "eSewa", "assets/payment/esewa.png"),
-            _buildPaymentTile(PaymentMethod.khalti, "Khalti", "assets/payment/khalti.png"),
-            _buildPaymentTile(PaymentMethod.imepay, "IME Pay", "assets/payment/imepay.png"),
+            _buildPaymentTile(
+              PaymentMethod.esewa,
+              "eSewa",
+              "assets/payment/esewa.png",
+            ),
+            _buildPaymentTile(
+              PaymentMethod.khalti,
+              "Khalti",
+              "assets/payment/khalti.png",
+            ),
+            _buildPaymentTile(
+              PaymentMethod.imepay,
+              "IME Pay",
+              "assets/payment/imepay.png",
+            ),
             const Spacer(),
             SizedBox(
               width: double.infinity,
@@ -83,8 +100,10 @@ class _PaymentScreenState extends State<PaymentScreen> {
                   ),
                 ),
                 onPressed: _proceedToPayment,
-                child: const Text("Proceed to Payment",
-                    style: TextStyle(fontSize: 16)),
+                child: const Text(
+                  "Proceed to Payment",
+                  style: TextStyle(fontSize: 16),
+                ),
               ),
             ),
           ],
@@ -93,7 +112,6 @@ class _PaymentScreenState extends State<PaymentScreen> {
     );
   }
 }
-
 
 class EsewaPaymentScreen extends StatelessWidget {
   const EsewaPaymentScreen({super.key});
@@ -105,17 +123,6 @@ class EsewaPaymentScreen extends StatelessWidget {
     );
   }
 }
-
-// class KhaltiPaymentScreen extends StatelessWidget {
-//   const KhaltiPaymentScreen({super.key});
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return const Scaffold(
-//       body: Center(child: Text("Redirecting to Khalti Payment...")),
-//     );
-//   }
-// }
 
 class ImePayPaymentScreen extends StatelessWidget {
   const ImePayPaymentScreen({super.key});

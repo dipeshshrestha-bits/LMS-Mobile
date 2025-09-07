@@ -1,83 +1,121 @@
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
 import 'package:khalti_checkout_flutter/khalti_checkout_flutter.dart';
-import 'dart:convert';
+import 'dart:developer';
 
-class KhaltiPaymentScreen extends StatefulWidget {
-  const KhaltiPaymentScreen({super.key});
+class KhaltiSDKDemo extends StatefulWidget {
+  final String pidx;
+  final double amount;
+
+  const KhaltiSDKDemo({
+    super.key,
+    required this.pidx,
+    required this.amount,
+  });
 
   @override
-  State<KhaltiPaymentScreen> createState() => _KhaltiPaymentScreenState();
+  State<KhaltiSDKDemo> createState() => _KhaltiSDKDemoState();
 }
 
-class _KhaltiPaymentScreenState extends State<KhaltiPaymentScreen> {
-  String? _pidx;
-  bool _isLoading = false;
+class _KhaltiSDKDemoState extends State<KhaltiSDKDemo> {
+  late final Future<Khalti?> khalti;
+  PaymentResult? paymentResult;
 
-  Future<void> _initiateKhaltiPayment() async {
-    setState(() => _isLoading = true);
+  @override
+  void initState() {
+    super.initState();
 
-    final response = await http.post(
-      Uri.parse('http://localhost:3000/initiate-payment'),
-      headers: {'Content-Type': 'application/json'},
-      body: jsonEncode({
-        "amount": 1500, // Rs. 15
-        "order_id": "order_001",
-        "product_name": "Basic Plan"
-      }),
+    final payConfig = KhaltiPayConfig(
+      publicKey: 'live_public_key_979320ffda734d8e9f7758ac39ec775f',
+      pidx: widget.pidx,
+      // amount: (widget.amount * 100).toInt(), // Khalti needs amount in paisa
+      environment: Environment.test,
     );
 
-    setState(() => _isLoading = false);
-
-    if (response.statusCode == 200) {
-      final data = jsonDecode(response.body);
-      _pidx = data['pidx'];
-
-      _startKhaltiCheckout(_pidx!);
-    } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Failed to initiate payment")),
-      );
-    }
-  }
-
-  void _startKhaltiCheckout(String pidx) async {
-    final khalti = await Khalti.init(
+    khalti = Khalti.init(
       enableDebugging: true,
-      payConfig: KhaltiPayConfig(
-        publicKey: 'test_public_key_xxx', // Use your public key
-        pidx: pidx,
-        environment: Environment.test,
-      ),
-      onPaymentResult: (result, khalti) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Payment Successful")),
+      payConfig: payConfig,
+      onPaymentResult: (paymentResult, khalti) {
+        log(paymentResult.toString());
+        setState(() {
+          this.paymentResult = paymentResult;
+        });
+        khalti.close(context);
+      },
+      onMessage: (
+        khalti, {
+        description,
+        statusCode,
+        event,
+        needsPaymentConfirmation,
+      }) async {
+        log(
+          'Description: $description, Status Code: $statusCode, Event: $event, NeedsPaymentConfirmation: $needsPaymentConfirmation',
         );
-        print("Result: ${result.payload?.pidx}");
+        khalti.close(context);
       },
-      onMessage: (khalti,
-          {description, statusCode, event, needsPaymentConfirmation}) {
-        print('Khalti Event: $event');
-      },
-      onReturn: () {
-        print("Returned from Khalti");
-      },
+      onReturn: () => log('Successfully redirected to return_url.'),
     );
-
-    khalti.open(context);
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Khalti Payment")),
+      appBar: AppBar(title: const Text('Khalti Payment')),
       body: Center(
-        child: _isLoading
-            ? const CircularProgressIndicator()
-            : ElevatedButton(
-                onPressed: _initiateKhaltiPayment,
-                child: const Text("Pay Rs. 15 via Khalti"),
-              ),
+        child: FutureBuilder(
+          future: khalti,
+          initialData: null,
+          builder: (context, snapshot) {
+            final khaltiSnapshot = snapshot.data;
+            if (khaltiSnapshot == null) {
+              return const CircularProgressIndicator.adaptive();
+            }
+            return Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Image.asset(
+                  'assets/payment/khalti.png',
+                  height: 200,
+                  width: 200,
+                ),
+                const SizedBox(height: 50),
+                Text(
+                  'Rs. ${widget.amount.toStringAsFixed(2)}',
+                  style: const TextStyle(fontSize: 25),
+                ),
+                const SizedBox(height: 8),
+                const Text('Total payment amount'),
+                const SizedBox(height: 30),
+                OutlinedButton(
+                  onPressed: () => khaltiSnapshot.open(context),
+                  child: const Text('Pay with Khalti'),
+                ),
+                const SizedBox(height: 40),
+                paymentResult == null
+                    ? Text(
+                        'pidx: ${widget.pidx}',
+                        style: const TextStyle(fontSize: 15),
+                      )
+                    : Column(
+                        children: [
+                          Text(
+                            'pidx: ${paymentResult!.payload?.pidx ?? 'N/A'}',
+                          ),
+                          Text('Status: ${paymentResult!.payload?.status ?? 'N/A'}'),
+                          Text(
+                            'Amount Paid: ${paymentResult!.payload?.totalAmount ?? 'N/A'}',
+                          ),
+                          Text(
+                            'Transaction ID: ${paymentResult!.payload?.transactionId ?? 'N/A'}',
+                          ),
+                        ],
+                      ),
+                const SizedBox(height: 30),
+                
+              ],
+            );
+          },
+        ),
       ),
     );
   }
