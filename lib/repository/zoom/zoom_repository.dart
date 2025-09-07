@@ -1,9 +1,9 @@
 import 'package:lms_mobile/core/services/zoom_service.dart';
 
 class ZoomRepository {
-  final ZoomService _service = ZoomService();
+  final ZoomService service;
 
-  ZoomService get service => _service;
+  ZoomRepository({required this.service});
 
   Future<void> joinZoomSession({
     required String sessionName,
@@ -11,7 +11,7 @@ class ZoomRepository {
     required String jwtToken,
     required String displayName,
   }) async {
-    await _service.joinSession(
+    await service.joinSession(
       sessionName: sessionName,
       sessionPassword: sessionPassword,
       token: jwtToken,
