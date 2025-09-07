@@ -10,7 +10,7 @@ import 'package:lms_mobile/view_model/course/course_detail_view_model.dart';
 import 'package:lms_mobile/view_model/course/course_list_view_model.dart';
 import 'package:lms_mobile/view_model/zoom/zoom_view_model.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_zoom_videosdk/zoom_videosdk.dart';
+
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -21,13 +21,13 @@ void main() async {
 
   AppRouter.configure(authProvider);
 
-  // Initialize Zoom SDK
-  InitConfig initConfig = InitConfig(
-    domain: "zoom.us",
-    enableLog: true,
-  );
-  ZoomVideoSdk zoom = ZoomVideoSdk();
-  await zoom.initSdk(initConfig);
+  // // Initialize Zoom SDK
+  // InitConfig initConfig = InitConfig(
+  //   domain: "zoom.us",
+  //   enableLog: true,
+  // );
+  // ZoomVideoSdk zoom = ZoomVideoSdk();
+  // await zoom.initSdk(initConfig);
 
   runApp(MyApp(authProvider: authProvider));
 }

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:lms_mobile/view/cart/khalti_payment_screen';
+
 import 'package:lms_mobile/view/cart/khalti_payment_screen.dart';
 
 enum PaymentMethod { esewa, khalti, imepay }
@@ -30,7 +30,13 @@ class _PaymentScreenState extends State<PaymentScreen> {
         // Redirect to Khalti payment page/screen
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (_) => const KhaltiPaymentScreen()),
+          MaterialPageRoute(
+            builder:
+                (_) => const KhaltiSDKDemo(pidx: 'ZyzCEMLFz2QYFYfERGh8LE', amount:500,
+                  // pidx: 'pidx_from_server_here',
+                  // isTestMode: true,
+                ),
+          ),
         );
         break;
 
@@ -70,9 +76,21 @@ class _PaymentScreenState extends State<PaymentScreen> {
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            _buildPaymentTile(PaymentMethod.esewa, "eSewa", "assets/payment/esewa.png"),
-            _buildPaymentTile(PaymentMethod.khalti, "Khalti", "assets/payment/khalti.png"),
-            _buildPaymentTile(PaymentMethod.imepay, "IME Pay", "assets/payment/imepay.png"),
+            _buildPaymentTile(
+              PaymentMethod.esewa,
+              "eSewa",
+              "assets/payment/esewa.png",
+            ),
+            _buildPaymentTile(
+              PaymentMethod.khalti,
+              "Khalti",
+              "assets/payment/khalti.png",
+            ),
+            _buildPaymentTile(
+              PaymentMethod.imepay,
+              "IME Pay",
+              "assets/payment/imepay.png",
+            ),
             const Spacer(),
             SizedBox(
               width: double.infinity,
@@ -84,8 +102,10 @@ class _PaymentScreenState extends State<PaymentScreen> {
                   ),
                 ),
                 onPressed: _proceedToPayment,
-                child: const Text("Proceed to Payment",
-                    style: TextStyle(fontSize: 16)),
+                child: const Text(
+                  "Proceed to Payment",
+                  style: TextStyle(fontSize: 16),
+                ),
               ),
             ),
           ],
@@ -94,7 +114,6 @@ class _PaymentScreenState extends State<PaymentScreen> {
     );
   }
 }
-
 
 class EsewaPaymentScreen extends StatelessWidget {
   const EsewaPaymentScreen({super.key});
