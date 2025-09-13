@@ -178,4 +178,6 @@ class AuthProvider with ChangeNotifier {
   Future<bool> get hasSeenOnboarding async {
     return await SharedPreferenceServices.isOnboardingSeen();
   }
+
+  
 }
