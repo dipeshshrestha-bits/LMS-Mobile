@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:lms_mobile/data/network/api_response.dart';
-import 'package:lms_mobile/data/network/network_api_service.dart';
 import 'package:lms_mobile/model/subscription/start_subscription_model.dart';
 import 'package:lms_mobile/repository/subscription/strat_subscription_repository.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:lms_mobile/view/cart/khalti_payment_screen.dart';
 
 enum PaymentMethod { esewa, khalti, imepay }
 
@@ -17,7 +17,7 @@ class PaymentScreen extends StatefulWidget {
 }
 
 class _PaymentScreenState extends State<PaymentScreen> {
-  PaymentMethod? _selectedMethod = PaymentMethod.khalti; // Default
+  PaymentMethod? _selectedMethod = PaymentMethod.khalti;
   bool isLoading = false;
   String? errorMessage;
 
@@ -96,7 +96,10 @@ class _PaymentScreenState extends State<PaymentScreen> {
     switch (_selectedMethod!) {
       case PaymentMethod.esewa:
         setState(() => isLoading = false);
-        Navigator.push(context, MaterialPageRoute(builder: (_) => const EsewaPaymentScreen()));
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const EsewaPaymentScreen()),
+        );
         break;
 
       case PaymentMethod.khalti:
@@ -107,19 +110,19 @@ class _PaymentScreenState extends State<PaymentScreen> {
           setState(() => isLoading = false);
 
           if (response.status == Status.success && response.data != null) {
-            final pidx = response.data!.transactionableId.toString(); // Example usage
-            final paymentUrl = response.data!.transactionableType; // Assuming it's used as URL
+            final pidx = response.data!.transactionableId.toString(); // Example ID
+            final paymentUrl = response.data!.transactionableType; // Assume it's a URL
 
             if (paymentUrl != null && await canLaunchUrl(Uri.parse(paymentUrl))) {
               await launchUrl(Uri.parse(paymentUrl), mode: LaunchMode.externalApplication);
             } else {
               setState(() {
-                errorMessage = "Could not launch payment URL";
+                errorMessage = "Could not launch payment URL.";
               });
             }
           } else {
             setState(() {
-              errorMessage = response.message ?? "Something went wrong";
+              errorMessage = response.message ?? "Something went wrong.";
             });
           }
         } catch (e) {
@@ -132,12 +135,16 @@ class _PaymentScreenState extends State<PaymentScreen> {
 
       case PaymentMethod.imepay:
         setState(() => isLoading = false);
-        Navigator.push(context, MaterialPageRoute(builder: (_) => const ImePayPaymentScreen()));
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const ImePayPaymentScreen()),
+        );
         break;
     }
   }
 }
 
+// Stub for eSewa screen
 class EsewaPaymentScreen extends StatelessWidget {
   const EsewaPaymentScreen({Key? key}) : super(key: key);
 
@@ -149,6 +156,7 @@ class EsewaPaymentScreen extends StatelessWidget {
   }
 }
 
+// Stub for IME Pay screen
 class ImePayPaymentScreen extends StatelessWidget {
   const ImePayPaymentScreen({Key? key}) : super(key: key);
 

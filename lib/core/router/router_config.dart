@@ -12,6 +12,7 @@ import 'package:lms_mobile/view/library/course/course_detail_screen.dart';
 import 'package:lms_mobile/view/library/course/library_screen.dart';
 import 'package:lms_mobile/view/library/pdf_view_screen.dart';
 import 'package:lms_mobile/view/library/video_player_screen.dart';
+import 'package:lms_mobile/view/library/zoom/meeting_screen.dart';
 import 'package:lms_mobile/view/library/zoom/zoom_view.dart';
 import 'package:lms_mobile/view/mock_test_screen/mock_test_screen.dart';
 import 'package:lms_mobile/view/mock_test_screen/quiz_game_screen.dart';
@@ -197,7 +198,7 @@ class AppRouter {
               name: 'zoom-video',
               builder: (context, state) {
                 final args = state.extra as Map<String, dynamic>;
-                return ZoomMeetingScreen(
+                return MeetingScreen(
                   sessionName: args['sessionName'],
                   sessionPassword: args['sessionPassword'],
                   jwtToken: args['jwtToken'],
@@ -205,6 +206,7 @@ class AppRouter {
                 );
               },
             ),
+
             GoRoute(
               path: '/profile',
               name: 'profile',
