@@ -190,4 +190,15 @@ class NetworkApiService extends BaseApiService {
       return ApiResponse.error("Network error: ${e.toString()}");
     }
   }
+
+  Future<ApiResponse<dynamic>> startSubscription({required String courseSlug}) async {
+    final String url = 'https://lms.neptechpal.com.np/api/start-subscribe';  // तपाईँको API endpoint
+
+    final Map<String, dynamic> data = {
+      'course_slug': courseSlug,
+    };
+
+    // postResponse method प्रयोग गरेर request पठाउने
+    return await postResponse(url, data);
+  }
 }

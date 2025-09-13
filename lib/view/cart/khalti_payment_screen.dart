@@ -9,7 +9,7 @@ class KhaltiSDKDemo extends StatefulWidget {
   const KhaltiSDKDemo({
     super.key,
     required this.pidx,
-    required this.amount,
+    required this.amount, required String courseSlug,
   });
 
   @override

@@ -133,10 +133,14 @@ class AppRouter {
                 ),
 
                 GoRoute(
-                  path: '/payment',
+                  path: '/payment/:slug', // <-- ":slug" is a path parameter
                   name: 'payment',
-                  builder: (context, state) => const PaymentScreen(),
+                  builder: (context, state) {
+                    final slug = state.pathParameters['slug']!;
+                    return PaymentScreen(courseSlug: slug);
+                  },
                 ),
+
                 GoRoute(
                   path: '/course-detail',
                   name: 'course-detail',
